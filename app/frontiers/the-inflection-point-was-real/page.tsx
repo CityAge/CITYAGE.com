@@ -1,6 +1,8 @@
 import { Metadata } from 'next'
 import { MagazineHeader } from '@/components/magazine-header'
 import { MagazineFooter } from '@/components/magazine-footer'
+import Image from '@/components/site-image'
+import { LIFTOFF_PHOTO, LIFTOFF_PHOTO_CREDIT } from '@/components/lead-liftoff'
 
 export const metadata: Metadata = {
   title: 'Space: commercialization is rocketing ahead under U.S. President Donald Trump — CityAge',
@@ -49,6 +51,29 @@ export default function MillerInterviewPage() {
           <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-black/45 mb-10">
             Washington, 9 February 2026. As spoken.
           </p>
+
+          <figure className="mb-12">
+            <div className="relative w-full aspect-[4/3] overflow-hidden bg-gray-100">
+              <Image
+                src={LIFTOFF_PHOTO}
+                alt="SpaceX Starship SN8 on the launch stand"
+                fill
+                sizes="(max-width: 768px) 92vw, 720px"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="font-serif text-[13px] leading-[1.5] text-black/55 mt-2">
+              SpaceX Starship SN8. Photograph:{' '}
+              <a href={LIFTOFF_PHOTO_CREDIT.url} target="_blank" rel="noopener" className="underline hover:text-black">
+                {LIFTOFF_PHOTO_CREDIT.name}
+              </a>{' '}
+              /{' '}
+              <a href="https://unsplash.com/?utm_source=cityage&utm_medium=referral" target="_blank" rel="noopener" className="underline hover:text-black">
+                Unsplash
+              </a>
+              , used under the Unsplash License.
+            </figcaption>
+          </figure>
 
           <blockquote className="border-t border-[#C5A059] border-b py-6 mb-12">
             <p className="font-serif italic text-[1.15rem] md:text-[1.3rem] leading-[1.45] text-black">

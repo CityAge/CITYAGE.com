@@ -8,7 +8,7 @@ import { ArticleCard } from '@/components/article-card'
 import { HeroGrid } from '@/components/hero-grid'
 import { StoryBox } from '@/components/story-box'
 import { HouseTile, type HouseEntry } from '@/components/house-tile'
-import { LeadLiftoff, LIFTOFF_PHOTO } from '@/components/lead-liftoff'
+import { LeadLiftoff, LIFTOFF_PHOTO, LIFTOFF_PHOTO_CREDIT } from '@/components/lead-liftoff'
 import { fetchWellStories, storyHref, type SectionStory } from '@/lib/magazine'
 import { fetchDoorSpeakerFaces, stableSpeakerShuffle } from '@/lib/speakers'
 import { NEXT_WEST_OPEN, NORTHERN_CENTURY_OPEN, SITE_URL } from '@/lib/site'
@@ -120,6 +120,7 @@ export default async function Home() {
               isLead
               image={LIFTOFF_PHOTO}
               imageOverlay={<LeadLiftoff />}
+              imageCredit={`Photograph: ${LIFTOFF_PHOTO_CREDIT.name}`}
               variant="hero-lead"
               href={MILLER_HREF}
             />
