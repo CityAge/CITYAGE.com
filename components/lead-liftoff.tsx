@@ -12,6 +12,11 @@
  *
  * Visitors who ask their device for reduced motion get the still photo.
  */
+export const LIFTOFF_PHOTO_CREDIT = {
+  name: 'Forest Katsch',
+  source: 'Unsplash',
+  url: 'https://unsplash.com/@forestkatsch?utm_source=cityage&utm_medium=referral',
+}
 export const LIFTOFF_PHOTO = 'https://images.unsplash.com/photo-1608920585318-b4895fcd2e55?w=1600&q=80'
 
 export function LeadLiftoff() {

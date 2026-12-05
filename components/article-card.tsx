@@ -16,9 +16,11 @@ interface ArticleCardProps {
   href?: string
   /** Drawn over the lead photo (hero-lead only), e.g. a small animation made for that photo. */
   imageOverlay?: React.ReactNode
+  /** Photographer's name, set small on the lead photo (hero-lead only). Full credit lives on the story page. */
+  imageCredit?: string
 }
 
-export function ArticleCard({ id, title, vertical, tagline, excerpt, date, isLead, image, readTime, variant = 'default', linkPrefix = '/dispatches', href: hrefProp, imageOverlay }: ArticleCardProps) {
+export function ArticleCard({ id, title, vertical, tagline, excerpt, date, isLead, image, readTime, variant = 'default', linkPrefix = '/dispatches', href: hrefProp, imageOverlay, imageCredit }: ArticleCardProps) {
   const href = hrefProp ?? `${linkPrefix}/${id}`
 
   // Instant Magazine lead — huge black hed. Photo only when a real still exists.
@@ -51,6 +53,14 @@ export function ArticleCard({ id, title, vertical, tagline, excerpt, date, isLea
               className="object-cover"
             />
             {imageOverlay}
+            {imageCredit ? (
+              <span
+                className="absolute bottom-0 right-0 px-2.5 py-1.5 text-[11px] leading-none tracking-[0.04em] text-white/85"
+                style={{ textShadow: '0 1px 2px rgba(0,0,0,0.6)' }}
+              >
+                {imageCredit}
+              </span>
+            ) : null}
           </div>
         ) : null}
       </Link>
