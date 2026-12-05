@@ -10,7 +10,7 @@ import './globals.css'
 
 // Google Analytics: the same property the WordPress site used, so the history stays in one place.
 // Only the live site reports; previews would muddy the numbers.
-const GA_ID = 'G-3E3P3Q5S02'
+const GA_ID = 'G-7XLR8W4M7S'
 const GA_ON = process.env.VERCEL_ENV === 'production'
 
 // Monospace for metadata, dates, verticals — not on the first cream screen
