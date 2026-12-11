@@ -4,7 +4,7 @@ import config from '../next.config.mjs'
 
 // Access-controlled pages and the redirect into a private partner page.
 // Keep this exclusion policy aligned with new gates; proxy.ts remains unchanged.
-const excluded = ['/northern-century', '/dispatches', '/pulse', '/the-next-west', '/next-vancouver', '/cec/partners', '/space-to-ice/partners', '/held-back', '/search']
+const excluded = ['/northern-century', '/dispatches', '/pulse', '/the-next-west', '/next-vancouver', '/cec/partners', '/space-to-ice/partners', '/held-back', '/search', '/78521']
 // Old WordPress leftovers that are not real pages; served if someone has the address, never listed for Google.
 const notListed = new Set(['/home-news-category/', '/past-events/event-template/'])
 const isPublic = path => !excluded.some(prefix => path === prefix || path.startsWith(`${prefix}/`))
