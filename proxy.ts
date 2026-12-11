@@ -17,8 +17,15 @@ const PRIVATE = ['/northern-century', '/dispatches', '/pulse', '/the-next-west']
 const PRIVATE_EXACT = ['/next-vancouver', '/next-vancouver.html']
 const COOKIE = 'ca_preview'
 
+/** Postal-code editions on their own subdomain: 78521.cityage.com serves the /78521 page. */
+const ZIP_HOSTS: Record<string, string> = { '78521.cityage.com': '/78521' }
+
 export function proxy(req: NextRequest) {
   const { pathname, searchParams } = req.nextUrl
+
+  const host = (req.headers.get('host') || '').toLowerCase().split(':')[0]
+  const zipPage = ZIP_HOSTS[host]
+  if (zipPage && pathname === '/') return NextResponse.rewrite(new URL(zipPage, req.url))
 
   // "/past-events" → "/past-events/" on cityage.com. Without this the request falls through to the
   // live archive, which forwards to archive.cityage.com. Exact match only, so no loop.
@@ -53,6 +60,7 @@ export function proxy(req: NextRequest) {
 
 export const config = {
   matcher: [
+    '/',
     '/the-next-west/:path*', '/northern-century/:path*', '/dispatches/:path*', '/pulse/:path*', '/next-vancouver', '/next-vancouver.html',
     // Any page address without a trailing slash or file extension, for the old-page forward above.
     '/((?!_next/|api/|__archive/|wp-content/|wp-includes/)[^.]*[^/.])',
