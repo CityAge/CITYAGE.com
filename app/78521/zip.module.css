@@ -92,7 +92,7 @@
 .rd { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--hair); }
 .rd:last-child { border-bottom: 0; }
 .rdK { font-size: 11px; color: var(--soft); }
-.rdV { font-family: var(--font-mono); font-size: 16px; font-weight: 600; white-space: nowrap; }
+.rdV { font-family: var(--font-mono); font-size: 15px; font-weight: 600; text-align: right; }
 
 .mapbox { margin-top: 34px; border: 1px solid var(--ink); padding: 26px 26px 14px; }
 .mapbox svg { width: 100%; height: auto; display: block; }

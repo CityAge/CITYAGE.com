@@ -1,7 +1,16 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import s from './zip.module.css'
 import { StarbaseClock } from './starbase-clock'
+import { Countdown } from './countdown'
+import { getLaunches, getWeather, getTides } from './live-data'
+
+export const revalidate = 1800
+
+const fmtDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { timeZone: 'America/Chicago', month: 'short', day: 'numeric' })
+const fmtTideTime = (t: string) => t.slice(11, 16)
+const cToF = (c: number) => Math.round(c * 9 / 5 + 32)
+const kmhToMph = (k: number) => Math.round(k / 1.609)
 
 /**
  * 78521: The View From Starbase. A side page of cityage.com, black, standalone.
@@ -53,14 +62,17 @@ function Panel({ title, rows }: { title: string; rows: [string, string][] }) {
   )
 }
 
-export default function Zip78521() {
+export default async function Zip78521() {
+  const [launches, weather, tides] = await Promise.all([getLaunches(), getWeather(), getTides()])
+  const next = launches[0]
+  const firm = next && next.status !== 'TBD'
   return (
     <main className={s.page}>
       <div className={s.wrap}>
         <div className={`${s.mono} ${s.topbar}`}>
           <span>Issue 01 <span className={s.gold}>●</span> [Date]</span>
           <span>Weekly · One read · Five minutes</span>
-          <Link href="/">CityAge</Link>
+          <a href="https://cityage.com">CityAge</a>
         </div>
 
         <header>
@@ -76,12 +88,28 @@ export default function Zip78521() {
         </header>
 
         <div className={s.strip}>
-          <div className={`${s.mono} ${s.stripHead}`}><span><span className={s.gold}>●</span> The delta, measured</span><span>Live feeds to come</span></div>
+          <div className={`${s.mono} ${s.stripHead}`}><span><span className={s.gold}>●</span> The delta, measured</span><span>Live · refreshed every 30 minutes</span></div>
           <div className={s.cells}>
-            <div className={s.cell}><div className={`${s.mono} ${s.cellK}`}>Next launch</div><div className={s.cellV}>Window TBA</div><div className={s.cellS}>Pad A · Boca Chica</div></div>
-            <div className={s.cell}><div className={`${s.mono} ${s.cellK}`}>Ship channel</div><div className={s.cellV}>[–]</div><div className={s.cellS}>Port of Brownsville</div></div>
-            <div className={s.cell}><div className={`${s.mono} ${s.cellK}`}>Starbase time</div><div className={s.cellV}><StarbaseClock /></div><div className={s.cellS}>US Central</div></div>
-            <div className={s.cell}><div className={`${s.mono} ${s.cellK}`}>Boca Chica</div><div className={s.cellV}>[–]</div><div className={s.cellS}>Beach · Highway 4</div></div>
+            <div className={s.cell}>
+              <div className={`${s.mono} ${s.cellK}`}>Next launch</div>
+              <div className={s.cellV}>{next ? (firm ? <Countdown iso={next.net} /> : `NET ${fmtDate(next.net)}`) : 'None listed'}</div>
+              <div className={s.cellS}>{next ? <>{next.name.split('|')[0].trim()} · {next.status === 'TBD' ? 'Date not firm' : next.statusName}</> : 'Starbase pads'}</div>
+            </div>
+            <div className={s.cell}>
+              <div className={`${s.mono} ${s.cellK}`}>Tide · Port Isabel</div>
+              <div className={s.cellV}>{tides[0] ? <>{tides[0].type} {fmtTideTime(tides[0].time)}</> : '—'}</div>
+              <div className={s.cellS}>{tides[0] ? <>{tides[0].feet.toFixed(1)} ft{tides[1] ? <> · then {tides[1].type.toLowerCase()} {fmtTideTime(tides[1].time)}</> : null}</> : 'NOAA'}</div>
+            </div>
+            <div className={s.cell}>
+              <div className={`${s.mono} ${s.cellK}`}>Starbase time</div>
+              <div className={s.cellV}><StarbaseClock /></div>
+              <div className={s.cellS}>US Central</div>
+            </div>
+            <div className={s.cell}>
+              <div className={`${s.mono} ${s.cellK}`}>Weather · Brownsville</div>
+              <div className={s.cellV}>{weather?.tempC != null ? <>{cToF(weather.tempC)}°F <span className={s.cellS}>{Math.round(weather.tempC)}°C</span></> : '—'}</div>
+              <div className={s.cellS}>{weather?.windKmh != null ? <>Wind {weather.windDir ?? ''} {kmhToMph(weather.windKmh)} mph</> : null}{weather?.text ? <> · {weather.text}</> : null}</div>
+            </div>
           </div>
         </div>
       </div>
@@ -115,7 +143,10 @@ export default function Zip78521() {
                 <Brief tag="The money" title="A tax base of one" text="When a single company is the city, the budget is a negotiation with itself. We read the filings so you don't have to." />
               </div>
             </div>
-            <Panel title="Starbase, in numbers" rows={[['Incorporated', '2025'], ['Incorporation vote', '[✓]'], ['Launches / yr, now', '[✓]'], ['Launches / yr, asked', '[✓]'], ['To Brownsville', '[✓] km']]} />
+            <div style={{ display: 'grid', gap: 24, alignContent: 'start' }}>
+              <Panel title="Next from the pad" rows={launches.length ? launches.map((l) => [fmtDate(l.net), `${l.name.replace(/^Starship \| /, '')}${l.status === 'TBD' ? ' (TBD)' : ''}`] as [string, string]) : [['Schedule', 'None listed']]} />
+              <Panel title="Starbase, in numbers" rows={[['Incorporated', '2025'], ['Incorporation vote', '[✓]'], ['Launches / yr, now', '[✓]'], ['Launches / yr, asked', '[✓]']]} />
+            </div>
           </div>
         </section>
 
@@ -219,8 +250,8 @@ export default function Zip78521() {
         <div className={s.wrap}>
           <div className={s.subZip}>78521</div>
           <h2 id="zipSub" className={s.subH}>One ZIP code. One letter a week. The whole delta.</h2>
-          <p className={s.subP}>Starbase, Brownsville and Boca Chica: the city being invented, the working city, and the ground it all stands on.</p>
-          <Link className={`${s.mono} ${s.subBtn}`} href="/subscribe">Get the letter</Link>
+          <p className={s.subP}>A company that became a city. A port becoming an energy hub. A public beach caught between them. Every week, from the ground.</p>
+          <a className={`${s.mono} ${s.subBtn}`} href="https://cityage.com/subscribe">Get the letter</a>
         </div>
       </section>
 
