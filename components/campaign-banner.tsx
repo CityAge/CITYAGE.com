@@ -34,7 +34,7 @@ export function CampaignBanner({
 }: CampaignBannerProps = {}) {
   const Heading = headingAs
   return (
-    <div className="bg-[#F9F9F7] pt-2 pb-2 md:pt-5 md:pb-4">
+    <div className="bg-[#0B0B0A] pt-2 pb-2 md:pt-5 md:pb-4">
       <div
         className="ca-photo ca-photo-banner relative mx-auto w-[min(1000px,calc(100%-3rem))] h-[128px] md:h-[240px] overflow-hidden"
         style={{ position: 'relative', overflow: 'hidden', minHeight: description ? 220 : undefined }}
@@ -68,7 +68,7 @@ export function CampaignBanner({
           {cta ? (
             <a
               href={href}
-              className="mt-2 md:mt-3 inline-block border border-white/90 text-white px-3 py-1 md:px-4 md:py-1.5 text-[9px] md:text-[11px] font-black tracking-[0.14em] uppercase hover:bg-white hover:text-black transition-colors"
+              className="mt-2 md:mt-3 inline-block border border-white/90 text-white px-3 py-1 md:px-4 md:py-1.5 text-[9px] md:text-[11px] font-black tracking-[0.14em] uppercase hover:bg-[#C5A059] hover:text-[#0B0B0A] transition-colors"
             >
               {ctaLabel}
             </a>

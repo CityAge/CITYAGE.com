@@ -28,27 +28,27 @@ const EXCHANGES = [
 
 export default function MillerInterviewPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F9F7]">
+    <div className="min-h-screen flex flex-col bg-[#0B0B0A]">
       <MagazineHeader />
 
-      <article className="flex-grow bg-[#F9F9F7]">
+      <article className="flex-grow bg-[#0B0B0A]">
         <div className="max-w-[720px] mx-auto px-6 md:px-12 pt-14 md:pt-20 pb-24 md:pb-32">
           <span className="font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-[#C5A059] block mb-5">
             Two Per Cent
           </span>
 
           <h1
-            className="font-serif font-black text-[2.4rem] md:text-[3.4rem] leading-[1.04] tracking-tight text-black mb-5"
+            className="font-serif font-black text-[2.4rem] md:text-[3.4rem] leading-[1.04] tracking-tight text-[#F2EEE4] mb-5"
             style={{ fontWeight: 900 }}
           >
             Space: commercialization is rocketing ahead under U.S. President Donald Trump
           </h1>
 
-          <p className="font-serif text-[17px] md:text-[19px] leading-[1.65] text-black mb-5">
+          <p className="font-serif text-[17px] md:text-[19px] leading-[1.65] text-[#F2EEE4] mb-5">
             Charles Miller, who spoke at CityAge Orbit in Washington, on the commercialization of space.
           </p>
 
-          <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-black/45 mb-10">
+          <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#8A8475] mb-10">
             Washington, 9 February 2026. As spoken.
           </p>
 
@@ -62,13 +62,13 @@ export default function MillerInterviewPage() {
                 className="object-cover"
               />
             </div>
-            <figcaption className="font-serif text-[13px] leading-[1.5] text-black/55 mt-2">
+            <figcaption className="font-serif text-[13px] leading-[1.5] text-[#B8B2A4] mt-2">
               SpaceX Starship SN8. Photograph:{' '}
-              <a href={LIFTOFF_PHOTO_CREDIT.url} target="_blank" rel="noopener" className="underline hover:text-black">
+              <a href={LIFTOFF_PHOTO_CREDIT.url} target="_blank" rel="noopener" className="underline hover:text-[#0B0B0A]">
                 {LIFTOFF_PHOTO_CREDIT.name}
               </a>{' '}
               /{' '}
-              <a href="https://unsplash.com/?utm_source=cityage&utm_medium=referral" target="_blank" rel="noopener" className="underline hover:text-black">
+              <a href="https://unsplash.com/?utm_source=cityage&utm_medium=referral" target="_blank" rel="noopener" className="underline hover:text-[#0B0B0A]">
                 Unsplash
               </a>
               , used under the Unsplash License.
@@ -76,7 +76,7 @@ export default function MillerInterviewPage() {
           </figure>
 
           <blockquote className="border-t border-[#C5A059] border-b py-6 mb-12">
-            <p className="font-serif italic text-[1.15rem] md:text-[1.3rem] leading-[1.45] text-black">
+            <p className="font-serif italic text-[1.15rem] md:text-[1.3rem] leading-[1.45] text-[#F2EEE4]">
               Commercial space, once viewed negatively, is now mainstream.
             </p>
           </blockquote>
@@ -84,10 +84,10 @@ export default function MillerInterviewPage() {
           <div className="space-y-8">
             {EXCHANGES.map((turn) => (
               <div key={turn.q}>
-                <p className="font-serif italic text-[17px] md:text-[18px] leading-[1.7] text-black mb-4">
+                <p className="font-serif italic text-[17px] md:text-[18px] leading-[1.7] text-[#F2EEE4] mb-4">
                   {turn.q}
                 </p>
-                <p className="font-serif text-[17px] md:text-[18px] leading-[1.7] text-black">
+                <p className="font-serif text-[17px] md:text-[18px] leading-[1.7] text-[#F2EEE4]">
                   {turn.a}
                 </p>
               </div>

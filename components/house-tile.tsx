@@ -20,7 +20,7 @@ export function HouseTile({ entries }: { entries: HouseEntry[] }) {
   const pick = `(function(){var n=${entries.length};var e=document.getElementById('${id}');if(e)e.setAttribute('data-pick',String(Math.floor(Math.random()*n)));})();`
 
   return (
-    <div id={id} data-pick="0" className="house-tile bg-[#111111] text-[#F9F9F7] p-7">
+    <div id={id} data-pick="0" className="house-tile bg-[#111111] text-[#F2EEE4] p-7">
       <style>{`
         .house-tile > article { display: none; }
         ${entries.map((_, i) => `.house-tile[data-pick="${i}"] > article:nth-of-type(${i + 1}) { display: block; }`).join('\n        ')}
@@ -37,10 +37,10 @@ export function HouseTile({ entries }: { entries: HouseEntry[] }) {
             </div>
           </Link>
           <h3 className="type-rail-h mt-4 text-white">{entry.headline}</h3>
-          <p className="font-serif text-[15px] leading-[1.5] text-[#F9F9F7]/80 mt-2">{entry.body}</p>
+          <p className="font-serif text-[15px] leading-[1.5] text-[#F2EEE4]/80 mt-2">{entry.body}</p>
           <Link
             href={entry.href}
-            className="block w-full text-center bg-[#C5A059] text-black font-serif text-[12px] leading-none font-black uppercase tracking-[0.12em] px-5 py-3 mt-5 hover:bg-white transition-colors"
+            className="block w-full text-center bg-[#C5A059] text-[#0B0B0A] font-serif text-[12px] leading-none font-black uppercase tracking-[0.12em] px-5 py-3 mt-5 hover:bg-[#F2EEE4] transition-colors"
           >
             {entry.cta}
           </Link>

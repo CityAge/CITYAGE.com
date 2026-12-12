@@ -1,8 +1,8 @@
 /* people.html four-strip wall. House fonts. */
 
 #people-wall {
-  background: #F9F9F7;
-  color: #000;
+  background: #0B0B0A;
+  color: #F2EEE4;
 }
 
 #people-wall .reel-stack {
@@ -228,7 +228,7 @@
   font-family: var(--font-display), Georgia, serif;
   font-size: 28px;
   font-weight: 300;
-  color: #000;
+  color: #F2EEE4;
   outline: none;
 }
 
@@ -281,7 +281,7 @@
 }
 
 #people-wall .people-result {
-  background: #fff;
+  background: #141412;
   border: 1px solid rgba(0, 0, 0, 0.1);
   display: flex;
   gap: 12px;
@@ -331,7 +331,7 @@
 #people-wall .people-result-name {
   font-family: var(--font-display), Georgia, serif;
   font-size: 14px;
-  color: #000;
+  color: #F2EEE4;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

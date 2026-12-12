@@ -33,7 +33,7 @@ const SECTION_LINKS = [
 ] as const
 
 const HOUSE_LINK_CLASS =
-  'text-[11px] font-bold tracking-[0.12em] uppercase text-black hover:opacity-60 transition-opacity'
+  'py-2.5 text-[11px] font-bold tracking-[0.12em] uppercase text-[#F2EEE4] hover:opacity-60 transition-opacity'
 
 const isDesktop = () => typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches
 
@@ -105,7 +105,7 @@ export function MagazineUtilityBar() {
   }
 
   return (
-    <div className="border-b border-black/15 px-6 md:px-12 py-2">
+    <div className="border-b border-[#2A2824] px-6 md:px-12 py-2">
       <div className="max-w-[1400px] mx-auto flex items-center justify-between">
         <div className="flex items-center gap-5 md:gap-7">
           <button
@@ -113,7 +113,7 @@ export function MagazineUtilityBar() {
             aria-expanded={menuOpen}
             aria-label="Menu"
             onClick={() => setMenuOpen((open) => !open)}
-            className="flex items-center gap-2 text-[11px] font-black tracking-[0.15em] uppercase text-black hover:opacity-60 transition-opacity"
+            className="flex items-center gap-2 text-[11px] font-black tracking-[0.15em] uppercase text-[#F2EEE4] hover:opacity-60 transition-opacity"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16m-7 6h7" />
@@ -143,7 +143,7 @@ export function MagazineUtilityBar() {
                 role="menu"
                 aria-label="Events"
                 onKeyDown={onMenuKey}
-                className="absolute left-0 top-full z-50 mt-3 min-w-[230px] bg-[#F9F9F7] border border-[#D9D7D0]"
+                className="absolute left-0 top-full z-50 mt-3 min-w-[230px] bg-[#0B0B0A] border border-[#2A2824]"
               >
                 {EVENTS.map((ev) => (
                   <Link
@@ -151,7 +151,7 @@ export function MagazineUtilityBar() {
                     href={ev.href}
                     role="menuitem"
                     onClick={() => setEventsOpen(false)}
-                    className={`${HOUSE_LINK_CLASS} block px-5 py-3 border-b border-[#D9D7D0] last:border-b-0 whitespace-nowrap`}
+                    className={`${HOUSE_LINK_CLASS} block px-5 py-3 border-b border-[#2A2824] last:border-b-0 whitespace-nowrap`}
                   >
                     {ev.label}
                   </Link>
@@ -167,7 +167,7 @@ export function MagazineUtilityBar() {
           ))}
         </div>
         <div className="flex items-center gap-5 md:gap-7">
-          <Link href="/search" className="hover:opacity-60 transition-opacity text-black" aria-label="Search">
+          <Link href="/search" className="hover:opacity-60 transition-opacity text-[#F2EEE4]" aria-label="Search">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
               <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
@@ -175,7 +175,7 @@ export function MagazineUtilityBar() {
           <Link href="/contact?subject=contribute" className={`${HOUSE_LINK_CLASS} hidden md:block`}>
             Contribute
           </Link>
-          <Link href="/subscribe" className="bg-[#C5A059] text-black px-5 md:px-8 py-1.5 md:py-2 text-[10px] font-black tracking-[0.15em] uppercase hover:bg-black hover:text-[#C5A059] transition-all">
+          <Link href="/subscribe" className="bg-[#C5A059] text-[#0B0B0A] px-5 md:px-8 py-1.5 md:py-2 text-[10px] font-black tracking-[0.15em] uppercase hover:bg-[#F2EEE4] hover:text-[#0B0B0A] transition-all">
             Subscribe
           </Link>
         </div>
@@ -188,7 +188,7 @@ export function MagazineUtilityBar() {
           {/* Events: one entry, the franchises nested beneath it */}
           {EVENTS.length > 0 ? (
           <div className="flex flex-col gap-3">
-            <span className="text-[11px] font-bold tracking-[0.12em] uppercase text-black">Events</span>
+            <span className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#F2EEE4]">Events</span>
             {EVENTS.map((ev) => (
               <Link key={ev.href} href={ev.href} className={`${HOUSE_LINK_CLASS} pl-6`}>
                 {ev.label}
@@ -201,14 +201,14 @@ export function MagazineUtilityBar() {
               {link.label}
             </Link>
           ))}
-          <div className="border-t border-black/15 pt-3 mt-1 flex flex-col gap-3">
+          <div className="border-t border-[#2A2824] pt-3 mt-1 flex flex-col gap-3">
             {SECTION_LINKS.map((link) => (
               <Link key={link.href} href={link.href} className={HOUSE_LINK_CLASS}>
                 {link.label}
               </Link>
             ))}
           </div>
-          <div className="border-t border-black/15 pt-3 mt-1 flex flex-col gap-3">
+          <div className="border-t border-[#2A2824] pt-3 mt-1 flex flex-col gap-3">
             <Link href="/contact?subject=contribute" className={`${HOUSE_LINK_CLASS} md:hidden`}>
               Contribute
             </Link>

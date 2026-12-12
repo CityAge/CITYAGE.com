@@ -13,7 +13,7 @@ export const metadata = {
 
 export default function AIPolicy() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F9F7]">
+    <div className="min-h-screen flex flex-col bg-[#0B0B0A]">
       <MagazineHeader />
       <Navigation />
 
@@ -40,24 +40,24 @@ export default function AIPolicy() {
         {/* Policy content */}
         <article className="max-w-[680px] mx-auto px-6 py-16 md:py-24">
 
-          <p className="font-serif text-[19px] leading-[1.85] text-black/80 mb-8">
+          <p className="font-serif text-[19px] leading-[1.85] text-[#F2EEE4] mb-8">
             CityAge is built on human insight, human intuition, and the spark of human creation. We produce our own journalism and original content, building on our founder&apos;s decades of experience working at the top levels of media nationally and internationally. Everything we publish is directed, shaped, and approved by people.
           </p>
 
-          <p className="font-serif text-[19px] leading-[1.85] text-black/80 mb-8">
+          <p className="font-serif text-[19px] leading-[1.85] text-[#F2EEE4] mb-8">
             We use AI tools extensively — for research, data analysis, drafting, and image generation — because we believe they are among the most powerful instruments ever created for journalism and intelligence work. But the instruments do not play themselves. We direct the AI we use.
           </p>
 
-          <p className="font-serif text-[19px] leading-[1.85] text-black/80 mb-8">
+          <p className="font-serif text-[19px] leading-[1.85] text-[#F2EEE4] mb-8">
             We also credit and value the human-generated content we build upon. We do not go behind paywalls. We respect copyright. We link to original sources whenever possible, because we respect the journalists, researchers, and creators whose work informs ours. Their labour makes what we do possible, and we honour it.
           </p>
 
-          <p className="font-serif text-[19px] leading-[1.85] text-black/80 mb-8">
+          <p className="font-serif text-[19px] leading-[1.85] text-[#F2EEE4] mb-8">
             We are transparent. Every piece of content has a human in the loop. When we make mistakes — and we will — we correct them as quickly as we can.
           </p>
 
-          <div className="border-t border-black/10 pt-10 mt-10">
-            <p className="font-serif text-[19px] leading-[1.85] text-black/80 mb-10">
+          <div className="border-t border-[#2A2824] pt-10 mt-10">
+            <p className="font-serif text-[19px] leading-[1.85] text-[#F2EEE4] mb-10">
               That is the essence of TheHumanTouch.AI.
             </p>
           </div>
@@ -95,21 +95,21 @@ export default function AIPolicy() {
           </div>
 
           {/* ─── CONTRIBUTORS ─── */}
-          <div className="mt-16 pt-12 border-t border-black/10">
+          <div className="mt-16 pt-12 border-t border-[#2A2824]">
             <h2 className="font-serif font-black text-2xl tracking-tight mb-4">
               Contributors
             </h2>
-            <p className="font-serif text-[17px] leading-[1.8] text-black/70 mb-10">
+            <p className="font-serif text-[17px] leading-[1.8] text-[#F2EEE4] mb-10">
               CityAge welcomes contributors from both our networks and beyond. If you have something you&apos;d like to write, or you&apos;d like CityAge to cover a special report, please let us know.
             </p>
 
-            <div className="border border-black/20 bg-[#F9F9F7] px-5 py-8 md:px-8 md:py-10">
+            <div className="border border-[#2A2824] bg-[#0B0B0A] px-5 py-8 md:px-8 md:py-10">
               <NoteForm source="ai-policy" subject="something else" tone="light" />
             </div>
           </div>
 
-          <div className="mt-12 pt-8 border-t border-black/10 text-center">
-            <Link href="/" className="font-mono text-[10px] tracking-[0.2em] uppercase text-black/40 hover:text-[#C5A059] transition-colors">
+          <div className="mt-12 pt-8 border-t border-[#2A2824] text-center">
+            <Link href="/" className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#8A8475] hover:text-[#C5A059] transition-colors">
               ← Back to CityAge
             </Link>
           </div>

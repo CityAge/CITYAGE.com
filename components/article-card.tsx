@@ -34,7 +34,7 @@ export function ArticleCard({ id, title, vertical, tagline, excerpt, date, isLea
           <span className="story-link">{title}</span>
         </h2>
         {tagline && (
-          <p className="type-deck text-black/60 mb-3 lg:mb-4">
+          <p className="type-deck text-[#B8B2A4] mb-3 lg:mb-4">
             {tagline}
           </p>
         )}
@@ -86,14 +86,14 @@ export function ArticleCard({ id, title, vertical, tagline, excerpt, date, isLea
           </div>
         ) : (
           <div className="w-full aspect-[4/3] mb-5 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-            <span className="font-mono text-[9px] tracking-[0.2em] uppercase text-black/10">Photograph</span>
+            <span className="font-mono text-[9px] tracking-[0.2em] uppercase text-[#8A8475]">Photograph</span>
           </div>
         )}
         <span className="type-kicker">
           {vertical}
         </span>
         {title ? (
-          <h3 className="type-rail-h tracking-normal mt-2 mb-4 group-hover:text-[#1A365D] transition-colors">
+          <h3 className="type-rail-h tracking-normal mt-2 mb-4 group-hover:text-[#C5A059] transition-colors">
             {title}
           </h3>
         ) : null}
@@ -108,7 +108,7 @@ export function ArticleCard({ id, title, vertical, tagline, excerpt, date, isLea
         <span className="type-kicker">
           {vertical}
         </span>
-        <h3 className="type-rail-h tracking-normal mt-2 mb-2 group-hover:text-[#1A365D] transition-colors">
+        <h3 className="type-rail-h tracking-normal mt-2 mb-2 group-hover:text-[#C5A059] transition-colors">
           {title}
         </h3>
       </Link>
@@ -130,17 +130,17 @@ export function ArticleCard({ id, title, vertical, tagline, excerpt, date, isLea
           </div>
         ) : (
           <div className="w-full aspect-[4/3] mb-4 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-            <span className="font-mono text-[9px] tracking-[0.2em] uppercase text-black/10">Photograph</span>
+            <span className="font-mono text-[9px] tracking-[0.2em] uppercase text-[#8A8475]">Photograph</span>
           </div>
         )}
-        <span className="font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-black/70">
+        <span className="font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-[#F2EEE4]">
           {vertical}
         </span>
-        <h3 className="font-serif font-bold text-[17px] leading-snug tracking-tight mt-2 mb-2 group-hover:text-[#1A365D] transition-colors">
+        <h3 className="font-serif font-bold text-[17px] leading-snug tracking-tight mt-2 mb-2 group-hover:text-[#C5A059] transition-colors">
           {title}
         </h3>
         {(excerpt || tagline) && (
-          <p className="font-serif text-black/60 text-[15px] leading-[1.7] mb-2">
+          <p className="font-serif text-[#B8B2A4] text-[15px] leading-[1.7] mb-2">
             {excerpt || tagline}
           </p>
         )}
@@ -156,7 +156,7 @@ export function ArticleCard({ id, title, vertical, tagline, excerpt, date, isLea
   if (variant === 'category-list') {
     return (
       <Link href={href} className="block group">
-        <h4 className="font-serif font-bold text-[16px] leading-snug tracking-tight mb-2 group-hover:text-[#1A365D] transition-colors">
+        <h4 className="font-serif font-bold text-[16px] leading-snug tracking-tight mb-2 group-hover:text-[#C5A059] transition-colors">
           {title}
         </h4>
         <span className="type-meta">
@@ -171,7 +171,7 @@ export function ArticleCard({ id, title, vertical, tagline, excerpt, date, isLea
   return (
     <Link
       href={href}
-      className="block border-b border-black/10 group bg-[#F9F9F7] hover:bg-white transition-colors"
+      className="block border-b border-[#2A2824] group bg-[#0B0B0A] hover:bg-[#141412] transition-colors"
     >
       {image && (
         <div className={`w-full relative overflow-hidden bg-gray-200 ${isLead ? 'aspect-[16/10]' : 'aspect-video'}`}>
@@ -186,17 +186,17 @@ export function ArticleCard({ id, title, vertical, tagline, excerpt, date, isLea
 
       <div className={`${image ? 'px-5 py-4' : 'px-5 py-5'}`}>
         <div className="flex items-center gap-3 mb-2">
-          <span className="font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-black/70">
+          <span className="font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-[#F2EEE4]">
             {vertical}
           </span>
         </div>
 
-        <h2 className={`font-serif font-black leading-tight tracking-tight mb-2 group-hover:text-[#1A365D] transition-colors ${isLead ? 'text-xl md:text-2xl' : 'text-base md:text-lg'}`}>
+        <h2 className={`font-serif font-black leading-tight tracking-tight mb-2 group-hover:text-[#C5A059] transition-colors ${isLead ? 'text-xl md:text-2xl' : 'text-base md:text-lg'}`}>
           {title}
         </h2>
 
         {(excerpt || tagline) && (
-          <p className={`font-serif text-black/50 leading-relaxed mb-3 ${isLead ? 'text-sm' : 'text-xs'}`}>
+          <p className={`font-serif text-[#B8B2A4] leading-relaxed mb-3 ${isLead ? 'text-sm' : 'text-xs'}`}>
             {excerpt || tagline}
           </p>
         )}
@@ -207,7 +207,7 @@ export function ArticleCard({ id, title, vertical, tagline, excerpt, date, isLea
           </span>
           {readTime && (
             <>
-              <span className="text-black/15 text-[8px]">·</span>
+              <span className="text-[#8A8475] text-[8px]">·</span>
               <span className="type-meta">
                 {readTime}
               </span>

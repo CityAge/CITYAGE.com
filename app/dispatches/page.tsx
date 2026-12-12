@@ -27,19 +27,19 @@ export default async function DispatchesPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F9F7]">
+    <div className="min-h-screen flex flex-col bg-[#0B0B0A]">
       <MagazineHeader />
 
       <main className="flex-grow max-w-[900px] mx-auto w-full px-6 md:px-12 py-12">
         {/* Page header */}
-        <div className="border-b border-black pb-8 mb-10">
-          <Link href="/" className="font-mono text-[10px] tracking-[0.3em] text-[#C5A059] uppercase hover:text-black transition-colors">
+        <div className="border-b border-[#F2EEE4] pb-8 mb-10">
+          <Link href="/" className="font-mono text-[10px] tracking-[0.3em] text-[#C5A059] uppercase hover:text-[#0B0B0A] transition-colors">
             ← CityAge Home
           </Link>
           <h1 className="type-title mt-6 tracking-tight">
             Dispatches
           </h1>
-          <p className="font-serif italic text-black/50 text-lg mt-3">
+          <p className="font-serif italic text-[#B8B2A4] text-lg mt-3">
             Intelligence briefs from the CityAge.
           </p>
         </div>
@@ -62,22 +62,22 @@ export default async function DispatchesPage() {
                 <Link
                   key={brief.id}
                   href={`/dispatches/${brief.id}`}
-                  className="block py-8 border-b border-black/10 hover:border-black/30 transition-colors group"
+                  className="block py-8 border-b border-[#2A2824] hover:border-[#2A2824] transition-colors group"
                 >
                   <div className="flex items-center gap-4 mb-3">
                     <span className="type-kicker">
                       {brief.vertical}
                     </span>
-                    <span className="w-6 h-px bg-black/20" />
+                    <span className="w-6 h-px bg-[#2A2824]" />
                     <span className="type-meta">
                       {date}
                     </span>
                   </div>
-                  <h2 className="type-rail-h text-black group-hover:text-[#1A365D] transition-colors mb-2">
+                  <h2 className="type-rail-h text-[#F2EEE4] group-hover:text-[#C5A059] transition-colors mb-2">
                     {brief.title}
                   </h2>
                   {tagline && (
-                    <p className="type-deck text-black/40">
+                    <p className="type-deck text-[#8A8475]">
                       {tagline}
                     </p>
                   )}
@@ -86,7 +86,7 @@ export default async function DispatchesPage() {
             })}
           </div>
         ) : (
-          <p className="font-serif italic text-black/30 text-lg">
+          <p className="font-serif italic text-[#8A8475] text-lg">
             No published dispatches yet.
           </p>
         )}

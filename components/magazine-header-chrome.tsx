@@ -20,7 +20,9 @@ export function CityAgeMark({
   size: 'large' | 'compact'
   id?: string
 }) {
-  const src = tone === 'cream' ? LOGO_BLACK : LOGO_WHITE
+  // Black and gold house look: the white drawn mark everywhere.
+  void tone
+  const src = LOGO_WHITE
   return (
     <Link id={id} href="/" className="inline-flex items-center justify-center">
       <img
@@ -38,14 +40,14 @@ export function CityAgeMark({
 
 export function VerticalNav({ hideOnPhone = false }: { hideOnPhone?: boolean } = {}) {
   return (
-    <div className={`border-b-2 border-black${hideOnPhone ? ' max-lg:hidden' : ''}`}>
+    <div className={`border-b-2 border-[#F2EEE4]${hideOnPhone ? ' max-lg:hidden' : ''}`}>
       <div className="ca-rail max-w-[1400px] mx-auto flex items-center justify-start lg:justify-center overflow-x-auto lg:overflow-visible px-4 md:px-12">
         {['Power', 'Money', 'Cities', 'Frontiers', 'Culture'].map((name, i) => (
           <div key={name} className="flex items-center shrink-0">
-            {i > 0 && <span className="text-black/60 mx-2.5 md:mx-6 text-base font-normal">|</span>}
+            {i > 0 && <span className="text-[#B8B2A4] mx-2.5 md:mx-6 text-base font-normal">|</span>}
             <a
               href={`/${name.toLowerCase()}`}
-              className="px-2.5 md:px-5 py-4 text-[13px] md:text-[16px] font-black tracking-[0.15em] uppercase text-black hover:opacity-50 transition-opacity"
+              className="px-2.5 md:px-5 py-4 text-[13px] md:text-[16px] font-black tracking-[0.15em] uppercase text-[#F2EEE4] hover:opacity-50 transition-opacity"
             >
               {name}
             </a>

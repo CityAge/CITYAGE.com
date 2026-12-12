@@ -22,30 +22,30 @@
 }
 
 :root {
-  --background: #F9F9F7;
-  --foreground: #000000;
-  --card: #FFFFFF;
-  --card-foreground: #000000;
-  --popover: #FFFFFF;
-  --popover-foreground: #000000;
-  --primary: #000000;
-  --primary-foreground: #F9F9F7;
-  --secondary: #F0EEE9;
-  --secondary-foreground: #000000;
-  --muted: #F0EEE9;
-  --muted-foreground: #666666;
+  --background: #0B0B0A;
+  --foreground: #F2EEE4;
+  --card: #141412;
+  --card-foreground: #F2EEE4;
+  --popover: #141412;
+  --popover-foreground: #F2EEE4;
+  --primary: #F2EEE4;
+  --primary-foreground: #0B0B0A;
+  --secondary: #1A1916;
+  --secondary-foreground: #F2EEE4;
+  --muted: #1A1916;
+  --muted-foreground: #8A8475;
   --accent: #C5A059;
-  --accent-foreground: #000000;
+  --accent-foreground: #0B0B0A;
   --destructive: #dc2626;
   --destructive-foreground: #FFFFFF;
-  --border: #000000;
-  --input: #E8E6E1;
+  --border: #2A2824;
+  --input: #2A2824;
   --ring: #C5A059;
   --radius: 0px;
   --gold: #C5A059;
   --navy: #1A365D;
-  --cream: #F9F9F7;
-  --rule: #D9D7D0;
+  --cream: #0B0B0A;
+  --rule: #2A2824;
 
   /* Type scale. Sizes only; see DECISIONS.md. */
   --type-lead-h: 40px;   --type-lead-h-lh: 1.08; --type-lead-h-w: 600;
@@ -53,7 +53,7 @@
   --type-deck: 18px;     --type-deck-lh: 1.5;    --type-deck-w: 500;
   --type-body: 17px;     --type-body-lh: 1.6;    --type-body-w: 400;
   --type-kicker: 12px;   --type-kicker-ls: 0.12em; --type-kicker-color: #C5A059;
-  --type-meta: 12px;     --type-meta-ls: 0.08em;   --type-meta-color: #6B6B6B;
+  --type-meta: 12px;     --type-meta-ls: 0.08em;   --type-meta-color: #8A8475;
   /* Page and section titles: ~0.7x their former size, same family as the lead. */
   --type-title: 35px;    --type-title-lh: 1.1;   --type-title-w: 500;
   --type-section: 22px;  --type-section-lh: 1.2; --type-section-w: 500;
@@ -145,7 +145,7 @@
 }
 
 .tagline-lock {
-  color: #000000;
+  color: #B8B2A4;
   text-align: center;
   letter-spacing: 0.15em;
   font-weight: 800;
@@ -154,14 +154,14 @@
 }
 
 ::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: #F9F9F7; }
-::-webkit-scrollbar-thumb { background: #000; }
+::-webkit-scrollbar-track { background: #0B0B0A; }
+::-webkit-scrollbar-thumb { background: #2A2824; }
 
 @keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-100%); } }
 .animate-marquee { animation: marquee 65s linear infinite; }
 .animate-marquee:hover { animation-play-state: paused; }
 
-::selection { background: #1A365D; color: white; }
+::selection { background: #C5A059; color: #0B0B0A; }
 
 @keyframes reel-left {
   from { transform: translateX(0); }

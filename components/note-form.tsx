@@ -31,12 +31,12 @@ export function NoteForm({
 }) {
   const [status, setStatus] = useState<Status>('idle')
   const dark = tone === 'dark'
-  const ink = dark ? 'text-[#F9F9F7]' : 'text-black'
-  const rule = dark ? 'border-[#F9F9F7]/45' : 'border-black/45'
-  const ph = dark ? 'placeholder:text-[#F9F9F7]/70' : 'placeholder:text-black/60'
+  const ink = dark ? 'text-[#F2EEE4]' : 'text-black'
+  const rule = dark ? 'border-[#F2EEE4]/45' : 'border-black/45'
+  const ph = dark ? 'placeholder:text-[#F2EEE4]/70' : 'placeholder:text-black/60'
   // The blanks: a hairline underline, no box, brass when focused.
   const blank = `inline-block max-w-full bg-transparent border-0 border-b ${rule} rounded-none px-1 py-0 font-serif font-normal not-italic ${ink} ${ph} placeholder:italic placeholder:font-light outline-none focus:border-[#C5A059] focus:border-b-2 transition-colors`
-  const muted = dark ? 'text-[#F9F9F7]/70' : 'text-black/70'
+  const muted = dark ? 'text-[#F2EEE4]/70' : 'text-black/70'
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -82,7 +82,7 @@ export function NoteForm({
             subject
           </option>
           {SUBJECTS.map((s) => (
-            <option key={s} value={s} className="text-black bg-[#F9F9F7]">
+            <option key={s} value={s} className="text-[#F2EEE4] bg-[#0B0B0A]">
               {s}
             </option>
           ))}
@@ -114,7 +114,7 @@ export function NoteForm({
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="bg-[#C5A059] text-black px-8 py-3 text-[11px] font-black tracking-[0.15em] uppercase hover:bg-black hover:text-[#C5A059] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059] transition-colors disabled:opacity-50"
+          className="bg-[#C5A059] text-[#0B0B0A] px-8 py-3 text-[11px] font-black tracking-[0.15em] uppercase hover:bg-[#F2EEE4] hover:text-[#0B0B0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059] transition-colors disabled:opacity-50"
         >
           {status === 'sending' ? 'Sending' : 'Send the note'}
         </button>

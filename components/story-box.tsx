@@ -19,7 +19,7 @@ export function StoryBox({ story }: { story: SectionStory }) {
             {story.headline}
           </Link>
         </h3>
-        {story.deck ? <p className="type-deck text-black/60 mt-3">{story.deck}</p> : null}
+        {story.deck ? <p className="type-deck text-[#B8B2A4] mt-3">{story.deck}</p> : null}
         <span className="type-meta block mt-3">{story.readMin} min read</span>
       </article>
     )

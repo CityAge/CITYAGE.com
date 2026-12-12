@@ -9,7 +9,7 @@ import { fetchSectionStories, type SectionName } from '@/lib/magazine'
  * and between rows; one column on phones, rule between every story.
  */
 const CELL =
-  'border-t border-[#D9D7D0] py-7 first:border-t-0 first:pt-0 ' +
+  'border-t border-[#2A2824] py-7 first:border-t-0 first:pt-0 ' +
   'md:[&:nth-child(-n+3)]:border-t-0 md:[&:nth-child(-n+3)]:pt-0 ' +
   'md:[&:not(:nth-child(3n+1))]:border-l md:[&:not(:nth-child(3n+1))]:pl-8 md:[&:not(:nth-child(3n))]:pr-8'
 
@@ -17,16 +17,16 @@ export async function SectionPage({ name }: { name: SectionName }) {
   const stories = await fetchSectionStories(name)
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F9F7]">
+    <div className="min-h-screen flex flex-col bg-[#0B0B0A]">
       <MagazineHeader />
 
       <main className="flex-grow max-w-[1400px] mx-auto w-full px-6 md:px-12 py-10 md:py-14">
-        <div className="border-b border-black pb-6 mb-10">
+        <div className="border-b border-[#F2EEE4] pb-6 mb-10">
           <h1 className="type-title tracking-tight">{name}</h1>
         </div>
 
         {stories.length === 0 ? (
-          <p className="type-body text-black/60">
+          <p className="type-body text-[#B8B2A4]">
             No published stories in {name} yet.
           </p>
         ) : (

@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#F9F9F7',
+  themeColor: '#0B0B0A',
 }
 
 export default function RootLayout({
@@ -57,7 +57,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={jetbrains.variable}
-      style={{ backgroundColor: '#F9F9F7' }}
+      style={{ backgroundColor: '#0B0B0A' }}
     >
       <head>
         <link
@@ -77,13 +77,13 @@ export default function RootLayout({
         <style
           dangerouslySetInnerHTML={{
             __html:
-              'html,body{background:#F9F9F7}.ca-photo{position:relative;overflow:hidden;display:block;width:100%}.ca-photo-banner{height:128px;max-width:1000px;width:calc(100% - 3rem);margin:0 auto}@media (min-width:768px){.ca-photo-banner{height:240px}}.ca-photo-lead{aspect-ratio:4/3}.ca-photo-well{aspect-ratio:4/3}.ca-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}',
+              'html,body{background:#0B0B0A}.ca-photo{position:relative;overflow:hidden;display:block;width:100%}.ca-photo-banner{height:128px;max-width:1000px;width:calc(100% - 3rem);margin:0 auto}@media (min-width:768px){.ca-photo-banner{height:240px}}.ca-photo-lead{aspect-ratio:4/3}.ca-photo-well{aspect-ratio:4/3}.ca-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}',
           }}
         />
       </head>
       <body
-        className="font-serif antialiased bg-[#F9F9F7] text-black selection:bg-[#1A365D] selection:text-white"
-        style={{ backgroundColor: '#F9F9F7' }}
+        className="font-serif antialiased bg-[#0B0B0A] text-[#F2EEE4] selection:bg-[#C5A059] selection:text-[#0B0B0A]"
+        style={{ backgroundColor: '#0B0B0A' }}
       >
         {children}
         <Analytics />

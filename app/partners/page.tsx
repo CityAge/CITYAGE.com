@@ -130,7 +130,7 @@ const NAMES = [
 
 export default function PartnersPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F9F7]">
+    <div className="min-h-screen flex flex-col bg-[#0B0B0A]">
       <MagazineHeader />
 
       <main className="flex-grow">
@@ -139,13 +139,13 @@ export default function PartnersPage() {
             <h1 className="type-kicker block mb-6">
               Knowledge Partners
             </h1>
-            <p className="type-deck text-black/70 mb-10">
+            <p className="type-deck text-[#F2EEE4] mb-10">
               The organisations that have worked with CityAge since 2012.
             </p>
-            <p className="type-body text-black">
+            <p className="type-body text-[#F2EEE4]">
               {NAMES.join(' · ')}
             </p>
-            <p className="type-body text-black mt-12">
+            <p className="type-body text-[#F2EEE4] mt-12">
               To bring your organisation into a CityAge room,{' '}
               <Link href="/contact?subject=sponsoring" className="underline underline-offset-4 decoration-1 hover:decoration-2">
                 write to us

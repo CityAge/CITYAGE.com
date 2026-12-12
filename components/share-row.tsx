@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react'
 
-const LABEL = 'font-serif text-[12px] leading-none uppercase tracking-[0.08em] text-[#6B6B6B]'
-const LINK = 'font-serif text-[12px] leading-none uppercase tracking-[0.08em] text-black hover:underline underline-offset-4'
+const LABEL = 'font-serif text-[12px] leading-none uppercase tracking-[0.08em] text-[#8A8475]'
+const LINK = 'font-serif text-[12px] leading-none uppercase tracking-[0.08em] text-[#F2EEE4] hover:underline underline-offset-4'
 
 /**
  * SHARE · LinkedIn · X · Email · Copy link. Text only, no icons, no colour.
@@ -56,7 +56,7 @@ export function ShareRow({ url, title, align = 'start' }: { url: string; title: 
           <a href={link.href} target={link.href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener" className={LINK}>
             {link.label}
           </a>
-          <span className="text-black/25" aria-hidden="true">·</span>
+          <span className="text-[#8A8475]" aria-hidden="true">·</span>
         </span>
       ))}
       <button type="button" onClick={copy} className={LINK} aria-live="polite">

@@ -51,7 +51,7 @@ export function MagazineFooter() {
           <p className="text-white/80 text-[16px] md:text-[17px] leading-relaxed max-w-[360px]">Earth’s two per cent. Where human and financial capital meet.</p>
           <a
             href="/subscribe"
-            className="inline-block bg-[#C5A059] text-black px-8 py-2.5 text-[11px] font-black tracking-[0.15em] uppercase hover:bg-white transition-colors"
+            className="inline-block bg-[#C5A059] text-[#0B0B0A] px-8 py-2.5 text-[11px] font-black tracking-[0.15em] uppercase hover:bg-[#F2EEE4] transition-colors"
           >
             Subscribe
           </a>

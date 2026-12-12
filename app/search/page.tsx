@@ -47,15 +47,15 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const { results, error } = term ? await searchPublished(term) : { results: [], error: false }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F9F7]">
+    <div className="min-h-screen flex flex-col bg-[#0B0B0A]">
       <MagazineHeader />
       <main className="flex-grow w-full max-w-[900px] mx-auto px-6 py-12 md:py-16">
         <h1 className="font-serif text-[40px] font-bold leading-tight mb-8">Search CityAge</h1>
-        <form action="/search" method="get" role="search" className="flex gap-3 border-b-2 border-black pb-3">
+        <form action="/search" method="get" role="search" className="flex gap-3 border-b-2 border-[#F2EEE4] pb-3">
           <label htmlFor="site-search" className="sr-only">Search stories</label>
           <input id="site-search" name="q" type="search" defaultValue={term} maxLength={120} autoFocus
             placeholder="Search stories" className="min-w-0 flex-1 bg-transparent text-[18px] outline-none" />
-          <button type="submit" className="bg-black text-white px-5 py-2 text-[14px] font-bold hover:bg-[#C5A059] hover:text-black">Search</button>
+          <button type="submit" className="bg-black text-white px-5 py-2 text-[14px] font-bold hover:bg-[#C5A059] hover:text-[#0B0B0A]">Search</button>
         </form>
         {term && (
           <div className="mt-10" aria-live="polite">
@@ -64,7 +64,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             <ol className="divide-y divide-black/15">
               {results.map((story) => (
                 <li key={story.id} className="py-6">
-                  <span className="text-[12px] font-bold uppercase tracking-wider text-black/60">{story.vertical}</span>
+                  <span className="text-[12px] font-bold uppercase tracking-wider text-[#B8B2A4]">{story.vertical}</span>
                   <h3 className="font-serif text-[24px] font-semibold leading-snug mt-1">
                     <Link href={storyHref(story)} className="hover:underline">{story.headline}</Link>
                   </h3>

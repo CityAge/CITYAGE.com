@@ -4,6 +4,7 @@ import { CampaignBanner } from '@/components/campaign-banner'
 import { MagazineHeader } from '@/components/magazine-header'
 import { MagazineFooter } from '@/components/magazine-footer'
 import { StageBand } from '@/components/stage-band'
+import { LiveStrip, TwoPerCent, PostalCodeEditions, SundayLetter } from '@/components/house-bands'
 import { ArticleCard } from '@/components/article-card'
 import { HeroGrid } from '@/components/hero-grid'
 import { StoryBox } from '@/components/story-box'
@@ -67,7 +68,7 @@ const MILLER_READ_MIN = 2
 /** One column of the well: stacked boxes with a rule between each. */
 function WellColumn({ stories, head }: { stories: SectionStory[]; head?: React.ReactNode }) {
   return (
-    <div className="flex flex-col divide-y divide-[#D9D7D0]">
+    <div className="flex flex-col divide-y divide-[#2A2824]">
       {head ? <div className="pb-7">{head}</div> : null}
       {stories.map((story) => (
         <div key={story.id} className="py-7 first:pt-0 last:pb-0">
@@ -93,13 +94,14 @@ export default async function Home() {
   const columnThree = sideStories.filter((_, i) => i % 2 === 1)
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F9F7]">
+    <div className="min-h-screen flex flex-col bg-[#0B0B0A]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_LD) }} />
       {NEXT_WEST_OPEN ? <CampaignBanner /> : null}
 
       <MagazineHeader hideRailOnPhone mastheadIsH1 />
+      <LiveStrip />
 
-      <main className="flex-grow max-w-[1400px] mx-auto w-full bg-[#F9F9F7]">
+      <main className="flex-grow max-w-[1400px] mx-auto w-full bg-[#0B0B0A]">
         <span id="power" className="paper-anchor" />
         <span id="money" className="paper-anchor" />
         <span id="cities" className="paper-anchor" />
@@ -125,14 +127,14 @@ export default async function Home() {
               href={MILLER_HREF}
             />
             {belowLead ? (
-              <article className="mt-7 pt-7 border-t border-[#D9D7D0]">
+              <article className="mt-7 pt-7 border-t border-[#2A2824]">
                 <span className="type-kicker">{belowLead.vertical}</span>
                 <h3 className="type-rail-h mt-2">
                   <Link href={storyHref(belowLead)} className="story-link">
                     {belowLead.headline}
                   </Link>
                 </h3>
-                {belowLead.deck ? <p className="type-deck text-black/60 mt-3">{belowLead.deck}</p> : null}
+                {belowLead.deck ? <p className="type-deck text-[#B8B2A4] mt-3">{belowLead.deck}</p> : null}
                 <span className="type-meta block mt-3">{belowLead.readMin} min read</span>
               </article>
             ) : null}
@@ -155,6 +157,10 @@ export default async function Home() {
         priority={false}
       />
       ) : null}
+
+      <TwoPerCent />
+      <PostalCodeEditions />
+      <SundayLetter />
 
       <StageBand top={doorTop} bottom={doorBottom} />
       <MagazineFooter />
