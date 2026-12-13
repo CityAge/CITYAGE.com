@@ -119,6 +119,38 @@
 .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 11px; color: var(--faint); line-height: 2; padding: 34px 0 54px; }
 .foot b { color: var(--ink); }
 
+
+/* Four beats: the commercial space economy, seen from 78521 */
+.beats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 56px; border-top: 4px solid var(--ink); }
+.beat { padding: 20px 22px 28px; border-right: 1px solid var(--hair); scroll-margin-top: 16px; }
+.beat:first-child { padding-left: 0; }
+.beat:last-child { border-right: 0; padding-right: 0; }
+.beatK { font-size: 12px; font-weight: 600; color: var(--ink); }
+.beatWatch { margin: 10px 0 0; font-size: 16px; line-height: 1.45; color: var(--soft); font-style: italic; }
+.beatList { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--hair); }
+.beatList li { padding: 14px 0; border-bottom: 1px solid var(--hair); }
+.beatList a { text-decoration: none; }
+.beatH { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.22; }
+.beatDeck { margin: 6px 0 0; font-size: 15.5px; line-height: 1.4; color: var(--soft); }
+.beatEmpty { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--hair); font-size: 10.5px; color: var(--faint); }
+
+/* Letters */
+.letters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin-top: 34px; }
+.letter { padding: 20px 0; border-bottom: 1px solid var(--hair); }
+.letterH { margin: 0 0 8px; font-size: 21px; font-weight: 600; line-height: 1.25; }
+.letterP { margin: 0; font-size: 17px; color: var(--ink); }
+.letterBy { margin: 12px 0 0; font-size: 10.5px; color: var(--gold); }
+.writeIn { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; border: 1px solid var(--hair); padding: 26px 28px; }
+.writeP { margin: 0; max-width: 640px; font-size: 18px; color: var(--soft); }
+.writeP b { color: var(--ink); }
+.writeBtn { display: inline-block; border: 1px solid var(--gold); color: var(--gold) !important; text-decoration: none; font-size: 12px; font-weight: 600; padding: 14px 22px; }
+.writeBtn:hover { background: var(--gold); color: var(--bg) !important; }
+
+/* Founding Underwriter */
+.under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 11px; color: var(--soft); padding: 22px 0; border-bottom: 1px solid var(--hair); }
+.under b { color: var(--gold); font-weight: 600; }
+.under a { text-decoration: none; color: var(--ink); }
+
 @media (max-width: 820px) {
   .wrap { padding: 0 20px; }
   .cells { grid-template-columns: 1fr 1fr; }
@@ -133,4 +165,13 @@
   .secWhat { display: none; }
   .coords { text-align: left; }
   .mapbox { padding: 16px 12px 10px; }
+  .beats { grid-template-columns: 1fr; }
+  .beat { padding: 22px 0 !important; border-right: 0; border-bottom: 1px solid var(--hair); }
+  .letters { grid-template-columns: 1fr; }
+  .writeIn { padding: 22px 20px; }
+}
+@media (min-width: 821px) and (max-width: 1080px) {
+  .beats { grid-template-columns: 1fr 1fr; }
+  .beat { padding-left: 0; }
+  .beat:nth-child(2n) { border-right: 0; padding-right: 0; padding-left: 22px; }
 }
