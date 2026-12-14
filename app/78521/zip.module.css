@@ -5,9 +5,10 @@
   --ink: #F2EEE4;
   --soft: #B8B2A4;
   --faint: #8A8475;
-  --hair: #2A2824;
+  --hair: #34312B;
   --gold: #C5A059;
-  --bg: #0B0B0A;
+  --bg: #161513;
+  --toast: #221F1B;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-serif);
@@ -106,7 +107,7 @@
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 34px; align-items: start; }
 .pull { margin: 0; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.28; font-weight: 500; font-style: italic; }
 
-.sub { margin-top: 76px; background: var(--gold); color: var(--bg); padding: 56px 0 60px; }
+.sub { margin-top: 0; background: var(--gold); color: var(--bg); padding: 56px 0 60px; }
 .subZip { font-weight: 800; font-size: clamp(56px, 10vw, 96px); line-height: 0.9; letter-spacing: -0.04em; }
 .subH { margin: 22px 0 0; font-weight: 700; letter-spacing: -0.01em; font-size: clamp(26px, 4vw, 38px); line-height: 1.12; max-width: 640px; }
 .subP { margin: 14px 0 0; max-width: 560px; color: #2A2824; }
@@ -134,7 +135,9 @@
 .beatDeck { margin: 6px 0 0; font-size: 15.5px; line-height: 1.4; color: var(--soft); }
 .beatEmpty { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--hair); font-size: 10.5px; color: var(--faint); }
 
-/* Letters */
+/* Letters sit on the warm "toast" band, the way the papers set off Opinion */
+.toast { background: var(--toast); margin-top: 72px; padding: 8px 0 64px; scroll-margin-top: 16px; }
+.toast .secHead { margin-top: 56px; }
 .letters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin-top: 34px; }
 .letter { padding: 20px 0; border-bottom: 1px solid var(--hair); }
 .letterH { margin: 0 0 8px; font-size: 21px; font-weight: 600; line-height: 1.25; }

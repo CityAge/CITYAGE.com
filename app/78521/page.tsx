@@ -79,7 +79,7 @@ function CorridorMap() {
     <svg viewBox="0 0 960 470" role="img" aria-label="Schematic map of the corridor: Starbase at the centre, with lines to the Port of Brownsville, the refinery, Mexico, Louisiana, the Space Coast in Florida and Washington">
       <defs>
         <pattern id="zipHatch" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-          <line x1="0" y1="0" x2="0" y2="9" stroke="#2A2824" strokeWidth="1.4" />
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#34312B" strokeWidth="1.4" />
         </pattern>
       </defs>
       {/* Gulf of Mexico */}
@@ -235,7 +235,10 @@ export default async function Zip78521() {
           <p className={s.mapNote}><b>The geography is the story.</b> The rockets launch from one beach in Texas. The steel, the fuel, the money, the rules and the rivals come from everywhere on this map.</p>
         </section>
 
-        <section id="letters" className={s.section}>
+      </div>
+
+      <section id="letters" className={s.toast}>
+        <div className={s.wrap}>
           <SecHead n="06" title="Letters" what={['From readers in the space economy', 'Edited for length']} />
           {letters.length ? (
             <div className={s.letters}>
@@ -254,8 +257,8 @@ export default async function Zip78521() {
             </p>
             <a className={`${s.mono} ${s.writeBtn}`} href={LETTERS_MAIL}>Send a letter</a>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
 
       <section className={s.sub} aria-labelledby="zipSub">
         <div className={s.wrap}>
