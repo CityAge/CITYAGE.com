@@ -1,0 +1,122 @@
+/* 78521: The View From Starbase. Essay-led, written by people.
+   House look: warm charcoal, off-white, gold; Newsreader throughout.
+   Letters sit on the warm toast band. */
+
+.page {
+  --ink: #F2EEE4;
+  --soft: #B8B2A4;
+  --faint: #8A8475;
+  --hair: #34312B;
+  --gold: #C5A059;
+  --bg: #161513;
+  --toast: #221F1B;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+.page a { color: inherit; text-decoration: none; }
+.page a:hover { color: var(--gold); }
+.page ::selection { background: var(--gold); color: var(--bg); }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+.goldText { color: var(--gold); font-weight: 600; }
+
+/* Masthead */
+.top { border-bottom: 1px solid var(--hair); }
+.topRow { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; font-size: 15px; }
+.house { font-weight: 600; letter-spacing: 0.02em; }
+.subLink { border: 1px solid var(--gold); color: var(--gold) !important; padding: 7px 16px; border-radius: 999px; font-size: 14px; }
+.subLink:hover { background: var(--gold); color: var(--bg) !important; }
+
+.mast { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 36px; padding: 18px 0 8px; }
+.zip { font-weight: 700; color: var(--gold); font-size: clamp(84px, 15vw, 168px); line-height: 0.85; letter-spacing: -0.04em; }
+.mastText { flex: 1 1 320px; min-width: 0; padding-bottom: 8px; }
+.title { margin: 0; font-size: clamp(28px, 3.6vw, 40px); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; }
+.promise { margin: 8px 0 0; font-size: 19px; color: var(--soft); font-style: italic; max-width: 520px; }
+
+.today { margin: 18px 0 0; padding: 14px 0 20px; border-top: 1px solid var(--hair); font-size: 16px; color: var(--soft); }
+.dot { color: var(--gold); font-size: 11px; margin-right: 6px; vertical-align: 2px; }
+
+/* Bylines */
+.byline { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 14.5px; color: var(--soft); }
+.byline b { color: var(--ink); font-weight: 600; }
+.label { color: var(--faint); }
+.avatar {
+  flex: none; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--toast); border: 1px solid var(--gold); color: var(--gold);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em;
+}
+
+/* This week */
+.leadGrid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 56px; padding: 52px 0 56px; border-bottom: 1px solid var(--hair); }
+.kicker { margin: 0 0 12px; font-size: 14px; color: var(--gold); font-style: italic; }
+.leadH { margin: 0; font-size: clamp(36px, 5vw, 58px); font-weight: 600; line-height: 1.06; letter-spacing: -0.02em; }
+.leadDeck { margin: 18px 0 0; font-size: clamp(19px, 2.2vw, 22px); line-height: 1.5; color: var(--soft); max-width: 640px; }
+
+.latest { border-left: 1px solid var(--hair); padding-left: 36px; }
+.sideH { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--faint); font-style: italic; }
+.list, .cards { list-style: none; margin: 0; padding: 0; }
+.item { padding: 18px 0; border-bottom: 1px solid var(--hair); }
+.item:last-child { border-bottom: 0; }
+.item .byline { margin: 0 0 10px; font-size: 13.5px; }
+.item .avatar { width: 24px; height: 24px; font-size: 9.5px; }
+.itemH { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.22; }
+.itemDeck { margin: 6px 0 0; font-size: 16.5px; line-height: 1.45; color: var(--soft); }
+.soon { margin: 14px 0 0; font-size: 16px; color: var(--faint); font-style: italic; }
+
+/* Columns */
+.column, .mapSec { padding: 52px 0 40px; border-bottom: 1px solid var(--hair); scroll-margin-top: 16px; }
+.colHead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px 48px; align-items: baseline; }
+.colH { margin: 0; font-size: clamp(28px, 3.4vw, 38px); font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
+.colWhat { margin: 0; font-size: 18px; color: var(--soft); max-width: 560px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin-top: 22px; }
+.cards .item { border-bottom: 0; border-top: 1px solid var(--hair); }
+
+.mapbox { margin-top: 28px; }
+.mapbox svg { width: 100%; height: auto; display: block; }
+
+/* Publisher */
+.publisher { display: flex; gap: 28px; align-items: flex-start; padding: 56px 0; max-width: 820px; }
+.bigAvatar {
+  flex: none; width: 88px; height: 88px; border-radius: 50%; border: 1.5px solid var(--gold);
+  background: var(--toast); color: var(--gold); display: flex; align-items: center; justify-content: center;
+  font-size: 28px; font-weight: 600;
+}
+.pubH { margin: 0; font-size: 30px; font-weight: 600; }
+.pubP { margin: 10px 0 0; font-size: 18px; color: var(--soft); }
+
+/* Letters on the toast band */
+.toast { background: var(--toast); padding: 56px 0 60px; scroll-margin-top: 16px; }
+.letters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin-top: 26px; }
+.letter { padding: 20px 0; border-top: 1px solid var(--hair); }
+.letterP { margin: 8px 0 0; font-size: 17px; }
+.writeP { margin: 30px 0 0; font-size: 18px; color: var(--soft); max-width: 720px; }
+.inline { color: var(--gold) !important; white-space: nowrap; }
+.inline:hover { color: var(--ink) !important; }
+
+/* Sign-up */
+.signup { padding: 64px 0; text-align: center; border-bottom: 1px solid var(--hair); }
+.signH { margin: 0 auto; font-size: clamp(30px, 4.4vw, 46px); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; max-width: 760px; }
+.signP { margin: 14px auto 0; font-size: 19px; color: var(--soft); max-width: 560px; }
+.signBtn {
+  display: inline-block; margin-top: 26px; background: var(--gold); color: var(--bg) !important;
+  padding: 14px 34px; border-radius: 999px; font-size: 16px; font-weight: 600;
+}
+.signBtn:hover { background: var(--ink); }
+
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 28px; padding: 28px 0 48px; font-size: 14.5px; color: var(--faint); }
+
+@media (max-width: 820px) {
+  .wrap { padding: 0 20px; }
+  .leadGrid { grid-template-columns: 1fr; gap: 36px; padding: 36px 0 40px; }
+  .latest { border-left: 0; padding-left: 0; border-top: 1px solid var(--hair); padding-top: 18px; }
+  .colHead { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
+  .letters { grid-template-columns: 1fr; }
+  .publisher { gap: 18px; }
+  .bigAvatar { width: 64px; height: 64px; font-size: 21px; }
+}

@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
-import s from './zip.module.css'
+import s from './ev.module.css'
 import { StarbaseClock } from './starbase-clock'
-import { Countdown } from './countdown'
-import { getLaunches, getWeather, getTides } from './live-data'
+import { getLaunches, getWeather } from './live-data'
 import { BEATS, getZipStories, type ZipStory } from './zip-stories'
 import { storyHref } from '@/lib/magazine'
 
@@ -10,16 +9,15 @@ export const revalidate = 1800
 
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { timeZone: 'America/Chicago', month: 'short', day: 'numeric' })
-const fmtTideTime = (t: string) => t.slice(11, 16)
+const fmtLong = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { timeZone: 'America/Chicago', month: 'long', day: 'numeric' })
 const cToF = (c: number) => Math.round(c * 9 / 5 + 32)
-const kmhToMph = (k: number) => Math.round(k / 1.609)
-const weekOf = () =>
-  new Date().toLocaleDateString('en-US', { timeZone: 'America/Chicago', month: 'long', day: 'numeric', year: 'numeric' })
 
 /**
- * 78521: The View From Starbase. The postal code as the lens on the commercial
- * space economy. Stories, letters and the lead come from the `magazine` table
- * (franchise = '78521'); see zip-stories.ts. Black and gold house look.
+ * 78521: The View From Starbase. An essay-led edition, written by people, about
+ * the commercial space economy seen from one postal code. Stories, the lead and
+ * letters come from the `magazine` table (franchise = '78521'); see zip-stories.ts.
+ * Warm charcoal and gold house look; Letters sit on the toast band.
  */
 export const metadata: Metadata = {
   title: '78521: The View From Starbase | CityAge',
@@ -27,48 +25,33 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-const NAV = [
-  ['pad', 'Pad & Federal'],
-  ['port', 'Port & Capital'],
-  ['corridor', 'The Corridor'],
-  ['life', 'Life in 78521'],
-  ['map', 'The Map'],
-  ['letters', 'Letters'],
-] as const
-
 const UNDERWRITER_MAIL = 'mailto:info@cityage.com?subject=78521%20Founding%20Underwriter'
 const LETTERS_MAIL = 'mailto:info@cityage.com?subject=Letter%20to%2078521'
 
-function SecHead({ n, title, what }: { n: string; title: string; what: [string, string] }) {
+function initials(name: string | null) {
+  return (name ?? 'CityAge').split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase()
+}
+
+function Byline({ name, date, label }: { name: string | null; date?: string | null; label?: string | null }) {
   return (
-    <div className={s.secHead}>
-      <span className={s.secNum}>{n}</span>
-      <h2 className={s.secH}>{title}</h2>
-      <div className={`${s.mono} ${s.secWhat}`}>{what[0]}<br />{what[1]}</div>
+    <div className={s.byline}>
+      <span className={s.avatar} aria-hidden="true">{initials(name)}</span>
+      <span>
+        <b>{name ?? 'CityAge'}</b>
+        {date ? <> · {fmtLong(date)}</> : null}
+        {label ? <> · <i className={s.label}>{label}</i></> : null}
+      </span>
     </div>
   )
 }
 
-function Beat({ n, id, name, watch, stories }: { n: string; id: string; name: string; watch: string; stories: ZipStory[] }) {
+function StoryItem({ st }: { st: ZipStory }) {
   return (
-    <section id={id} className={s.beat}>
-      <div className={`${s.mono} ${s.beatK}`}><span className={s.gold}>{n}</span> {name}</div>
-      <p className={s.beatWatch}>{watch}</p>
-      {stories.length ? (
-        <ul className={s.beatList}>
-          {stories.slice(0, 4).map((st) => (
-            <li key={st.id}>
-              <a href={storyHref(st)}>
-                <h3 className={s.beatH}>{st.headline}</h3>
-                {st.deck ? <p className={s.beatDeck}>{st.deck}</p> : null}
-              </a>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className={`${s.mono} ${s.beatEmpty}`}>First dispatches in preparation</p>
-      )}
-    </section>
+    <li className={s.item}>
+      <Byline name={st.author} date={st.published_at} />
+      <a href={storyHref(st)}><h3 className={s.itemH}>{st.headline}</h3></a>
+      {st.deck ? <p className={s.itemDeck}>{st.deck}</p> : null}
+    </li>
   )
 }
 
@@ -126,158 +109,148 @@ function CorridorMap() {
       <text x="858" y="56" textAnchor="end" {...serif} fontWeight="700" fontSize="17" fill="#F2EEE4">WASHINGTON</text>
       <text x="858" y="92" textAnchor="end" {...mono} fontSize="10.5" letterSpacing="2" fill="#8A8475">FAA · CONGRESS · PENTAGON</text>
 
-      <path d="M40 66 L40 26 M31 38 L40 24 L49 38" fill="none" stroke="#F2EEE4" strokeWidth="2" />
-      <text x="40" y="88" textAnchor="middle" {...mono} fontSize="12" fill="#F2EEE4">N</text>
     </svg>
   )
 }
 
 export default async function Zip78521() {
-  const [launches, weather, tides, stories] = await Promise.all([getLaunches(), getWeather(), getTides(), getZipStories()])
+  const [launches, weather, stories] = await Promise.all([getLaunches(), getWeather(), getZipStories()])
   const next = launches[0]
-  const firm = next && next.status !== 'TBD'
 
   const letters = stories.filter((st) => st.beat === 'Letters')
-  const beatStories = stories.filter((st) => st.beat !== 'Letters')
-  const lead = beatStories.find((st) => st.featured) ?? null
-  const byBeat = (name: string) => beatStories.filter((st) => st.beat === name && st.id !== lead?.id)
+  const pieces = stories.filter((st) => st.beat !== 'Letters')
+  const lead = pieces.find((st) => st.featured) ?? null
+  const latest = pieces.filter((st) => st.id !== lead?.id).slice(0, 3)
+  const byBeat = (name: string) => pieces.filter((st) => st.beat === name && st.id !== lead?.id).slice(0, 3)
 
   return (
     <main className={s.page}>
-      <div className={s.wrap}>
-        <header>
-          <div className={`${s.mono} ${s.topbar}`}>
-            <span>Week of {weekOf()}</span>
-            <span>Weekly · One read · Five minutes</span>
-            <a href="https://cityage.com">CityAge</a>
+      <header className={s.top}>
+        <div className={s.wrap}>
+          <div className={s.topRow}>
+            <a href="https://cityage.com" className={s.house}>CityAge</a>
+            <a href="#letter" className={s.subLink}>Subscribe</a>
           </div>
           <div className={s.mast}>
             <div className={s.zip}>78521</div>
-            <div className={`${s.mono} ${s.coords}`}>
-              <strong>26°N&nbsp;&nbsp;97°W</strong>
-              <span>Rio Grande Delta · Texas</span>
+            <div className={s.mastText}>
+              <h1 className={s.title}>The View From Starbase</h1>
+              <p className={s.promise}>Essays and reporting from the epicentre of the commercial space economy. Every Sunday.</p>
             </div>
           </div>
-          <h1 className={`${s.mono} ${s.view}`}>The View From Starbase</h1>
-          <p className={s.tagline}>
-            <b>From the epicentre of the commercial space economy.</b>{' '}
-            <i>Starbase, Brownsville, Boca Chica, and everywhere it connects.</i>
+          <p className={s.today}>
+            <span className={s.dot} aria-hidden="true">●</span> In Starbase it is <StarbaseClock />
+            {weather?.tempC != null ? <> and {cToF(weather.tempC)}°F{weather.text ? <>, {weather.text.toLowerCase()}</> : null}</> : null}.
+            {next ? <> The next Starship is set for no earlier than {fmtDate(next.net)}.</> : null}
           </p>
-        </header>
-
-        <div className={s.strip}>
-          <div className={`${s.mono} ${s.stripHead}`}><span><span className={s.gold}>●</span> The delta, measured</span><span>Live · refreshed every 30 minutes</span></div>
-          <div className={s.cells}>
-            <div className={s.cell}>
-              <div className={`${s.mono} ${s.cellK}`}>Next launch</div>
-              <div className={s.cellV}>{next ? (firm ? <Countdown iso={next.net} /> : `NET ${fmtDate(next.net)}`) : 'None listed'}</div>
-              <div className={s.cellS}>{next ? <>{next.name.split('|')[0].trim()} · {next.status === 'TBD' ? 'Date not firm' : next.statusName}</> : 'Starbase pads'}</div>
-            </div>
-            <div className={s.cell}>
-              <div className={`${s.mono} ${s.cellK}`}>Tide · Port Isabel</div>
-              <div className={s.cellV}>{tides[0] ? <>{tides[0].type} {fmtTideTime(tides[0].time)}</> : '—'}</div>
-              <div className={s.cellS}>{tides[0] ? <>{tides[0].feet.toFixed(1)} ft{tides[1] ? <> · then {tides[1].type.toLowerCase()} {fmtTideTime(tides[1].time)}</> : null}</> : 'NOAA'}</div>
-            </div>
-            <div className={s.cell}>
-              <div className={`${s.mono} ${s.cellK}`}>Starbase time</div>
-              <div className={s.cellV}><StarbaseClock /></div>
-              <div className={s.cellS}>US Central</div>
-            </div>
-            <div className={s.cell}>
-              <div className={`${s.mono} ${s.cellK}`}>Weather · Brownsville</div>
-              <div className={s.cellV}>{weather?.tempC != null ? <>{cToF(weather.tempC)}°F <span className={s.cellS}>{Math.round(weather.tempC)}°C</span></> : '—'}</div>
-              <div className={s.cellS}>{weather?.windKmh != null ? <>Wind {weather.windDir ?? ''} {kmhToMph(weather.windKmh)} mph</> : null}{weather?.text ? <> · {weather.text}</> : null}</div>
-            </div>
-          </div>
         </div>
-      </div>
-
-      <nav aria-label="Sections" className={s.nav}>
-        <div className={`${s.wrap} ${s.mono} ${s.navIn}`}>
-          {NAV.map(([id, name], i) => (
-            <a key={id} href={`#${id}`}><span>{String(i + 1).padStart(2, '0')}</span> {name}</a>
-          ))}
-        </div>
-      </nav>
+      </header>
 
       <div className={s.wrap}>
-        <div className={s.lead}>
-          <div className={`${s.mono} ${s.kicker}`}>{lead ? (lead.beat ?? 'This week') : 'Why 78521'}</div>
-          {lead ? (
-            <>
-              <h2 className={s.h1}><a href={storyHref(lead)}>{lead.headline}</a></h2>
-              {lead.deck ? <p className={s.stand}>{lead.deck}</p> : null}
-              <p className={`${s.mono} ${s.byline}`}>By <b>{lead.author ?? 'Miro Cernetig'}</b></p>
-            </>
-          ) : (
-            <>
-              <h2 className={s.h1}>The space economy runs through one postal code.</h2>
-              <p className={s.stand}>
-                SpaceX builds its rockets here. A company town has become a city. A port is turning into an energy and metals hub. A public beach sits between them. And every line of the business, from Louisiana to the Space Coast to Washington, leads back to this corner of Texas.
-              </p>
-              <p className={`${s.mono} ${s.byline}`}>By <b>Miro Cernetig</b> · Publisher</p>
-            </>
-          )}
-        </div>
+        <section className={s.leadGrid} aria-label="This week">
+          <article className={s.lead}>
+            {lead ? (
+              <>
+                <p className={s.kicker}>{lead.beat ?? 'This week'}</p>
+                <h2 className={s.leadH}><a href={storyHref(lead)}>{lead.headline}</a></h2>
+                {lead.deck ? <p className={s.leadDeck}>{lead.deck}</p> : null}
+                <Byline name={lead.author ?? 'Miro Cernetig'} date={lead.published_at} />
+              </>
+            ) : (
+              <>
+                <p className={s.kicker}>From the publisher</p>
+                <h2 className={s.leadH}>The space economy runs through one postal code.</h2>
+                <p className={s.leadDeck}>
+                  SpaceX builds its rockets here. A company town has become a city. A port is turning into an energy and metals hub, and a public beach sits between them. Every line of the business, from Louisiana to the Space Coast to Washington, leads back to this corner of Texas. This is where we will watch it from.
+                </p>
+                <Byline name="Miro Cernetig" label="Publisher" />
+              </>
+            )}
+          </article>
 
-        <div className={s.beats}>
-          {BEATS.map((b, i) => (
-            <Beat key={b.id} n={String(i + 1).padStart(2, '0')} id={b.id} name={b.name} watch={b.watch} stories={byBeat(b.name)} />
-          ))}
-        </div>
-
-        <section id="map" className={s.section}>
-          <SecHead n="05" title="The Map" what={['Everything connects here', 'Schematic, not to scale']} />
-          <div className={s.mapbox}>
-            <CorridorMap />
-            <div className={`${s.mono} ${s.mapCap}`}><span>Schematic, not to scale</span><span>One pad · One port · One coast · One business</span></div>
-          </div>
-          <p className={s.mapNote}><b>The geography is the story.</b> The rockets launch from one beach in Texas. The steel, the fuel, the money, the rules and the rivals come from everywhere on this map.</p>
+          <aside className={s.latest}>
+            <h2 className={s.sideH}>Latest</h2>
+            {latest.length ? (
+              <ul className={s.list}>{latest.map((st) => <StoryItem key={st.id} st={st} />)}</ul>
+            ) : (
+              <p className={s.soon}>The first dispatches arrive with the first Sunday letter.</p>
+            )}
+          </aside>
         </section>
 
+        {BEATS.map((b) => {
+          const items = byBeat(b.name)
+          return (
+            <section key={b.id} id={b.id} className={s.column}>
+              <div className={s.colHead}>
+                <h2 className={s.colH}>{b.name}</h2>
+                <p className={s.colWhat}>{b.watch}</p>
+              </div>
+              {items.length ? (
+                <ul className={s.cards}>{items.map((st) => <StoryItem key={st.id} st={st} />)}</ul>
+              ) : (
+                <p className={s.soon}>First dispatches in preparation.</p>
+              )}
+            </section>
+          )
+        })}
+
+        <section className={s.mapSec} aria-labelledby="mapH">
+          <div className={s.colHead}>
+            <h2 id="mapH" className={s.colH}>Everything connects here</h2>
+            <p className={s.colWhat}>The rockets launch from one beach in Texas. The steel, the fuel, the money, the rules and the rivals come from everywhere on this map.</p>
+          </div>
+          <div className={s.mapbox}><CorridorMap /></div>
+        </section>
+
+        <section className={s.publisher} aria-label="The publisher">
+          <span className={s.bigAvatar} aria-hidden="true">MC</span>
+          <div>
+            <p className={s.kicker}>Written by</p>
+            <h2 className={s.pubH}>Miro Cernetig</h2>
+            <p className={s.pubP}>
+              Publisher of CityAge. A former Globe and Mail bureau chief in Beijing and New York and its last full-time Arctic correspondent, with bylines in The Economist and The New York Times. He writes the 78521 essay every week.
+            </p>
+          </div>
+        </section>
       </div>
 
       <section id="letters" className={s.toast}>
         <div className={s.wrap}>
-          <SecHead n="06" title="Letters" what={['From readers in the space economy', 'Edited for length']} />
+          <div className={s.colHead}>
+            <h2 className={s.colH}>Letters</h2>
+            <p className={s.colWhat}>From readers who build, fund, regulate, insure and launch in the space economy.</p>
+          </div>
           {letters.length ? (
             <div className={s.letters}>
               {letters.slice(0, 6).map((l) => (
                 <article key={l.id} className={s.letter}>
-                  <h3 className={s.letterH}>{l.headline}</h3>
+                  <h3 className={s.itemH}>{l.headline}</h3>
                   {l.body ? <p className={s.letterP}>{l.body.split('\n\n')[0]}</p> : null}
-                  <p className={`${s.mono} ${s.letterBy}`}>{l.author ?? ''}{l.deck ? <> · {l.deck}</> : null}</p>
+                  <Byline name={l.author} label={l.deck} />
                 </article>
               ))}
             </div>
           ) : null}
-          <div className={s.writeIn}>
-            <p className={s.writeP}>
-              <b>Write to 78521.</b> If you build, fund, regulate, insure or launch in the space economy, we want to hear from you. The best letters run every week, edited for length. Include your name, title and city.
-            </p>
-            <a className={`${s.mono} ${s.writeBtn}`} href={LETTERS_MAIL}>Send a letter</a>
-          </div>
+          <p className={s.writeP}>
+            Write to 78521. The best letters run every week, edited for length. Please include your name, title and city.{' '}
+            <a href={LETTERS_MAIL} className={s.inline}>Send a letter →</a>
+          </p>
         </div>
       </section>
 
-      <section className={s.sub} aria-labelledby="zipSub">
+      <section id="letter" className={s.signup}>
         <div className={s.wrap}>
-          <div className={s.subZip}>78521</div>
-          <h2 id="zipSub" className={s.subH}>One postal code. The whole space economy. Every week.</h2>
-          <p className={s.subP}>For the people who build it, fund it, regulate it and bet on it. One letter, from the ground.</p>
-          <a className={`${s.mono} ${s.subBtn}`} href="https://cityage.com/subscribe">Get the letter</a>
+          <h2 className={s.signH}>One postal code. The whole space economy.</h2>
+          <p className={s.signP}>A Sunday letter for the people who build it, fund it, regulate it and bet on it.</p>
+          <a className={s.signBtn} href="https://cityage.com/subscribe">Subscribe</a>
         </div>
       </section>
 
       <footer className={s.wrap}>
-        <div className={`${s.mono} ${s.under}`}>
-          <span><b>Founding Underwriter</b> · One seat, open</span>
-          <a href={UNDERWRITER_MAIL}>Underwrite 78521 →</a>
-        </div>
-        <div className={`${s.mono} ${s.foot}`}>
-          <span><b>78521</b> · cityage.com/78521</span>
+        <div className={s.foot}>
+          <span><b className={s.goldText}>Founding Underwriter</b> · One seat, open. <a href={UNDERWRITER_MAIL} className={s.inline}>Underwrite 78521 →</a></span>
           <span>Published by CityAge · Intelligence for the Urban Planet</span>
-          <span>26°N · 97°W</span>
         </div>
       </footer>
     </main>
