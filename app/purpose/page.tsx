@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function PurposePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0B0A]">
+    <div className="min-h-screen flex flex-col bg-[#161513]">
       <MagazineHeader />
 
       <main className="flex-grow">
@@ -141,7 +141,7 @@ export default function PurposePage() {
             <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
               <a
                 href="/contact?subject=contribute"
-                className="inline-block bg-[#C5A059] text-[#0B0B0A] px-8 py-3 text-[11px] font-black tracking-[0.15em] uppercase hover:bg-[#F2EEE4] hover:text-[#0B0B0A] transition-colors"
+                className="inline-block bg-[#C5A059] text-[#161513] px-8 py-3 text-[11px] font-black tracking-[0.15em] uppercase hover:bg-[#F2EEE4] hover:text-[#161513] transition-colors"
               >
                 Contribute a story or idea
               </a>
@@ -153,7 +153,7 @@ export default function PurposePage() {
               </a>
               <a
                 href="/subscribe"
-                className="inline-block bg-[#C5A059] text-[#0B0B0A] px-8 py-2.5 text-[11px] font-black tracking-[0.15em] uppercase hover:bg-[#F2EEE4] hover:text-[#0B0B0A] transition-colors"
+                className="inline-block bg-[#C5A059] text-[#161513] px-8 py-2.5 text-[11px] font-black tracking-[0.15em] uppercase hover:bg-[#F2EEE4] hover:text-[#161513] transition-colors"
               >
                 Subscribe
               </a>

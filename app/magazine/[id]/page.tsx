@@ -37,10 +37,10 @@ function renderMarkdown(md: string): string {
       line = `<h1 class="font-serif font-black text-[30px] md:text-[36px] text-[#F2EEE4] mt-10 mb-5 leading-tight">${applyInline(line.slice(2))}</h1>`
     // Pull quote: one bold move. 24px under a heavy rule, short gold bar.
     } else if (line.startsWith('> ')) {
-      line = `<figure class="my-10 pt-5 border-t-2 border-[#F2EEE4]"><p class="font-serif text-[24px] leading-[1.25] font-medium text-[#0B0B0A] m-0">${applyInline(line.slice(2))}</p><span class="block w-12 h-[2px] bg-[#C5A059] mt-5" aria-hidden="true"></span></figure>`
+      line = `<figure class="my-10 pt-5 border-t-2 border-[#F2EEE4]"><p class="font-serif text-[24px] leading-[1.25] font-medium text-[#161513] m-0">${applyInline(line.slice(2))}</p><span class="block w-12 h-[2px] bg-[#C5A059] mt-5" aria-hidden="true"></span></figure>`
     // Horizontal rule
     } else if (line.trim() === '---') {
-      line = '<hr class="border-[#2A2824] my-12" />'
+      line = '<hr class="border-[#34312B] my-12" />'
     // Bold-only line = a question (interviews) or a subheading: 19px, weight 600
     } else if (/^\*\*[^*]+\*\*$/.test(line.trim())) {
       line = `<p class="font-serif font-semibold text-[19px] leading-[1.35] text-[#F2EEE4] mt-8 mb-2">${applyInline(line)}</p>`
@@ -138,14 +138,14 @@ export default async function MagazineArticlePage({ params }: { params: Promise<
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0B0A]">
+    <div className="min-h-screen flex flex-col bg-[#161513]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <MagazineHeader />
 
       <article className="flex-grow">
 
         {/* ── ARTICLE HEADER ── */}
-        <div className="border-b border-[#2A2824]">
+        <div className="border-b border-[#34312B]">
           <div className="max-w-[800px] mx-auto px-6 pt-12 pb-10 text-center">
 
             {/* One meta line: section | (opinion) | date | read time */}
@@ -204,7 +204,7 @@ export default async function MagazineArticlePage({ params }: { params: Promise<
             {article.image_credit && (
               <p className="font-mono text-[9px] tracking-[0.1em] text-[#8A8475] mt-2">
                 {article.image_credit_url ? (
-                  <a href={article.image_credit_url} target="_blank" rel="noopener" className="hover:text-[#0B0B0A] transition-colors">
+                  <a href={article.image_credit_url} target="_blank" rel="noopener" className="hover:text-[#161513] transition-colors">
                     {article.image_credit}
                   </a>
                 ) : article.image_credit}
@@ -224,7 +224,7 @@ export default async function MagazineArticlePage({ params }: { params: Promise<
                 dangerouslySetInnerHTML={{ __html: html }}
               />
               {/* Share, again, after the last paragraph */}
-              <div className="mt-2 pt-8 border-t border-[#2A2824]">
+              <div className="mt-2 pt-8 border-t border-[#34312B]">
                 <ShareRow url={shareUrl} title={article.headline} />
               </div>
             </div>
@@ -263,7 +263,7 @@ export default async function MagazineArticlePage({ params }: { params: Promise<
                   <p className="font-serif text-white/60 text-[13px] leading-relaxed mb-5">
                     CityAge’s Sunday letter. A five-minute read.
                   </p>
-                  <a href="/subscribe" className="block w-full bg-[#C5A059] text-[#0B0B0A] font-mono text-[9px] font-black tracking-[0.2em] uppercase py-2.5 text-center hover:bg-[#F2EEE4] transition-colors">
+                  <a href="/subscribe" className="block w-full bg-[#C5A059] text-[#161513] font-mono text-[9px] font-black tracking-[0.2em] uppercase py-2.5 text-center hover:bg-[#F2EEE4] transition-colors">
                     Subscribe
                   </a>
                 </div>

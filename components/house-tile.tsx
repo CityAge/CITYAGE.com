@@ -40,7 +40,7 @@ export function HouseTile({ entries }: { entries: HouseEntry[] }) {
           <p className="font-serif text-[15px] leading-[1.5] text-[#F2EEE4]/80 mt-2">{entry.body}</p>
           <Link
             href={entry.href}
-            className="block w-full text-center bg-[#C5A059] text-[#0B0B0A] font-serif text-[12px] leading-none font-black uppercase tracking-[0.12em] px-5 py-3 mt-5 hover:bg-[#F2EEE4] transition-colors"
+            className="block w-full text-center bg-[#C5A059] text-[#161513] font-serif text-[12px] leading-none font-black uppercase tracking-[0.12em] px-5 py-3 mt-5 hover:bg-[#F2EEE4] transition-colors"
           >
             {entry.cta}
           </Link>

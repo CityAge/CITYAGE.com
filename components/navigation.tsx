@@ -10,7 +10,7 @@ const sections = [
 
 export function Navigation() {
   return (
-    <nav className="border-b border-[#2A2824] bg-[#0B0B0A]">
+    <nav className="border-b border-[#34312B] bg-[#161513]">
       <div className="max-w-[1200px] mx-auto px-4 md:px-12 flex items-center justify-start md:justify-center gap-0 overflow-x-auto md:overflow-visible">
         {sections.map((section, i) => (
           <div key={section.name} className="relative group">
@@ -27,12 +27,12 @@ export function Navigation() {
             </a>
             {/* Dropdown */}
             {section.sub && (
-              <div className="absolute top-full left-0 bg-[#0B0B0A] border border-[#F2EEE4] shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 min-w-[180px]">
+              <div className="absolute top-full left-0 bg-[#161513] border border-[#F2EEE4] shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 min-w-[180px]">
                 {section.sub.map((item) => (
                   <a
                     key={item}
                     href={`#${item.toLowerCase().replace(/\s+/g, '-')}`}
-                    className="block px-5 py-2.5 text-[11px] tracking-[0.15em] uppercase text-[#B8B2A4] hover:text-[#C5A059] hover:bg-[#0B0B0A] transition-colors"
+                    className="block px-5 py-2.5 text-[11px] tracking-[0.15em] uppercase text-[#B8B2A4] hover:text-[#C5A059] hover:bg-[#161513] transition-colors"
                   >
                     {item}
                   </a>

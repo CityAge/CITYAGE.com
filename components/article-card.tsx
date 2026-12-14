@@ -171,7 +171,7 @@ export function ArticleCard({ id, title, vertical, tagline, excerpt, date, isLea
   return (
     <Link
       href={href}
-      className="block border-b border-[#2A2824] group bg-[#0B0B0A] hover:bg-[#141412] transition-colors"
+      className="block border-b border-[#34312B] group bg-[#161513] hover:bg-[#141412] transition-colors"
     >
       {image && (
         <div className={`w-full relative overflow-hidden bg-gray-200 ${isLead ? 'aspect-[16/10]' : 'aspect-video'}`}>

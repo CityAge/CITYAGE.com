@@ -9,8 +9,8 @@ import Link from 'next/link'
  */
 export default function StoryError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0B0A]">
-      <header className="border-b border-[#2A2824]">
+    <div className="min-h-screen flex flex-col bg-[#161513]">
+      <header className="border-b border-[#34312B]">
         <div className="max-w-[1400px] mx-auto px-6 py-6 text-center">
           <Link href="/" aria-label="CityAge home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -25,7 +25,7 @@ export default function StoryError({ reset }: { error: Error & { digest?: string
           <button
             type="button"
             onClick={() => reset()}
-            className="bg-black text-white px-8 py-3 text-[11px] font-black tracking-[0.15em] uppercase hover:bg-[#C5A059] hover:text-[#0B0B0A] transition-colors"
+            className="bg-black text-white px-8 py-3 text-[11px] font-black tracking-[0.15em] uppercase hover:bg-[#C5A059] hover:text-[#161513] transition-colors"
           >
             Try again
           </button>

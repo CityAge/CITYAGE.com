@@ -9,7 +9,7 @@ import { fetchSectionStories, type SectionName } from '@/lib/magazine'
  * and between rows; one column on phones, rule between every story.
  */
 const CELL =
-  'border-t border-[#2A2824] py-7 first:border-t-0 first:pt-0 ' +
+  'border-t border-[#34312B] py-7 first:border-t-0 first:pt-0 ' +
   'md:[&:nth-child(-n+3)]:border-t-0 md:[&:nth-child(-n+3)]:pt-0 ' +
   'md:[&:not(:nth-child(3n+1))]:border-l md:[&:not(:nth-child(3n+1))]:pl-8 md:[&:not(:nth-child(3n))]:pr-8'
 
@@ -17,7 +17,7 @@ export async function SectionPage({ name }: { name: SectionName }) {
   const stories = await fetchSectionStories(name)
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0B0A]">
+    <div className="min-h-screen flex flex-col bg-[#161513]">
       <MagazineHeader />
 
       <main className="flex-grow max-w-[1400px] mx-auto w-full px-6 md:px-12 py-10 md:py-14">

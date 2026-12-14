@@ -22,30 +22,30 @@
 }
 
 :root {
-  --background: #0B0B0A;
+  --background: #161513;
   --foreground: #F2EEE4;
   --card: #141412;
   --card-foreground: #F2EEE4;
   --popover: #141412;
   --popover-foreground: #F2EEE4;
   --primary: #F2EEE4;
-  --primary-foreground: #0B0B0A;
+  --primary-foreground: #161513;
   --secondary: #1A1916;
   --secondary-foreground: #F2EEE4;
   --muted: #1A1916;
   --muted-foreground: #8A8475;
   --accent: #C5A059;
-  --accent-foreground: #0B0B0A;
+  --accent-foreground: #161513;
   --destructive: #dc2626;
   --destructive-foreground: #FFFFFF;
-  --border: #2A2824;
-  --input: #2A2824;
+  --border: #34312B;
+  --input: #34312B;
   --ring: #C5A059;
   --radius: 0px;
   --gold: #C5A059;
   --navy: #1A365D;
-  --cream: #0B0B0A;
-  --rule: #2A2824;
+  --cream: #161513;
+  --rule: #34312B;
 
   /* Type scale. Sizes only; see DECISIONS.md. */
   --type-lead-h: 40px;   --type-lead-h-lh: 1.08; --type-lead-h-w: 600;
@@ -154,14 +154,14 @@
 }
 
 ::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: #0B0B0A; }
-::-webkit-scrollbar-thumb { background: #2A2824; }
+::-webkit-scrollbar-track { background: #161513; }
+::-webkit-scrollbar-thumb { background: #34312B; }
 
 @keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-100%); } }
 .animate-marquee { animation: marquee 65s linear infinite; }
 .animate-marquee:hover { animation-play-state: paused; }
 
-::selection { background: #C5A059; color: #0B0B0A; }
+::selection { background: #C5A059; color: #161513; }
 
 @keyframes reel-left {
   from { transform: translateX(0); }

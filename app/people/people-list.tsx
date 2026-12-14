@@ -44,13 +44,13 @@ export function PeopleList({ speakers }: { speakers: SpeakerFace[] }) {
   if (letters.length === 0) return null
 
   return (
-    <section id="people-list" aria-labelledby="people-list-heading" className="bg-[#0B0B0A] border-t border-[#F2EEE4]">
+    <section id="people-list" aria-labelledby="people-list-heading" className="bg-[#161513] border-t border-[#F2EEE4]">
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 py-14 md:py-20">
         <span className="type-kicker block mb-4">A to Z</span>
         <h2 id="people-list-heading" className="type-title tracking-tight text-[#F2EEE4] mb-6">
           Everyone on the CityAge stage.
         </h2>
-        <nav aria-label="Jump to a letter" className="flex flex-wrap gap-x-4 gap-y-2 border-y border-[#2A2824] py-4 mb-10">
+        <nav aria-label="Jump to a letter" className="flex flex-wrap gap-x-4 gap-y-2 border-y border-[#34312B] py-4 mb-10">
           {letters.map((letter) => (
             <a key={letter} href={`#people-${letter === '#' ? 'other' : letter}`} className="type-meta text-[#F2EEE4] hover:underline underline-offset-4">
               {letter}

@@ -130,7 +130,7 @@ const NAMES = [
 
 export default function PartnersPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0B0A]">
+    <div className="min-h-screen flex flex-col bg-[#161513]">
       <MagazineHeader />
 
       <main className="flex-grow">

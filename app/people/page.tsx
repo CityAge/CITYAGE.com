@@ -17,7 +17,7 @@ export default async function PeoplePage() {
   const speakers = stableSpeakerShuffle(await fetchPeopleWallFaces())
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0B0A]">
+    <div className="min-h-screen flex flex-col bg-[#161513]">
       <MagazineHeader />
       <PeopleWall speakers={speakers} />
       <PeopleList speakers={speakers} />

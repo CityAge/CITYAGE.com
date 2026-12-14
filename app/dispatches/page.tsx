@@ -27,13 +27,13 @@ export default async function DispatchesPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0B0A]">
+    <div className="min-h-screen flex flex-col bg-[#161513]">
       <MagazineHeader />
 
       <main className="flex-grow max-w-[900px] mx-auto w-full px-6 md:px-12 py-12">
         {/* Page header */}
         <div className="border-b border-[#F2EEE4] pb-8 mb-10">
-          <Link href="/" className="font-mono text-[10px] tracking-[0.3em] text-[#C5A059] uppercase hover:text-[#0B0B0A] transition-colors">
+          <Link href="/" className="font-mono text-[10px] tracking-[0.3em] text-[#C5A059] uppercase hover:text-[#161513] transition-colors">
             ← CityAge Home
           </Link>
           <h1 className="type-title mt-6 tracking-tight">
@@ -62,13 +62,13 @@ export default async function DispatchesPage() {
                 <Link
                   key={brief.id}
                   href={`/dispatches/${brief.id}`}
-                  className="block py-8 border-b border-[#2A2824] hover:border-[#2A2824] transition-colors group"
+                  className="block py-8 border-b border-[#34312B] hover:border-[#34312B] transition-colors group"
                 >
                   <div className="flex items-center gap-4 mb-3">
                     <span className="type-kicker">
                       {brief.vertical}
                     </span>
-                    <span className="w-6 h-px bg-[#2A2824]" />
+                    <span className="w-6 h-px bg-[#34312B]" />
                     <span className="type-meta">
                       {date}
                     </span>

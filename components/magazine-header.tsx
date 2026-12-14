@@ -11,7 +11,7 @@ export function MagazineHeader({
 }: { hideRailOnPhone?: boolean; mastheadIsH1?: boolean } = {}) {
   return (
     <>
-      <header className="bg-[#0B0B0A]">
+      <header className="bg-[#161513]">
         <MagazineUtilityBar />
 
         <div className="border-b border-[#F2EEE4] px-6 md:px-12 py-9 md:py-16">

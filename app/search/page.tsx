@@ -47,7 +47,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const { results, error } = term ? await searchPublished(term) : { results: [], error: false }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0B0A]">
+    <div className="min-h-screen flex flex-col bg-[#161513]">
       <MagazineHeader />
       <main className="flex-grow w-full max-w-[900px] mx-auto px-6 py-12 md:py-16">
         <h1 className="font-serif text-[40px] font-bold leading-tight mb-8">Search CityAge</h1>
@@ -55,7 +55,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           <label htmlFor="site-search" className="sr-only">Search stories</label>
           <input id="site-search" name="q" type="search" defaultValue={term} maxLength={120} autoFocus
             placeholder="Search stories" className="min-w-0 flex-1 bg-transparent text-[18px] outline-none" />
-          <button type="submit" className="bg-black text-white px-5 py-2 text-[14px] font-bold hover:bg-[#C5A059] hover:text-[#0B0B0A]">Search</button>
+          <button type="submit" className="bg-black text-white px-5 py-2 text-[14px] font-bold hover:bg-[#C5A059] hover:text-[#161513]">Search</button>
         </form>
         {term && (
           <div className="mt-10" aria-live="polite">

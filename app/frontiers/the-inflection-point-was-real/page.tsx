@@ -28,10 +28,10 @@ const EXCHANGES = [
 
 export default function MillerInterviewPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0B0A]">
+    <div className="min-h-screen flex flex-col bg-[#161513]">
       <MagazineHeader />
 
-      <article className="flex-grow bg-[#0B0B0A]">
+      <article className="flex-grow bg-[#161513]">
         <div className="max-w-[720px] mx-auto px-6 md:px-12 pt-14 md:pt-20 pb-24 md:pb-32">
           <span className="font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-[#C5A059] block mb-5">
             Two Per Cent
@@ -64,11 +64,11 @@ export default function MillerInterviewPage() {
             </div>
             <figcaption className="font-serif text-[13px] leading-[1.5] text-[#B8B2A4] mt-2">
               SpaceX Starship SN8. Photograph:{' '}
-              <a href={LIFTOFF_PHOTO_CREDIT.url} target="_blank" rel="noopener" className="underline hover:text-[#0B0B0A]">
+              <a href={LIFTOFF_PHOTO_CREDIT.url} target="_blank" rel="noopener" className="underline hover:text-[#161513]">
                 {LIFTOFF_PHOTO_CREDIT.name}
               </a>{' '}
               /{' '}
-              <a href="https://unsplash.com/?utm_source=cityage&utm_medium=referral" target="_blank" rel="noopener" className="underline hover:text-[#0B0B0A]">
+              <a href="https://unsplash.com/?utm_source=cityage&utm_medium=referral" target="_blank" rel="noopener" className="underline hover:text-[#161513]">
                 Unsplash
               </a>
               , used under the Unsplash License.

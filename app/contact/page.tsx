@@ -24,7 +24,7 @@ export default async function ContactPage({
   }
   const selectedSubject = typeof subject === 'string' ? PRESETS[subject] : undefined
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0B0A]">
+    <div className="min-h-screen flex flex-col bg-[#161513]">
       <MagazineHeader />
 
       <main className="flex-grow bg-[#111111] text-[#F2EEE4]">

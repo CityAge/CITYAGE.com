@@ -13,7 +13,7 @@ export const metadata = {
 
 export default function AIPolicy() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0B0A]">
+    <div className="min-h-screen flex flex-col bg-[#161513]">
       <MagazineHeader />
       <Navigation />
 
@@ -56,7 +56,7 @@ export default function AIPolicy() {
             We are transparent. Every piece of content has a human in the loop. When we make mistakes — and we will — we correct them as quickly as we can.
           </p>
 
-          <div className="border-t border-[#2A2824] pt-10 mt-10">
+          <div className="border-t border-[#34312B] pt-10 mt-10">
             <p className="font-serif text-[19px] leading-[1.85] text-[#F2EEE4] mb-10">
               That is the essence of TheHumanTouch.AI.
             </p>
@@ -95,7 +95,7 @@ export default function AIPolicy() {
           </div>
 
           {/* ─── CONTRIBUTORS ─── */}
-          <div className="mt-16 pt-12 border-t border-[#2A2824]">
+          <div className="mt-16 pt-12 border-t border-[#34312B]">
             <h2 className="font-serif font-black text-2xl tracking-tight mb-4">
               Contributors
             </h2>
@@ -103,12 +103,12 @@ export default function AIPolicy() {
               CityAge welcomes contributors from both our networks and beyond. If you have something you&apos;d like to write, or you&apos;d like CityAge to cover a special report, please let us know.
             </p>
 
-            <div className="border border-[#2A2824] bg-[#0B0B0A] px-5 py-8 md:px-8 md:py-10">
+            <div className="border border-[#34312B] bg-[#161513] px-5 py-8 md:px-8 md:py-10">
               <NoteForm source="ai-policy" subject="something else" tone="light" />
             </div>
           </div>
 
-          <div className="mt-12 pt-8 border-t border-[#2A2824] text-center">
+          <div className="mt-12 pt-8 border-t border-[#34312B] text-center">
             <Link href="/" className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#8A8475] hover:text-[#C5A059] transition-colors">
               ← Back to CityAge
             </Link>

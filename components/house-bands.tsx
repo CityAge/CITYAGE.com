@@ -31,7 +31,7 @@ export function LiveStrip() {
     return () => { clearTimeout(first); clearInterval(t) }
   }, [])
   return (
-    <div className="border-b border-[#2A2824]">
+    <div className="border-b border-[#34312B]">
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 py-3 flex flex-wrap items-center gap-x-7 gap-y-2 font-mono text-[11px] md:text-[12px] uppercase tracking-[0.12em] text-[#B8B2A4]">
         <span className="text-[#C5A059] font-semibold">● Earth&rsquo;s two per cent, now</span>
         {ZONES.map(([name, tz, phone]) => (
@@ -47,7 +47,7 @@ export function LiveStrip() {
 export function TwoPerCent() {
   const figures: [string, string][] = [['100+', 'forums'], ['50', 'cities'], ['1,000+', 'speakers'], ['18,000', 'in the network']]
   return (
-    <section className="border-t border-[#2A2824]">
+    <section className="border-t border-[#34312B]">
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 py-14 md:py-20 flex flex-wrap items-center gap-x-14 gap-y-6">
         <div className="font-serif font-light leading-[0.8] tracking-[-0.05em] text-[#C5A059] text-[clamp(96px,22vw,260px)]">2%</div>
         <div className="flex-[1_1_360px] min-w-0">
@@ -72,7 +72,7 @@ export function PostalCodeEditions() {
     { code: 'K1', title: 'The View From Ottawa', places: 'Parliament · the capital · the North’s front door', live: false },
   ]
   return (
-    <section className="border-t border-[#2A2824]">
+    <section className="border-t border-[#34312B]">
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 py-12 md:py-14">
         <div className="flex flex-wrap justify-between items-baseline gap-3 border-t-4 border-[#F2EEE4] pt-4 mb-7">
           <h2 className="font-serif text-[clamp(26px,4vw,34px)] font-semibold m-0">Postal Code Editions</h2>
@@ -114,7 +114,7 @@ export function SundayLetter() {
     }
   }
   return (
-    <section className="border-t border-[#2A2824]">
+    <section className="border-t border-[#34312B]">
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 py-12 md:py-16 flex flex-wrap items-center justify-between gap-x-12 gap-y-6">
         <div className="min-w-0">
           <span className="font-mono uppercase tracking-[0.12em] text-[12px] text-[#C5A059]">Every Sunday</span>
@@ -137,7 +137,7 @@ export function SundayLetter() {
             />
             <button
               type="submit" disabled={status === 'submitting'}
-              className="h-12 px-7 bg-[#C5A059] text-[#0B0B0A] text-[12px] font-black tracking-[0.15em] uppercase hover:bg-[#F2EEE4] transition-colors disabled:opacity-50"
+              className="h-12 px-7 bg-[#C5A059] text-[#161513] text-[12px] font-black tracking-[0.15em] uppercase hover:bg-[#F2EEE4] transition-colors disabled:opacity-50"
             >
               {status === 'submitting' ? 'Saving' : 'Subscribe'}
             </button>

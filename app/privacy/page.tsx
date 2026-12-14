@@ -10,12 +10,12 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0B0A]">
+    <div className="min-h-screen flex flex-col bg-[#161513]">
       <MagazineHeader />
 
       <main className="flex-grow">
         <article className="max-w-[720px] mx-auto w-full px-6 md:px-12 pt-16 md:pt-24 pb-24 md:pb-36">
-          <div className="mb-10 pb-8 border-b border-[#2A2824]">
+          <div className="mb-10 pb-8 border-b border-[#34312B]">
           <span className="type-kicker block mb-4">Legal</span>
           <h1 className="type-title tracking-tight text-[#F2EEE4]">
             Privacy Policy
@@ -62,7 +62,7 @@ export default function PrivacyPolicy() {
           </p>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-[#2A2824]">
+        <div className="mt-16 pt-8 border-t border-[#34312B]">
           <p className="font-mono text-[9px] tracking-[0.15em] uppercase text-[#8A8475]">
             CityAge Media · Vancouver, BC · <a href="mailto:info@cityage.com" className="hover:text-[#C5A059] transition-colors">info@cityage.com</a>
           </p>

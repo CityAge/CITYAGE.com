@@ -68,7 +68,7 @@ const MILLER_READ_MIN = 2
 /** One column of the well: stacked boxes with a rule between each. */
 function WellColumn({ stories, head }: { stories: SectionStory[]; head?: React.ReactNode }) {
   return (
-    <div className="flex flex-col divide-y divide-[#2A2824]">
+    <div className="flex flex-col divide-y divide-[#34312B]">
       {head ? <div className="pb-7">{head}</div> : null}
       {stories.map((story) => (
         <div key={story.id} className="py-7 first:pt-0 last:pb-0">
@@ -94,14 +94,14 @@ export default async function Home() {
   const columnThree = sideStories.filter((_, i) => i % 2 === 1)
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0B0A]">
+    <div className="min-h-screen flex flex-col bg-[#161513]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_LD) }} />
       {NEXT_WEST_OPEN ? <CampaignBanner /> : null}
 
       <MagazineHeader hideRailOnPhone mastheadIsH1 />
       <LiveStrip />
 
-      <main className="flex-grow max-w-[1400px] mx-auto w-full bg-[#0B0B0A]">
+      <main className="flex-grow max-w-[1400px] mx-auto w-full bg-[#161513]">
         <span id="power" className="paper-anchor" />
         <span id="money" className="paper-anchor" />
         <span id="cities" className="paper-anchor" />
@@ -127,7 +127,7 @@ export default async function Home() {
               href={MILLER_HREF}
             />
             {belowLead ? (
-              <article className="mt-7 pt-7 border-t border-[#2A2824]">
+              <article className="mt-7 pt-7 border-t border-[#34312B]">
                 <span className="type-kicker">{belowLead.vertical}</span>
                 <h3 className="type-rail-h mt-2">
                   <Link href={storyHref(belowLead)} className="story-link">

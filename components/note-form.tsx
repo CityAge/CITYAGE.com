@@ -82,7 +82,7 @@ export function NoteForm({
             subject
           </option>
           {SUBJECTS.map((s) => (
-            <option key={s} value={s} className="text-[#F2EEE4] bg-[#0B0B0A]">
+            <option key={s} value={s} className="text-[#F2EEE4] bg-[#161513]">
               {s}
             </option>
           ))}
@@ -114,7 +114,7 @@ export function NoteForm({
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="bg-[#C5A059] text-[#0B0B0A] px-8 py-3 text-[11px] font-black tracking-[0.15em] uppercase hover:bg-[#F2EEE4] hover:text-[#0B0B0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059] transition-colors disabled:opacity-50"
+          className="bg-[#C5A059] text-[#161513] px-8 py-3 text-[11px] font-black tracking-[0.15em] uppercase hover:bg-[#F2EEE4] hover:text-[#161513] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059] transition-colors disabled:opacity-50"
         >
           {status === 'sending' ? 'Sending' : 'Send the note'}
         </button>
