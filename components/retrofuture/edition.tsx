@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { StoryImage } from '@/components/story-image'
 import { SECTIONS, storyHref, type SectionStory } from '@/lib/magazine'
 import { NEXT_WEST_OPEN, NORTHERN_CENTURY_OPEN } from '@/lib/site'
@@ -9,7 +10,30 @@ const miller = '/frontiers/the-inflection-point-was-real'
 const nield = '/magazine/get-ready-for-trips-between-spaceports-and-rocket-ships-to-tokyo'
 const canada = '/magazine/canada-is-in-the-global-spotlight-which-country-will-the-world-see'
 const flights = '/magazine/jet-fuel-has-doubled-air-travels-urban-connective-tissue-is-tearing'
-const onCover = new Set([miller, nield, canada, flights])
+const moreStories = [
+  {
+    href: '/studio?film=best-day-ever', image: 'best-day-ever.jpg',
+    headline: 'Best Day Ever with Douglas Coupland', section: 'CityAge Studio',
+    alt: 'Douglas Coupland in Best Day Ever', crop: '63% center',
+  },
+  {
+    href: '/magazine/q-day-by-2029-cities-must-encrypt-or-crack-open', image: 'q-day.png',
+    headline: 'Can cities encrypt in time for Q-Day?', section: 'Frontiers',
+  },
+  {
+    href: '#orbit', image: 'lift-off.jpg', alt: 'Launch photographed by Forest Katsch',
+    headline: 'Space and the city', section: 'CityAge Orbit',
+  },
+  {
+    href: '/magazine/controlling-the-alien-mind', image: 'alien-mind.jpg',
+    headline: 'Controlling the alien mind', section: 'Frontiers', crop: '60% center',
+  },
+  {
+    href: '/magazine/iran-war-sends-borrowing-costs-surging-squeezing-city-budgets', image: 'city-budgets.png',
+    headline: 'How the Iran war is squeezing city budgets', section: 'Money',
+  },
+]
+const onCover = new Set([miller, nield, canada, flights, ...moreStories.map(story => story.href)])
 const nextWest = NEXT_WEST_OPEN ? '/the-next-west' : '/contact?subject=next-west'
 
 // The preview can showcase the creative while the programme remains private.
@@ -60,27 +84,22 @@ export function Cover() {
           <h2>When a city loses its last direct flight</h2>
         </a>
       </aside>
-      <aside className={styles.services} aria-label="CityAge series and films">
-        <div>
-          <a href="#orbit">
-            <div className={styles.frame}>
-              <StoryImage src="/retrofuture/lift-off.jpg" alt="Launch photographed by Forest Katsch" sizes="(max-width: 759px) 50vw, 22vw" />
-            </div>
-            <span className={styles.label}>CityAge Orbit</span>
-            <h2>Space and the city</h2>
-            <p>Two conversations from Washington, D.C.</p>
-            <span className={styles.action}>Explore the series</span>
-          </a>
-        </div>
-        <a href="/studio?film=best-day-ever">
-          <div className={styles.frame}>
-            <StoryImage src="/retrofuture/best-day-ever.jpg" alt="Douglas Coupland in Best Day Ever" sizes="(max-width: 759px) 50vw, 22vw" />
-          </div>
-          <span className={styles.label}>CityAge Studio</span>
-          <h2>Best Day Ever</h2>
-          <p>A film by Miro Cernetig with Douglas Coupland.</p>
-          <span className={styles.action}>Inside the studio</span>
-        </a>
+      <aside className={styles.shorts} aria-label="More from CityAge">
+        <div className={styles.shortHead}>More from CityAge</div>
+        {moreStories.map(({ href, image, headline, section, alt, crop }, index) => (
+          <Fragment key={href}>
+            {index > 0 && <hr />}
+            <a href={href}>
+              <div className={styles.thumb} style={{ objectPosition: crop }}>
+                <StoryImage src={'/retrofuture/' + image} alt={alt ?? ''} sizes="(max-width: 759px) 84px, 74px" />
+              </div>
+              <div>
+                <h2>{headline}</h2>
+                <span className={styles.label}>{section}</span>
+              </div>
+            </a>
+          </Fragment>
+        ))}
       </aside>
     </section>
   )

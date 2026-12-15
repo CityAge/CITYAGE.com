@@ -26,7 +26,7 @@ const ORGANIZATION_LD = {
 }
 
 export default async function Home() {
-  const [stories, faces] = await Promise.all([fetchWellStories(11), fetchDoorSpeakerFaces()])
+  const [stories, faces] = await Promise.all([fetchWellStories(15), fetchDoorSpeakerFaces()])
   // The speaker feed already applies the stable CityAge Stage shuffle.
   const reel = faces.slice(0, 48)
   const middle = Math.ceil(reel.length / 2)
