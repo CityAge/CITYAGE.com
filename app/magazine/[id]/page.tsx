@@ -3,7 +3,9 @@ import { fetchRelated, fetchStory, readMinutes, storyHref, type RelatedStory } f
 import { SITE_URL } from '@/lib/site'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
-import { MagazineHeader } from '@/components/magazine-header'
+import { Reader } from '@/components/retrofuture/reader'
+import { Byline } from '@/components/retrofuture/byline'
+import styles from '@/components/retrofuture/reader.module.css'
 import { MagazineFooter } from '@/components/magazine-footer'
 import { ShareRow } from '@/components/share-row'
 import { StoryImage } from '@/components/story-image'
@@ -107,6 +109,9 @@ export default async function MagazineArticlePage({ params }: { params: Promise<
   if (article.slug && id !== article.slug) permanentRedirect(storyHref(article))
   const related: RelatedStory[] = await fetchRelated(article.vertical, article.id)
 
+  // The Nield deck identifies the interviewer. Other stories retain their supplied author.
+  const nield = article.slug === 'get-ready-for-trips-between-spaceports-and-rocket-ships-to-tokyo'
+    && /Miro Cernetig interviewed George Nield/i.test(article.deck ?? '')
   const html = renderMarkdown(article.body || '')
   // Share URLs: the public site, slug when the row has one, else the uuid path.
   const shareUrl = `${SITE_URL}${storyHref(article)}`
@@ -138,71 +143,34 @@ export default async function MagazineArticlePage({ params }: { params: Promise<
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F9F7]">
+    <Reader>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      <MagazineHeader />
 
       <article className="flex-grow">
 
-        {/* ── ARTICLE HEADER ── */}
-        <div className="border-b border-black/10">
-          <div className="max-w-[800px] mx-auto px-6 pt-12 pb-10 text-center">
-
-            {/* One meta line: section | (opinion) | date | read time */}
-            <div className="type-meta flex flex-wrap items-center justify-center gap-x-3 gap-y-1 mb-6">
-              <span className="text-[#C5A059]">{article.vertical}</span>
-              {article.sub_vertical ? (
-                <>
-                  <span className="text-black/25">|</span>
-                  <span>{article.sub_vertical}</span>
-                </>
-              ) : null}
-              {dateLabel && article.published_at ? (
-                <>
-                  <span className="text-black/25">|</span>
-                  <time dateTime={article.published_at}>{dateLabel}</time>
-                </>
-              ) : null}
-              <span className="text-black/25">|</span>
-              <span>{readMin} min read</span>
-            </div>
-
-            {/* Headline */}
-            <h1 className="type-lead-h tracking-normal mb-5 text-black">
-              {article.headline}
-            </h1>
-
-            {/* Deck */}
-            {article.deck && (
-              <p
-                className="type-deck text-black/60 max-w-[640px] mx-auto mb-6 [&_a]:underline [&_a]:underline-offset-4 [&_a]:decoration-1 hover:[&_a]:decoration-2"
-                dangerouslySetInnerHTML={{ __html: applyInline(article.deck) }}
-              />
+        <header className={styles.opening}>
+          <h1 className={article.headline.length < 40 ? styles.short : undefined}>{article.headline}</h1>
+          {article.deck && (
+            <p className={styles.deck} dangerouslySetInnerHTML={{ __html: applyInline(article.deck) }} />
+          )}
+          <Byline author={nield ? 'Miro Cernetig' : article.author} interview={nield}>
+            {article.vertical !== article.sub_vertical && /opinion|sponsor|partner|advertorial|paid content/i.test(article.vertical) && (
+              <strong>{article.vertical}</strong>
             )}
-
-            {/* Writer */}
-            {article.author ? (
-              <div className="flex items-baseline justify-center gap-2 mb-6">
-                <span className="type-meta">Writer</span>
-                <span className="font-serif text-[15px] text-black/80">{article.author}</span>
-              </div>
-            ) : null}
-
-            {/* Share */}
-            <div className="pt-1">
-              <ShareRow url={shareUrl} title={article.headline} align="center" />
-            </div>
-          </div>
-        </div>
+            {article.sub_vertical && <strong>{article.sub_vertical}</strong>}
+            <span>{readMin} min read</span>
+            {dateLabel && article.published_at && <time dateTime={article.published_at}>{dateLabel}</time>}
+          </Byline>
+        </header>
 
         {/* ── HERO IMAGE ── */}
         {article.image_url && (
-          <div className="max-w-[960px] mx-auto px-6 pt-10 pb-2">
+          <div className={styles.opening}>
             <div className="relative w-full aspect-[16/9] overflow-hidden">
               <StoryImage src={article.image_url} alt={article.headline} sizes="(max-width: 960px) 100vw, 960px" priority />
             </div>
             {article.image_credit && (
-              <p className="font-mono text-[9px] tracking-[0.1em] text-black/35 mt-2">
+              <p className={styles.source}>
                 {article.image_credit_url ? (
                   <a href={article.image_credit_url} target="_blank" rel="noopener" className="hover:text-black transition-colors">
                     {article.image_credit}
@@ -214,28 +182,28 @@ export default async function MagazineArticlePage({ params }: { params: Promise<
         )}
 
         {/* ── BODY + SIDEBAR ── */}
-        <div className="max-w-[1100px] mx-auto px-6 md:px-10 py-10 md:py-14">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_260px] gap-16">
+        <div className={styles.reading}>
+          <div className={styles.columns}>
 
             {/* Body */}
             <div>
               <div
-                className="article-body"
+                className={styles.storyBody + ' article-body'}
                 dangerouslySetInnerHTML={{ __html: html }}
               />
               {/* Share, again, after the last paragraph */}
-              <div className="mt-2 pt-8 border-t border-[#D9D7D0]">
+              <div className={styles.share}>
                 <ShareRow url={shareUrl} title={article.headline} />
               </div>
             </div>
 
             {/* Sidebar */}
-            <aside className="hidden lg:block">
+            <aside className={styles.extras}>
               <div className="sticky top-28">
                 {related.length > 0 && (
                   <>
-                    <div className="border-t-2 border-black pt-3 mb-6">
-                      <span className="font-serif font-bold text-[18px] leading-none uppercase tracking-[0.02em] text-black">Recommendations</span>
+                    <div className="border-t-2 border-current pt-3 mb-6">
+                      <span className="font-serif font-bold text-[18px] leading-none uppercase tracking-[0.02em]">Recommendations</span>
                     </div>
                     <div className="space-y-8">
                       {related.map((a) => (
@@ -275,6 +243,6 @@ export default async function MagazineArticlePage({ params }: { params: Promise<
       </article>
 
       <MagazineFooter />
-    </div>
+    </Reader>
   )
 }

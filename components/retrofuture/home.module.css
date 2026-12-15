@@ -75,10 +75,11 @@
 }
 .bar .mini { position: absolute; left: 50%; transform: translateX(-50%); }
 .bar button:hover, .bar a:hover, .subscribe:hover { opacity: .77; }
-.mast { margin: 2px auto clamp(23px,2.2vw,36px); text-align: center; }
-.mast h1 { display: flex; align-items: center; gap: clamp(18px,2.55vw,44px); }
-.mast h1::before, .mast h1::after { content: ''; height: 1px; flex: 1; background: var(--rule); }
-.mast img { width: clamp(234px,24.6vw,390px); height: auto; }
+.mast { --logo-width: clamp(234px,24.6vw,390px); margin: 2px auto clamp(23px,2.2vw,36px); text-align: center; }
+.mast :is(h1,.mark) { display: flex; align-items: center; gap: clamp(18px,2.55vw,44px); }
+/* Align the rules optically with the shorter capitals in the drawn wordmark. */
+.mast :is(h1,.mark)::before, .mast :is(h1,.mark)::after { position: relative; top: calc(var(--logo-width) * .015); content: ''; height: 1px; flex: 1; background: var(--rule); }
+.mast img { width: var(--logo-width); height: auto; }
 .mast p {
   margin-top: 8px;
   font-size: clamp(16px,1.5vw,23px);
@@ -233,7 +234,7 @@
   .bar svg { width: 17px; }
   .bar a.mini { display: none; }
   .mast { margin: 6px auto 20px; }
-  .mast img { width: min(60vw,280px); }
+  .mast { --logo-width: min(60vw,280px); }
   .mast p { margin-top: 6px; font-size: clamp(14px,4vw,18px); }
   .cover { display: contents; }
   .wrap { display: flex; flex-direction: column; }

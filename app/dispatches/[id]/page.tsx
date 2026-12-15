@@ -1,7 +1,9 @@
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { MagazineHeader } from '@/components/magazine-header'
+import { Reader } from '@/components/retrofuture/reader'
+import { Byline } from '@/components/retrofuture/byline'
+import styles from '@/components/retrofuture/reader.module.css'
 import { Navigation } from '@/components/navigation'
 import { MagazineFooter } from '@/components/magazine-footer'
 import { SITE_URL } from '@/lib/site'
@@ -103,8 +105,7 @@ export default async function BriefPage({ params }: { params: Promise<{ id: stri
   const html = renderMarkdown(cleanedBody)
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F9F7]">
-      <MagazineHeader />
+    <Reader>
 
       {/* Navigation */}
       <Navigation />
@@ -112,36 +113,15 @@ export default async function BriefPage({ params }: { params: Promise<{ id: stri
       {/* Article content */}
       <article className="flex-grow">
 
-        {/* ─── CENTERED ARTICLE HEADER (Monocle-style) ─── */}
-        <div className="border-b border-black/10">
-          <div className="max-w-[900px] mx-auto px-6 pt-10 pb-10 text-center">
-            {/* Meta row — centered */}
-            <div className="flex items-center justify-center gap-3 mb-6">
-              <span className="type-kicker">
-                {brief.vertical}
-              </span>
-              <span className="text-black/20 text-[8px]">|</span>
-              <span className="type-meta">
-                {shortDate}
-              </span>
-              <span className="text-black/20 text-[8px]">|</span>
-              <span className="type-meta">
-                5 Min Read
-              </span>
-            </div>
-
-            {/* Headline — centered, large */}
-            <h1 className="type-lead-h tracking-tight mb-5 max-w-[750px] mx-auto">
-              {brief.title}
-            </h1>
-
-            {/* Deck / subtitle — centered */}
-            {tagline && (
-              <p className="type-deck text-black/50 max-w-[650px] mx-auto mb-6">
-                {tagline}
-              </p>
-            )}
-
+        <header className={styles.opening}>
+          <h1 className={brief.title.length < 40 ? styles.short : undefined}>{brief.title}</h1>
+          {tagline && <p className={styles.deck}>{tagline}</p>}
+          <Byline author={typeof brief.author === 'string' ? brief.author : null}>
+            {/opinion|sponsor|partner|advertorial|paid content/i.test(brief.vertical) && <strong>{brief.vertical}</strong>}
+            <span>5 Min Read</span>
+            <time dateTime={brief.published_at}>{shortDate}</time>
+          </Byline>
+          <div className={styles.share}>
             {/* Share row */}
             <div className="flex items-center justify-center gap-4 pt-2">
               <span className="font-mono text-[9px] tracking-[0.2em] uppercase text-black/30">Share</span>
@@ -156,24 +136,24 @@ export default async function BriefPage({ params }: { params: Promise<{ id: stri
               </a>
             </div>
           </div>
-        </div>
+        </header>
 
         {/* ─── BODY + SIDEBAR LAYOUT ─── */}
-        <div className="max-w-[1200px] mx-auto px-6 md:px-10 py-12 md:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-16">
+        <div className={styles.reading}>
+          <div className={styles.columns}>
 
             {/* Body text */}
             <div className="max-w-[720px]">
               <div
-                className="brief-content"
+                className={styles.storyBody + ' brief-content'}
                 dangerouslySetInnerHTML={{ __html: html }}
               />
             </div>
 
             {/* Recommendations sidebar */}
-            <aside className="hidden lg:block">
+            <aside className={styles.extras}>
               <div className="sticky top-24">
-                <div className="border-t-2 border-black pt-4 mb-6">
+                <div className="border-t-2 border-current pt-4 mb-6">
                   <h3 className="font-serif font-black text-base uppercase tracking-tight">
                     Recommendations
                   </h3>
@@ -228,6 +208,6 @@ export default async function BriefPage({ params }: { params: Promise<{ id: stri
       </article>
 
       <MagazineFooter />
-    </div>
+    </Reader>
   )
 }
