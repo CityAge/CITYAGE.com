@@ -1,4 +1,5 @@
 import { Fragment } from 'react'
+import Image from '@/components/site-image'
 import { StoryImage } from '@/components/story-image'
 import { SECTIONS, storyHref, type SectionStory } from '@/lib/magazine'
 import { NEXT_WEST_OPEN, NORTHERN_CENTURY_OPEN } from '@/lib/site'
@@ -13,24 +14,24 @@ const flights = '/magazine/jet-fuel-has-doubled-air-travels-urban-connective-tis
 const moreStories = [
   {
     href: '/studio?film=best-day-ever', image: 'best-day-ever.jpg',
-    headline: 'Best Day Ever with Douglas Coupland', section: 'CityAge Studio',
+    headline: 'Best Day Ever with Douglas Coupland',
     alt: 'Douglas Coupland in Best Day Ever', crop: '63% center',
   },
   {
     href: '/magazine/q-day-by-2029-cities-must-encrypt-or-crack-open', image: 'q-day.png',
-    headline: 'Can cities encrypt in time for Q-Day?', section: 'Frontiers',
+    headline: 'Can Cities Encrypt in Time for Q-Day?',
   },
   {
     href: '#orbit', image: 'lift-off.jpg', alt: 'Launch photographed by Forest Katsch',
-    headline: 'Space and the city', section: 'CityAge Orbit',
+    headline: 'Space and the City',
   },
   {
     href: '/magazine/controlling-the-alien-mind', image: 'alien-mind.jpg',
-    headline: 'Controlling the alien mind', section: 'Frontiers', crop: '60% center',
+    headline: 'Controlling the Alien Mind', crop: '60% center',
   },
   {
     href: '/magazine/iran-war-sends-borrowing-costs-surging-squeezing-city-budgets', image: 'city-budgets.png',
-    headline: 'How the Iran war is squeezing city budgets', section: 'Money',
+    headline: 'How the Iran War Is Squeezing City Budgets',
   },
 ]
 const onCover = new Set([miller, nield, canada, flights, ...moreStories.map(story => story.href)])
@@ -60,33 +61,28 @@ export function Cover() {
           <div className={styles.art}>
             <StoryImage src="/retrofuture/leaving-earth.png" alt="A shuttle climbs above the city in vermilion and cobalt" sizes="(max-width: 759px) 100vw, (max-width: 1500px) 48vw, 710px" priority />
           </div>
-          <span className={styles.label}><Orbit/> Frontiers <i>/</i> With Charles Miller</span>
-          <h2>The business<br/>of <em>leaving Earth</em></h2>
-          <p>Charles Miller spent 40 years trying to open spaceflight to entrepreneurs. What finally changed?</p>
-          <span className={styles.action}>Read the interview</span>
+          <h2>The Business<br/>of <em>Leaving Earth</em></h2>
+          <p>Charles Miller spent 40 years trying to open spaceflight to entrepreneurs. What finally <span className={styles.tail}>changed?<svg aria-hidden="true" viewBox="0 0 30 14" fill="none" stroke="currentColor" strokeWidth="1.05"><path d="M0 7H28M22 1l6 6-6 6"/></svg></span></p>
         </a>
       </article>
       <aside className={styles.briefs} aria-label="Editor's picks">
         <a href={canada}>
           <Globe/>
-          <span className={styles.label}>Power <i>/</i> Opinion</span>
-          <h2>Which Canada will the world see?</h2>
+          <h2>Which Canada Will the World See?</h2>
           <span className={styles.by}>By Bob Pickard</span>
         </a>
         <a href={nield}>
           <Portrait/>
-          <span className={styles.label}>In conversation</span>
-          <h2>Tokyo in <em>90 minutes?</em></h2>
+          <h2>Tokyo in <em>90 Minutes?</em></h2>
           <span className={styles.by}>With George Nield</span>
         </a>
         <a href={flights}>
-          <span className={styles.label}>Cities <i>/</i> Transport</span>
-          <h2>When a city loses its last direct flight</h2>
+          <h2>When a City Loses Its Last Direct Flight</h2>
         </a>
       </aside>
       <aside className={styles.shorts} aria-label="More from CityAge">
         <div className={styles.shortHead}>More from CityAge</div>
-        {moreStories.map(({ href, image, headline, section, alt, crop }, index) => (
+        {moreStories.map(({ href, image, headline, alt, crop }, index) => (
           <Fragment key={href}>
             {index > 0 && <hr />}
             <a href={href}>
@@ -95,7 +91,6 @@ export function Cover() {
               </div>
               <div>
                 <h2>{headline}</h2>
-                <span className={styles.label}>{section}</span>
               </div>
             </a>
           </Fragment>
@@ -124,34 +119,77 @@ export function EventFeature() {
   )
 }
 
+type BriefingArt = {
+  image: string
+  square?: string
+  alt: string
+  summary: string
+  crop?: string
+}
+
+// Art and text belong to a published story, never to its position in the feed.
+const illustrations: Record<string, BriefingArt> = {
+  'golden-domes-next-test-is-procurement': {
+    image: 'dome', square: 'dome-mobile',
+    alt: 'A golden dome with a red price tag hangs above a city',
+    summary: 'The Pentagon is aiming for 2028.',
+  },
+  'cyclone-knocks-out-8-of-global-lng-asian-cities-now-exposed': {
+    image: 'cyclone', crop: styles.cyclone,
+    alt: 'A tanker’s wake curls into a cyclone',
+    summary: 'Shipments from Qatar stopped, too.',
+  },
+  'institutional-capital-floods-space-and-cities-are-why-it-matters': {
+    image: 'orbit', crop: styles.coin,
+    alt: 'A silver dollar orbits above skyscrapers',
+    summary: 'Your ride home starts in orbit.',
+  },
+}
+
+function BriefingItem({ story }: { story: SectionStory }) {
+  const art = story.slug ? illustrations[story.slug] : undefined
+  const author = story.author?.trim()
+  const deck = story.deck?.trim()
+  const summary = art?.summary ?? (deck && deck.length <= 80 ? deck : null)
+  return (
+    <article>
+      <a href={storyHref(story)}>
+        {art ? (
+          <picture className={styles.frame}>
+            {art.square && <source media="(max-width: 759px)" srcSet={'/retrofuture/' + art.square + '.webp'} />}
+            <Image src={'/retrofuture/' + art.image + '.webp'} className={art.crop} alt={art.alt} fill unoptimized loading="lazy" />
+          </picture>
+        ) : story.image_url && (
+          <div className={styles.frame}>
+            <StoryImage src={story.image_url} alt="" sizes="(max-width: 759px) 100px, 30vw" />
+          </div>
+        )}
+        <h3>{story.headline}</h3>
+        {summary && <p>{summary}</p>}
+        {author && <span className={styles.signature}>
+          {author.toLowerCase() === 'miro cernetig' && <span className={styles.authorFace}>
+            <Image src="/miro-cernetig.png" alt="" width={96} height={96} />
+          </span>}
+          {author}
+        </span>}
+      </a>
+    </article>
+  )
+}
+
 export function Briefing({ stories }: { stories: SectionStory[] }) {
-  const items = stories.filter(story => !onCover.has(storyHref(story))).slice(0, 8)
+  const items = stories.filter(story => !onCover.has(storyHref(story))).slice(0, 3)
   return (
     <section className={styles.briefing} aria-labelledby="briefing">
       <div className={styles.line}>
-        <h2 id="briefing">The briefing</h2>
+        <h2 id="briefing">The <em>Briefing</em></h2>
         <a href="/search">Search stories ↗</a>
       </div>
       {items.length > 0 && (
         <div className={styles.grid}>
-          {items.map(story => (
-            <article key={story.id}>
-              <a href={storyHref(story)}>
-                {story.image_url && <div className={styles.frame}>
-                  <StoryImage src={story.image_url} alt="" sizes="(max-width: 540px) 95vw, (max-width: 960px) 46vw, 23vw" />
-                </div>}
-                <span className={styles.label}>{story.vertical}</span>
-                <h3>{story.headline}</h3>
-                {!story.image_url && story.deck && <p>{story.deck}</p>}
-                <span className={styles.by}>{story.readMin} min read</span>
-              </a>
-            </article>
-          ))}
+          {items.map(story => <BriefingItem key={story.id} story={story} />)}
         </div>
       )}
-      <nav className={styles.sections} aria-label="Browse by section">
-        {SECTIONS.map(section => <a key={section.slug} href={'/' + section.slug}>{section.name}</a>)}
-      </nav>
     </section>
   )
 }
@@ -161,13 +199,13 @@ export function FromCityAge() {
     <section className={styles.more} aria-label="From CityAge">
       <div id="orbit">
         <span className={styles.label}><Orbit/> CityAge Orbit</span>
-        <h2>Space and the city</h2>
-        <a href={miller}>Charles Miller on the business of spaceflight ↗</a>
-        <a href={nield}>George Nield on the rise of spaceports ↗</a>
+        <h2>Space and the City</h2>
+        <a href={miller}>Charles Miller on the Business of Spaceflight ↗</a>
+        <a href={nield}>George Nield on the Rise of Spaceports ↗</a>
       </div>
       <div>
         <span className={styles.label}>Knowledge Partners</span>
-        <h2>At the same table</h2>
+        <h2>At the Same Table</h2>
         <p>Businesses, universities and governments working with CityAge since 2012.</p>
         <a className={styles.action} href="/partners">Our partners</a>
       </div>

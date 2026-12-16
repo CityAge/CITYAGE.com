@@ -42,9 +42,6 @@ export function FrontPage({ menu, children }: { menu: ReactNode; children: React
               <path d="M0 3h22M0 9h22M0 15h15" />
             </svg>
           </button>
-          <a href="#events">Events</a>
-          <a href="/studio">Studio</a>
-          <a href="/people">People</a>
           {compact && <a className={styles.mini} href="#home"><Image src={LOGO_WHITE} alt="CityAge home" width={124} height={29} unoptimized /></a>}
           <a href="/search" aria-label="Search">
             <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.9">

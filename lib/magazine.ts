@@ -12,6 +12,7 @@ export const SECTIONS = [
 export type SectionName = (typeof SECTIONS)[number]['name']
 
 export type SectionStory = {
+  author?: string | null
   id: string
   /** Readable address part, set from the headline by the database. */
   slug: string | null
@@ -25,6 +26,7 @@ export type SectionStory = {
 }
 
 type StoryRow = {
+  author: string | null
   id: string
   slug: string | null
   headline: string
@@ -35,7 +37,7 @@ type StoryRow = {
   body: string | null
 }
 
-const STORY_SELECT = 'id,slug,headline,deck,vertical,image_url,published_at,body'
+const STORY_SELECT = 'id,slug,author,headline,deck,vertical,image_url,published_at,body'
 const WORDS_PER_MINUTE = 220
 
 /** A story's address: the readable slug when it has one, else the row id. */
@@ -51,6 +53,7 @@ export function readMinutes(body: string | null | undefined): number {
 function toStory(row: StoryRow): SectionStory {
   return {
     id: row.id,
+    author: row.author,
     slug: row.slug,
     headline: row.headline,
     deck: row.deck,
