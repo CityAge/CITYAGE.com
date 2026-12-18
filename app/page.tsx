@@ -1,3 +1,4 @@
+import { CartoonFeature } from '@/components/retrofuture/cartoon'
 import type { Metadata } from 'next'
 import { DoorSpeakersStrip } from '@/components/door-speakers-strip'
 import { MagazineFooter } from '@/components/magazine-footer'
@@ -37,6 +38,7 @@ export default async function Home() {
         <Cover />
         <EventFeature />
         <Briefing stories={stories} />
+        <CartoonFeature />
         <FromCityAge />
         <section className={styles.stage} aria-labelledby="stage">
           <div className={styles.line}>
