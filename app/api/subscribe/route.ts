@@ -59,7 +59,8 @@ export async function POST(req: Request) {
   // Beehiiv when configured. Either way, one row is written to contact_submissions so the
   // optional "What interests you?" answer is kept (the public key can insert, not update,
   // so the row is written once, after the Beehiiv result is known).
-  let beehiivOk = false
+  let state: 'active' | 'validating' | 'awaiting_confirmation' | 'pending' = 'pending'
+  let reason = 'not_configured'
   const key = process.env.BEEHIIV_API_KEY
   if (key) {
     try {
@@ -74,7 +75,7 @@ export async function POST(req: Request) {
           },
           body: JSON.stringify({
             email,
-            reactivate_existing: true,
+            reactivate_existing: false,
             send_welcome_email: true,
             utm_source: 'magazine',
             referring_site: 'https://cityage.com/subscribe',
@@ -82,11 +83,19 @@ export async function POST(req: Request) {
           signal: AbortSignal.timeout(15000),
         },
       )
-      beehiivOk = res.ok || res.status === 409
+      // HTTP 200 can mean validation is still in progress. A conflict alone
+      // says nothing about whether the address is active or opted out.
+      reason = res.ok ? 'unconfirmed' : 'provider_' + res.status
+      if (res.ok) {
+        const status = (await res.json())?.data?.status
+        if (status === 'active' || status === 'validating') state = status
+        if (status === 'pending') state = 'awaiting_confirmation'
+      }
     } catch {
-      /* fall through to the local record */
+      reason = 'unavailable'
     }
   }
+  if (state === 'pending') console.warn('[subscribe] follow-up needed', { reason })
 
   const source = typeof body.source === 'string' && body.source.trim() === 'preview-test' ? 'preview-test' : 'subscribe'
   const supabase = supabaseEnv()
@@ -101,6 +110,7 @@ export async function POST(req: Request) {
           Authorization: `Bearer ${supabase.key}`,
           Prefer: 'return=minimal',
         },
+        signal: AbortSignal.timeout(10000),
         body: JSON.stringify({
           name: 'Subscribe',
           email,
@@ -109,22 +119,23 @@ export async function POST(req: Request) {
           message: JSON.stringify({
             kind: 'newsletter_signup',
             consent_text: 'By subscribing, you ask to receive the CityAge newsletter by email.',
-            form_version: '2026-11-16',
+            form_version: '2026-12-18',
             interests: interests || null,
-            beehiiv_status: beehiivOk ? 'subscribed' : 'pending',
+            beehiiv_status: state === 'active' ? 'subscribed' : state,
+            ...(state === 'pending' ? { follow_up: reason } : {}),
           }),
         }),
       })
       stored = res.ok
       if (!res.ok) console.error('[subscribe] storage rejected signup', res.status)
-    } catch (err) {
-      console.error('[subscribe] storage failed', err)
+    } catch {
+      console.error('[subscribe] storage failed')
     }
   }
 
-  // Beehiiv has them: success, even if the extra row could not be written.
-  if (beehiivOk) return NextResponse.json({ ok: true, destination: 'beehiiv' })
-  // Not in Beehiiv: only a stored row keeps the address.
-  if (stored) return NextResponse.json({ ok: true, destination: 'pending' })
+  if (state === 'active') return NextResponse.json({ ok: true, destination: 'beehiiv' })
+  if (state !== 'pending' || stored) {
+    return NextResponse.json({ ok: true, destination: state }, { status: 202 })
+  }
   return NextResponse.json({ error: 'Could not save signup.' }, { status: 503 })
 }

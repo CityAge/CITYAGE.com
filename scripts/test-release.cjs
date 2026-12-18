@@ -2,10 +2,10 @@
 const {test}=require('node:test')
 const assert=require('node:assert/strict')
 const fs=require('node:fs'),vm=require('node:vm'),ts=require('typescript')
-function load(file,deps,fetch){
+function load(file,deps,fetch,env={},events=[]){
  const exports={}
  const js=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText
- vm.runInNewContext(js,{exports,require:k=>{assert.ok(k in deps,k);return deps[k]},fetch,crypto:{randomUUID:()=> 'synthetic'},console:{warn(){},error(){}},process:{env:{BEEHIIV_API_KEY:true,RESEND_API_KEY:true,SUPABASE_SERVICE_ROLE_KEY:true}},URL,URLSearchParams,AbortSignal,TextDecoder})
+ vm.runInNewContext(js,{exports,require:k=>{assert.ok(k in deps,k);return deps[k]},fetch,crypto:{randomUUID:()=> 'synthetic'},console:{warn:(...v)=>events.push(v),info:(...v)=>events.push(v),error:(...v)=>events.push(v)},process:{env:{BEEHIIV_API_KEY:true,RESEND_API_KEY:true,SUPABASE_SERVICE_ROLE_KEY:true,...env}},URL,URLSearchParams,AbortSignal,TextDecoder})
  return exports
 }
 const db={supabaseEnv:()=>({url:'https://storage.invalid',key:null})}
@@ -36,14 +36,16 @@ test('Outage does not masquerade as an empty search',async()=>{
  assert.equal(await fetchSearchRows(),null)
 })
 const payload={name:'Test',email:'test@example.invalid',subject:'sponsoring',message:'Offline test'}
-async function mock(kind,results,data=payload){
- const calls=[]
+async function mock(kind,results,data=payload,env={}){
+ const calls=[],events=[]
  const route=load('app/api/'+kind+'/route.ts',{'next/server':{NextResponse:Response},'@/lib/supabase/env':db,'@/lib/beehiiv':{CITYAGE_PUBLICATION_ID:'fixture'},nodemailer:{}},async (url,init)=>{
   calls.push({method:init.method,stored:new URL(url).hostname==='storage.invalid',body:JSON.parse(init.body)})
-  return new Response('{}',{status:results[calls.length-1]||500})
- })
+  const reply=results[calls.length-1]??500
+  if(reply==='offline') throw new Error('network unavailable')
+  return new Response(JSON.stringify(typeof reply==='object'?reply:{}),{status:typeof reply==='number'?reply:200})
+ },env,events)
  const result=await route.POST(new Request('https://test.invalid/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}))
- return {calls,status:result.status,body:await result.json()}
+ return {calls,events,status:result.status,body:await result.json()}
 }
 test('Missing fields fail before storage or delivery',async()=>{
  for(const action of ['contact','subscribe']){
@@ -54,14 +56,60 @@ test('Missing fields fail before storage or delivery',async()=>{
 test('A failed contact write stops the notification',async()=>{
  const x=await mock('contact',[500]); assert.equal(x.status,500);assert.equal(x.calls.length,1)
 })
-test('Notification result recorded separately from contact storage',async()=>{
- for(const code of [200,500]){
-  const x=await mock('contact',[201,code,200])
-  assert.equal(x.status,200);assert.equal(x.calls[0].stored,true);assert.equal(x.calls[2].body.email_sent,code===200)
+test('Mail acceptance needs a receipt and is recorded separately from storage',async()=>{
+ for(const reply of [{id:'receipt-1'},200,500,'offline']){
+  const accepted=typeof reply==='object'
+  const x=await mock('contact',[201,reply,200])
+  assert.equal(x.status,accepted?200:202)
+  assert.equal(x.body.notification,accepted?'accepted':'follow_up')
+  assert.equal(x.calls[0].stored,true)
+  assert.equal(x.calls[2].body.email_sent,accepted)
+  assert.equal(x.events[0][1].receipt,accepted?'receipt-1':null)
+  assert.ok(!JSON.stringify(x.events).includes(payload.email))
  }
 })
-test('Subscription distinguishes accepted, pending and failed outcomes',async()=>{
- assert.equal((await mock('subscribe',[200,201])).body.destination,'beehiiv')
- assert.equal((await mock('subscribe',[500,201])).body.destination,'pending')
+test('Preview can flag follow-up without a privileged database connection',async()=>{
+ for(const reply of [{id:'receipt-2'},503]){
+  const x=await mock('contact',[201,reply],payload,{SUPABASE_SERVICE_ROLE_KEY:undefined})
+  assert.equal(x.calls.length,2)
+  assert.equal(x.events[0][1].rowId,x.calls[0].body.id)
+  assert.equal(x.events[0][1].notification,reply===503?'follow_up':'accepted')
+ }
+})
+test('Tracking outage after acceptance does not ask the sender to send twice',async()=>{
+ const x=await mock('contact',[201,{id:'receipt-3'},'offline'])
+ assert.equal(x.body.notification,'accepted')
+ assert.ok(x.events.some(([label])=>label.includes('tracking update failed')))
+})
+test('Only an active Beehiiv response confirms a subscription',async()=>{
+ for(const [status,destination] of [['active','beehiiv'],['validating','validating'],['pending','awaiting_confirmation'],['inactive','pending']]){
+  const x=await mock('subscribe',[{data:{status}},201])
+  assert.equal(x.body.destination,destination)
+  assert.equal(x.calls[0].body.reactivate_existing,false)
+  assert.equal(JSON.parse(x.calls[1].body.message).beehiiv_status,status==='active'?'subscribed':destination)
+ }
+})
+test('Conflicts, invalid replies and outages cannot produce a false confirmation',async()=>{
+ for(const reply of [409,200,500,'offline']){
+  const x=await mock('subscribe',[reply,201])
+  assert.equal(x.status,202)
+  assert.equal(x.body.destination,'pending')
+ }
  assert.equal((await mock('subscribe',[500,500])).status,503)
+ assert.equal((await mock('subscribe',[{data:{status:'active'}},500])).body.destination,'beehiiv')
+})
+test('Without the newsletter connection the fallback keeps interests and flags the request',async()=>{
+ const x=await mock('subscribe',[201],{...payload,interests:'Transit'},{BEEHIIV_API_KEY:undefined})
+ assert.equal(x.body.destination,'pending')
+ assert.equal(x.calls.length,1)
+ assert.ok(x.calls[0].stored)
+ const message=JSON.parse(x.calls[0].body.message)
+ assert.equal(message.interests,'Transit')
+ assert.equal(message.follow_up,'not_configured')
+})
+test('Bot trap avoids all writes and notifications',async()=>{
+ for(const action of ['subscribe','contact']){
+  const x=await mock(action,[],{...payload,website:'bot'})
+  assert.equal(x.calls.length,0)
+ }
 })

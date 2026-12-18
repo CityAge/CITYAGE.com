@@ -15,7 +15,7 @@ export const SUBJECTS = [
 ] as const
 export type Subject = (typeof SUBJECTS)[number]
 
-type Status = 'idle' | 'sending' | 'sent' | 'error'
+type Status = 'idle' | 'sending' | 'sent' | 'saved' | 'error'
 
 export function NoteForm({
   source,
@@ -49,18 +49,29 @@ export function NoteForm({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...data, source }),
       })
-      setStatus(res.ok ? 'sent' : 'error')
+      const result = await res.json()
+      if (!res.ok || !result.success) setStatus('error')
+      else setStatus(result.notification === 'accepted' ? 'sent' : 'saved')
     } catch {
       setStatus('error')
     }
   }
 
   if (status === 'sent') {
-    return <p role="status" className={`font-serif text-[22px] leading-[1.75] ${ink}`}>Sent. Miro will read it.</p>
+    return <p role="status" className={`font-serif text-[22px] leading-[1.75] ${ink}`}>Thank you. Your note is on its way to CityAge.</p>
+  }
+
+  if (status === 'saved') {
+    return (
+      <p role="status" className={`font-serif text-[22px] leading-[1.75] ${ink}`}>
+        We saved your note, but couldn’t confirm email delivery. If it’s urgent, write to{' '}
+        <a href="mailto:info@cityage.com" className="underline underline-offset-4">info@cityage.com</a>.
+      </p>
+    )
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-8">
+    <form method="post" action="/api/contact" onSubmit={onSubmit} className="space-y-8">
       {/* Honeypot: real people never see or fill this. */}
       <div className="absolute -left-[9999px] w-px h-px overflow-hidden" aria-hidden="true">
         <input name="website" type="text" tabIndex={-1} autoComplete="off" />
@@ -102,7 +113,7 @@ export function NoteForm({
 
       {status === 'error' ? (
         <p role="alert" className={`font-serif text-[16px] leading-[1.5] ${muted}`}>
-          That didn’t send. Try again, or write to{' '}
+          We couldn’t confirm receipt. Try again, or write to{' '}
           <a href="mailto:info@cityage.com" className="underline underline-offset-4 decoration-1 hover:text-[#C5A059]">
             info@cityage.com
           </a>

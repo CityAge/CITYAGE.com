@@ -12,7 +12,7 @@ export const runtime = 'nodejs'
  *    sent from CONTACT_FROM, default notes@cityage.com), falling back to Google
  *    Workspace SMTP (SMTP_USER / SMTP_PASS) only if no Resend key is set. Success or
  *    failure is recorded on the row (email_sent, email_error) with the service key,
- *    and the reader sees the success state either way.
+ *    and a receipt in the server log allows follow-up even without database update access.
  */
 const TO = ['info@cityage.com', 'Adair@CityAge.com']
 // Sender for site notes. The domain must be verified in Resend.
@@ -100,17 +100,19 @@ export async function POST(req: Request) {
         Authorization: `Bearer ${supabase.key}`,
         Prefer: 'return=minimal',
       },
+      signal: AbortSignal.timeout(10000),
       body: JSON.stringify({ id: rowId, name, organisation: organisation || null, email, enquiry: subject, message: storedMessage, source, email_sent: false }),
     })
-    if (!res.ok) throw new Error(`insert ${res.status}: ${(await res.text()).slice(0, 200)}`)
-  } catch (err) {
-    console.error('[contact] row not written', err)
+    if (!res.ok) throw new Error('Insert rejected')
+  } catch {
+    console.error('[contact] storage failed', { rowId })
     return NextResponse.json({ error: 'Server error' }, { status: 500 })
   }
 
   // 2. The notification. Resend when RESEND_API_KEY is set (the default); Google SMTP otherwise.
   let emailSent = false
   let emailError: string | null = null
+  let receipt: string | null = null
   const rowLink = `https://supabase.com/dashboard/project/${new URL(supabase.url).hostname.split('.')[0]}/editor?table=contact_submissions`
   const mail = {
     subject: `Note from ${name}${organisation ? `, ${organisation}` : ''} — ${subject}`,
@@ -136,23 +138,42 @@ export async function POST(req: Request) {
         body: JSON.stringify({ from: FROM, to: TO, reply_to: email, subject: mail.subject, text: mail.text }),
         signal: AbortSignal.timeout(15000),
       })
-      if (!res.ok) throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 400)}`)
-      emailSent = true
-    } catch (err) {
-      emailError = err instanceof Error ? err.message.slice(0, 500) : String(err).slice(0, 500)
+      if (!res.ok) {
+        emailError = 'Resend HTTP ' + res.status
+      } else {
+        const result = await res.json()
+        if (typeof result?.id === 'string' && /^[a-zA-Z0-9_-]{1,100}$/.test(result.id)) {
+          receipt = result.id
+          emailSent = true
+        } else {
+          emailError = 'No Resend receipt'
+        }
+      }
+    } catch {
+      emailError = 'Resend acceptance unknown'
     }
   } else if (user && pass) {
     try {
-      const transporter = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user, pass } })
-      await transporter.sendMail({ from: user, to: TO, replyTo: email, subject: mail.subject, text: mail.text })
-      emailSent = true
-    } catch (err) {
-      emailError = err instanceof Error ? err.message.slice(0, 500) : String(err).slice(0, 500)
+      const transporter = nodemailer.createTransport({
+        host: 'smtp.gmail.com', port: 465, secure: true, auth: { user, pass },
+        connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 15000,
+      })
+      const result = await transporter.sendMail({ from: user, to: TO, replyTo: email, subject: mail.subject, text: mail.text })
+      emailSent = result.accepted.length === TO.length && result.rejected.length === 0
+      if (!emailSent) emailError = 'SMTP recipients not all accepted'
+    } catch {
+      emailError = 'SMTP acceptance unknown'
     }
   } else {
-    emailError = 'No email service configured (RESEND_API_KEY, or SMTP_USER and SMTP_PASS)'
+    emailError = 'Mail service not configured'
   }
-  if (!emailSent) console.error('[contact] notification not sent', { rowId, emailError })
+
+  // Provider acceptance is not proof of inbox delivery. Keep only correlation
+  // IDs and bounded status labels here, never message bodies or addresses.
+  const notification = emailSent ? 'accepted' : 'follow_up'
+  const event = { rowId, notification, receipt, emailError }
+  if (emailSent) console.info('[contact] notification accepted', event)
+  else console.error('[contact] follow-up needed', event)
 
   // 3. Record the outcome on the row. Needs the service key: the public key can insert but not update.
   const service = process.env.SUPABASE_SERVICE_ROLE_KEY
@@ -161,15 +182,14 @@ export async function POST(req: Request) {
       const res = await fetch(`${supabase.url}/rest/v1/contact_submissions?id=eq.${rowId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json', apikey: service, Authorization: `Bearer ${service}`, Prefer: 'return=minimal' },
+        signal: AbortSignal.timeout(5000),
         body: JSON.stringify({ email_sent: emailSent, email_error: emailError }),
       })
-      if (!res.ok) console.error('[contact] row not updated', res.status, (await res.text()).slice(0, 200))
-    } catch (err) {
-      console.error('[contact] row not updated', err)
+      if (!res.ok) console.error('[contact] tracking update failed', { rowId, status: res.status })
+    } catch {
+      console.error('[contact] tracking update failed', { rowId })
     }
-  } else {
-    console.warn('[contact] SUPABASE_SERVICE_ROLE_KEY not set; email_sent left at false on row', rowId)
   }
 
-  return NextResponse.json({ success: true })
+  return NextResponse.json({ success: true, notification }, { status: emailSent ? 200 : 202 })
 }
