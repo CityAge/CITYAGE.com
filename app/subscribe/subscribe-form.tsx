@@ -1,11 +1,10 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
-import { MAGAZINE_LETTER_EMBED_SRC } from '@/lib/beehiiv'
 
-type Status = 'idle' | 'submitting' | 'done' | 'validating' | 'awaiting_confirmation' | 'pending' | 'error'
+type Status = 'idle' | 'submitting' | 'done' | 'error'
 
-export function SubscribeForm({ connected }: { connected: boolean }) {
+export function SubscribeForm() {
   const [status, setStatus] = useState<Status>('idle')
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -20,28 +19,16 @@ export function SubscribeForm({ connected }: { connected: boolean }) {
         body: JSON.stringify(data),
       })
       const body = await res.json()
-      if (!res.ok || !body.ok) setStatus('error')
-      else if (body.destination === 'beehiiv') setStatus('done')
-      else if (body.destination === 'validating' || body.destination === 'awaiting_confirmation') {
-        setStatus(body.destination)
-      } else setStatus('pending')
+      setStatus(res.ok && body.ok && body.destination === 'saved' ? 'done' : 'error')
     } catch {
       setStatus('error')
     }
   }
 
-  const finish = (
-    <a href={MAGAZINE_LETTER_EMBED_SRC} className="underline underline-offset-4" rel="noreferrer">
-      Finish subscribing on Beehiiv
-    </a>
-  )
-  if (status === 'done' || status === 'pending' || status === 'validating' || status === 'awaiting_confirmation') {
+  if (status === 'done') {
     return (
       <p role="status" className="font-serif text-[22px] leading-[1.75] text-[#F9F9F7]">
-        {status === 'done' && 'You’re on the CityAge list. Look for The Urban Planet on Sunday.'}
-        {status === 'validating' && 'Beehiiv is checking your address. Please check your inbox for an update.'}
-        {status === 'awaiting_confirmation' && 'Check your inbox for a confirmation link to finish subscribing.'}
-        {status === 'pending' && <>We saved your request. Your subscription is still unconfirmed. {finish}.</>}
+        Thank you. We’ve saved your signup for The Urban Planet.
       </p>
     )
   }
@@ -85,16 +72,16 @@ export function SubscribeForm({ connected }: { connected: boolean }) {
       </p>
       {status === 'error' ? (
         <p role="alert" className="font-serif text-[16px] text-[#F9F9F7]">
-          We couldn’t confirm your signup. Try again or use this link. {finish}.
+          We couldn’t confirm your signup. Your details are still here. Please try again.
         </p>
       ) : null}
-      <noscript><p>For signup without JavaScript, use this link. {finish}.</p></noscript>
+      <noscript><p>Please enable JavaScript to sign up.</p></noscript>
       <button
         type="submit"
         disabled={status === 'submitting'}
         className="bg-[#C5A059] text-black px-8 py-3 text-[11px] font-black tracking-[0.15em] uppercase hover:bg-black hover:text-[#C5A059] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059] transition-colors disabled:opacity-50"
       >
-        {status === 'submitting' ? 'Saving' : connected ? 'Subscribe' : 'Save request'}
+        {status === 'submitting' ? 'Saving' : 'Subscribe'}
       </button>
     </form>
   )

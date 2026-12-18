@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server'
-import { CITYAGE_PUBLICATION_ID } from '@/lib/beehiiv'
 import { supabaseEnv } from '@/lib/supabase/env'
 
 export async function POST(req: Request) {
@@ -56,48 +55,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Please keep interests under 2,000 characters.' }, { status: 400 })
   }
 
-  // Beehiiv when configured. Either way, one row is written to contact_submissions so the
-  // optional "What interests you?" answer is kept (the public key can insert, not update,
-  // so the row is written once, after the Beehiiv result is known).
-  let state: 'active' | 'validating' | 'awaiting_confirmation' | 'pending' = 'pending'
-  let reason = 'not_configured'
-  const key = process.env.BEEHIIV_API_KEY
-  if (key) {
-    try {
-      const res = await fetch(
-        `https://api.beehiiv.com/v2/publications/${CITYAGE_PUBLICATION_ID}/subscriptions`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-            Authorization: `Bearer ${key}`,
-          },
-          body: JSON.stringify({
-            email,
-            reactivate_existing: false,
-            send_welcome_email: true,
-            utm_source: 'magazine',
-            referring_site: 'https://cityage.com/subscribe',
-          }),
-          signal: AbortSignal.timeout(15000),
-        },
-      )
-      // HTTP 200 can mean validation is still in progress. A conflict alone
-      // says nothing about whether the address is active or opted out.
-      reason = res.ok ? 'unconfirmed' : 'provider_' + res.status
-      if (res.ok) {
-        const status = (await res.json())?.data?.status
-        if (status === 'active' || status === 'validating') state = status
-        if (status === 'pending') state = 'awaiting_confirmation'
-      }
-    } catch {
-      reason = 'unavailable'
-    }
-  }
-  if (state === 'pending') console.warn('[subscribe] follow-up needed', { reason })
-
-  const source = typeof body.source === 'string' && body.source.trim() === 'preview-test' ? 'preview-test' : 'subscribe'
+  // Collection only. A welcome email or mailing-list enrolment is a separate decision.
+  const source = process.env.VERCEL_ENV === 'preview' ? 'preview-test' : 'subscribe'
   const supabase = supabaseEnv()
   let stored = false
   if (supabase) {
@@ -119,10 +78,9 @@ export async function POST(req: Request) {
           message: JSON.stringify({
             kind: 'newsletter_signup',
             consent_text: 'By subscribing, you ask to receive the CityAge newsletter by email.',
-            form_version: '2026-12-18',
+            form_version: '2026-12-18-collection',
             interests: interests || null,
-            beehiiv_status: state === 'active' ? 'subscribed' : state,
-            ...(state === 'pending' ? { follow_up: reason } : {}),
+            signup_status: 'collected',
           }),
         }),
       })
@@ -133,9 +91,6 @@ export async function POST(req: Request) {
     }
   }
 
-  if (state === 'active') return NextResponse.json({ ok: true, destination: 'beehiiv' })
-  if (state !== 'pending' || stored) {
-    return NextResponse.json({ ok: true, destination: state }, { status: 202 })
-  }
+  if (stored) return NextResponse.json({ ok: true, destination: 'saved' }, { status: 201 })
   return NextResponse.json({ error: 'Could not save signup.' }, { status: 503 })
 }

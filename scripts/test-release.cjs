@@ -81,31 +81,36 @@ test('Tracking outage after acceptance does not ask the sender to send twice',as
  assert.equal(x.body.notification,'accepted')
  assert.ok(x.events.some(([label])=>label.includes('tracking update failed')))
 })
-test('Only an active Beehiiv response confirms a subscription',async()=>{
- for(const [status,destination] of [['active','beehiiv'],['validating','validating'],['pending','awaiting_confirmation'],['inactive','pending']]){
-  const x=await mock('subscribe',[{data:{status}},201])
-  assert.equal(x.body.destination,destination)
-  assert.equal(x.calls[0].body.reactivate_existing,false)
-  assert.equal(JSON.parse(x.calls[1].body.message).beehiiv_status,status==='active'?'subscribed':destination)
+test('Signup only writes to CityAge storage, even when a newsletter provider is configured',async()=>{
+ for(const environment of ['preview','production']){
+  const x=await mock('subscribe',[201],{...payload,interests:'Transit',source:'preview-test'},{VERCEL_ENV:environment})
+  assert.equal(x.status,201)
+  assert.equal(x.body.destination,'saved')
+  assert.equal(x.calls.length,1)
+  assert.equal(x.calls[0].method,'POST')
+  assert.ok(x.calls[0].stored)
+  assert.equal(x.calls[0].body.source,environment==='preview'?'preview-test':'subscribe')
+  const note=JSON.parse(x.calls[0].body.message)
+  assert.equal(note.signup_status,'collected')
+  assert.equal(note.interests,'Transit')
+  assert.ok(fs.readFileSync('app/subscribe/subscribe-form.tsx','utf8').includes(note.consent_text))
  }
 })
-test('Conflicts, invalid replies and outages cannot produce a false confirmation',async()=>{
- for(const reply of [409,200,500,'offline']){
-  const x=await mock('subscribe',[reply,201])
-  assert.equal(x.status,202)
-  assert.equal(x.body.destination,'pending')
+test('A failed signup write never confirms success or contacts a mailing service',async()=>{
+ for(const reply of [500,403,'offline']){
+  const x=await mock('subscribe',[reply])
+  assert.equal(x.status,503)
+  assert.equal(x.calls.length,1)
+  assert.ok(x.calls[0].stored)
+  assert.ok(!x.body.ok)
  }
- assert.equal((await mock('subscribe',[500,500])).status,503)
- assert.equal((await mock('subscribe',[{data:{status:'active'}},500])).body.destination,'beehiiv')
 })
-test('Without the newsletter connection the fallback keeps interests and flags the request',async()=>{
- const x=await mock('subscribe',[201],{...payload,interests:'Transit'},{BEEHIIV_API_KEY:undefined})
- assert.equal(x.body.destination,'pending')
- assert.equal(x.calls.length,1)
- assert.ok(x.calls[0].stored)
- const message=JSON.parse(x.calls[0].body.message)
- assert.equal(message.interests,'Transit')
- assert.equal(message.follow_up,'not_configured')
+test('The form and handler are provider independent and use POST',()=>{
+ for(const path of ['app/subscribe/page.tsx','app/subscribe/subscribe-form.tsx','app/api/subscribe/route.ts']){
+  const code=fs.readFileSync(path,'utf8')
+  assert.doesNotMatch(code,/beehiiv/i)
+  if(path.endsWith('form.tsx'))assert.match(code,/method="post"/)
+ }
 })
 test('Bot trap avoids all writes and notifications',async()=>{
  for(const action of ['subscribe','contact']){
