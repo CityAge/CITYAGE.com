@@ -12,7 +12,7 @@ export function CartoonFeature() {
       <Image src={item.art} alt={item.alt} width={1408} height={1510} sizes="208px" />
     </a>
     <div>
-      <Link className={s.label} href="/cartoons">CityAge Cartoons</Link>
+      <Link className={s.label} href="/cartoons">All cartoons →</Link>
       <a href={href}>
         <p className={s.quote}>{item.caption}</p>
         <span className={s.label}>By {item.author}　↗</span>

@@ -10,7 +10,12 @@ function load(file,deps,fetch,env={},events=[]){
 }
 const db={supabaseEnv:()=>({url:'https://storage.invalid',key:null})}
 const miller=load('lib/miller.ts',{})
-const {search}=load('lib/editorial-search.ts',{'./miller':miller,'./magazine':{storyHref:r=>'/magazine/'+r.slug}})
+const {search}=load('lib/editorial-search.ts',{'./cartoons':load('lib/cartoons.ts',{}),'./miller':miller,'./magazine':{storyHref:r=>'/magazine/'+r.slug}})
+test('Cartoon search includes title, series, handle, caption and backstory',()=>{
+ for(const term of ['Mr. Ed v AI','CityAge Cartoons','@MiroC','Are you listening','Calypso']){
+  assert.ok(search(term,[]).some(entry=>entry.href==='/cartoons/mr-ed-v-ai'))
+ }
+})
 test('Miller can be found by name, headline, alternate titles, and interview text',()=>{
  for(const q of ['Charles Miller','The Business of Leaving Earth','Spaceflight','SHIP of STATE','Space and the City','Miro Cernetig']) assert.equal(search(q,[])[0].href,miller.miller.href)
 })

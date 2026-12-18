@@ -29,6 +29,9 @@ export async function generateMetadata(props: Props) {
 
 export default async function CartoonPage(props: Props) {
   const item = await findCartoon(props)
+  const position = cartoons.indexOf(item)
+  const newer = cartoons[position - 1]
+  const older = cartoons[position + 1]
   return <article>
     <Link href="/cartoons" className={s.label}>← CityAge Cartoons</Link>
     <h1>{item.title}</h1>
@@ -38,5 +41,9 @@ export default async function CartoonPage(props: Props) {
       <p>{item.story} <a href={item.url}>Read the story in {item.source} ↗</a></p>
     </aside>
     <Share item={item} />
+    {(older || newer) && <nav className={s.tools} aria-label="Browse cartoons">
+      {older && <Link href={'/cartoons/' + older.slug}>← Older cartoon</Link>}
+      {newer && <Link href={'/cartoons/' + newer.slug}>Newer cartoon →</Link>}
+    </nav>}
   </article>
 }

@@ -1,3 +1,4 @@
+import { cartoons } from './cartoons'
 import { storyHref, type StoryRecord } from './magazine'
 import { miller, exchanges } from './miller'
 
@@ -28,6 +29,14 @@ export function search(term: string, rows: Row[]): Entry[] {
   const words = [...new Set(phrase.split(' '))]
   const entries = new Map<string, Entry>()
   entries.set(miller.href, { ...miller, body: exchanges.map(x => x.q + ' ' + x.a).join(' ') })
+  for (const cartoon of cartoons) {
+    const href = '/cartoons/' + cartoon.slug
+    entries.set(href, {
+      href, headline: cartoon.title, deck: cartoon.caption, author: cartoon.author,
+      vertical: 'CityAge Cartoons', published_at: null,
+      body: ['cartoon', cartoon.handle, cartoon.alt, cartoon.story].join(' '),
+    })
+  }
   for (const row of rows) {
     const href = storyHref(row)
     entries.set(href, { ...row, href })
