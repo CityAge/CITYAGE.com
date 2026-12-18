@@ -118,3 +118,13 @@ test('Bot trap avoids all writes and notifications',async()=>{
   assert.equal(x.calls.length,0)
  }
 })
+
+test('Miller interview keeps the cover title and all six selected exchanges searchable',()=>{
+ assert.equal(miller.miller.headline,'The Business of Leaving Earth')
+ assert.equal(miller.exchanges.length,6)
+ for(const term of ['asteroid resources','rapid reusability','airmail','world leadership in space']){
+  assert.equal(search(term,[])[0]?.href,miller.miller.href)
+ }
+ assert.equal(search('Artemis',[]).length,0)
+ assert.equal(miller.exchanges[5].a.split('\n\n').length,3)
+})

@@ -1,7 +1,7 @@
 export const miller = {
   href: '/frontiers/the-inflection-point-was-real',
-  headline: 'Space: commercialization is rocketing ahead under U.S. President Donald Trump',
-  deck: 'Charles Miller, who spoke at CityAge Orbit in Washington, on the commercialization of space.',
+  headline: 'The Business of Leaving Earth',
+  deck: 'Charles Miller spent four decades trying to open spaceflight to entrepreneurs. He talks to CityAge about what changed, what can turn a profit and where governments still matter.',
   author: 'Miro Cernetig',
   vertical: 'Frontiers',
   published_at: '2026-02-09',
@@ -20,5 +20,16 @@ export const exchanges = [
     q: 'Our upcoming space event stems from encounters like one with Space Tango. This isn’t just an event but the beginning of a campaign to bring leaders together in a multi-disciplinary setting. At CityAge, we’re trying to link looking up at space opportunities with looking down at opportunities on Earth.',
     a: 'That’s important work. These connections are crucial to understanding the full scope of what’s happening.',
   },
+  {
+    q: 'Where do you see the future of commercial space heading?',
+    a: 'The Moon, asteroid resources, mining, and large-scale commercial space industrialization are the future. This is what we need to focus on.',
+  },
+  {
+    q: 'What makes this moment different from previous eras in space development?',
+    a: 'We are in the middle of a major inflection point for full and rapid reusability, a vision I have championed since the late 1980s and 1990s. Driven by frequent, lower-cost, and reliable access to space, launches are rapidly increasing from once per week to being “within spitting distance of launches per day,” after which we will see launches per hour. This is likened to a Moore’s Law for space.',
+  },
+  {
+    q: 'What role should the government play in this new space age?',
+    a: 'The US adopted a laissez-faire approach to aviation after the Wright brothers, allowing Europe to surpass the US within a few years due to their deep government subsidies to their own entrepreneurial companies. This laissez-faire attitude led to the US falling so far behind by World War I that America had to build British and French planes. It took us 20 years to recapture world leadership through government partnerships via organizations like the NACA and airmail from the US post office, who saw it as their mission to accelerate and support America’s aviation entrepreneurs. The strategy worked brilliantly.\n\nThe historical evidence supports a partnership strategy, combining the “best of government and the best of commercial entrepreneurial innovation”. This strategy outperforms both pure government control and pure laissez-faire commercial libertarianism. This is why, and how, China is leap-frogging us today in so many industries. They are using our own strategy against us.\n\nHistory is very clear on this. We either do what works – and leverage the American entrepreneur – or we will cede world leadership in space.',
+  },
 ] as const
-

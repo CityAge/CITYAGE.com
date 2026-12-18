@@ -72,13 +72,13 @@ export default function MillerInterviewPage() {
                 <p className={styles.question}>
                   {turn.q}
                 </p>
-                <p>
-                  {turn.a}
-                </p>
+                {turn.a.split('\n\n').map((paragraph) => (
+                  <p key={paragraph} className="mb-4">{paragraph}</p>
+                ))}
               </div>
             ))}
           </div>
-          <p className={styles.source}>Two Per Cent · As spoken.</p>
+          <p className={styles.source}>This interview took place ahead of CityAge Orbit in Washington, D.C. It has been edited for length and clarity.</p>
         </div>
       </article>
 
