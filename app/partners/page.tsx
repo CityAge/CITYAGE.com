@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { Metadata } from 'next'
-import { MagazineHeader } from '@/components/magazine-header'
+import { Reader } from '@/components/retrofuture/reader'
+import r from '@/components/retrofuture/reader.module.css'
+import s from '@/components/retrofuture/interior.module.css'
 import { MagazineFooter } from '@/components/magazine-footer'
 
 export const metadata: Metadata = {
@@ -130,33 +132,18 @@ const NAMES = [
 
 export default function PartnersPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F9F7]">
-      <MagazineHeader />
-
-      <main className="flex-grow">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12 pt-16 md:pt-24 pb-24 md:pb-36">
-          <div className="max-w-[820px] mx-auto text-center">
-            <h1 className="type-kicker block mb-6">
-              Knowledge Partners
-            </h1>
-            <p className="type-deck text-black/70 mb-10">
-              The organisations that have worked with CityAge since 2012.
-            </p>
-            <p className="type-body text-black">
-              {NAMES.join(' · ')}
-            </p>
-            <p className="type-body text-black mt-12">
-              To bring your organisation into a CityAge room,{' '}
-              <Link href="/contact?subject=sponsoring" className="underline underline-offset-4 decoration-1 hover:decoration-2">
-                write to us
-              </Link>
-              .
-            </p>
-          </div>
-        </div>
+    <Reader>
+      <main>
+        <header className={r.opening}>
+          <h1>Knowledge <i>Partners</i></h1>
+          <p className={r.deck}>The organisations that have worked with CityAge since 2012.</p>
+        </header>
+        <article className={r.reading + ' ' + s.copy}>
+          <p className={s.names}>{NAMES.map(name => <span key={name}>{name}</span>)}</p>
+          <p>To bring your organisation into a CityAge room, <Link href="/contact?subject=sponsoring">write to us</Link>.</p>
+        </article>
       </main>
-
       <MagazineFooter />
-    </div>
+    </Reader>
   )
 }

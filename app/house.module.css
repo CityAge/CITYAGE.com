@@ -1,0 +1,33 @@
+.copy section { border-top: 1px solid var(--rule); padding: 26px 0; }
+.copy section:last-child { padding-bottom: 0; }
+.copy h2 { margin-bottom: .4em; }
+.copy p + p { margin-top: 1em; }
+.copy a, .copy button { text-decoration: underline; text-underline-offset: 3px; }
+.copy .line, .copy blockquote { font-style: italic; font-size: 1.2em; line-height: 1.35; }
+.copy .line { margin-bottom: 26px; }
+.copy cite,.copy dt,.copy summary { font: 500 12px/1.4 var(--grotesk); color: var(--sky); }
+.copy cite { display: block; margin-top: 15px; }
+.copy dl { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+.copy dl div { display: flex; flex-direction: column-reverse; }
+.copy dd { font-size: 1.6em; }
+.copy section:last-child > a { display: inline-block; margin: 6px 20px 0 0; }
+.copy summary { cursor: pointer; padding: 14px 0; list-style: none; }
+.copy summary::-webkit-details-marker {display:none}
+.copy summary::after {content:'　↓'}
+.copy details[open] summary::after {content:'　↑'}
+.note { padding: 22px; background: #fbf9f4; color: #171917; color-scheme: light; border: 1px solid var(--rule); }
+.earth .map { width: 100vw; position: relative; left: 50%; transform: translateX(-50%); overflow: auto; overscroll-behavior-x:contain; scrollbar-width:none; background: #020312; }
+.map:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+.map img { width: 100%; height: clamp(315px,36vw,740px); object-fit: cover; object-position: 50% 25%; filter: brightness(1.42) contrast(1.14) saturate(.82); }
+.earth figcaption { display:flex; align-items:center; justify-content:space-between; }
+.earth button { min-height: 32px; }
+.brand { width:min(335px,100%); aspect-ratio:4; overflow:hidden; position:relative; margin:0 0 28px; background:white; }
+.brand img { width:173%; max-width:none; position:absolute; top:-63%; left:-48%; height:auto; }
+:global([data-light="true"]) .brand { mix-blend-mode:multiply; }
+@media(max-width:760px) {
+  .map img { height:clamp(320px,90vw,450px); width:max(100vw,clamp(840px,238vw,1190px)); max-width:none; object-position:center 20%; }
+  .copy dl { grid-template-columns:repeat(2,1fr); }
+  .copy section { padding:21px 0; }
+  .copy h2 { font-size:1.35em; }
+}
+.earth[data-full="true"] img { width:100%; height:auto; object-fit:contain; }

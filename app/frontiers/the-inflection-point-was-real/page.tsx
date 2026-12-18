@@ -6,27 +6,19 @@ import { MagazineFooter } from '@/components/magazine-footer'
 import Image from '@/components/site-image'
 import { LIFTOFF_PHOTO, LIFTOFF_PHOTO_CREDIT } from '@/components/lead-liftoff'
 
-export const metadata: Metadata = {
-  title: 'Space: commercialization is rocketing ahead under U.S. President Donald Trump — CityAge',
-  description:
-    'Charles Miller, who spoke at CityAge Orbit in Washington, on the commercialization of space.',
-  alternates: { canonical: '/frontiers/the-inflection-point-was-real' },
-}
+import { miller, exchanges } from '@/lib/miller'
+import { SITE_URL } from '@/lib/site'
 
-const EXCHANGES = [
-  {
-    q: 'You’ve been working in commercial space for a long time. How has the perception of the industry changed?',
-    a: 'Commercial space, once viewed negatively, is now mainstream. I’ve been involved in turning the “ship of state” toward commercialization for 40 years. Earlier space entrepreneurs failed because NASA had a monopoly and investors were reluctant to compete against the government. It took several decades to reach the “new space age,” an era I was critically involved in, which is now characterized by significant money, innovation, and change.',
+export const metadata: Metadata = {
+  title: miller.headline + ' — CityAge',
+  description: miller.deck,
+  alternates: { canonical: miller.href },
+  openGraph: {
+    title: miller.headline, description: miller.deck, siteName: 'CityAge',
+    type: 'article', url: SITE_URL + miller.href,
+    images: [{ url: '/retrofuture/leaving-earth.png', alt: 'A shuttle rises above a city' }],
   },
-  {
-    q: 'I see parallels between the current developments in space and the discovery of the “new world” — that state-sponsored exploration eventually leads to capitalist involvement, such as the East India Company and the Hudson’s Bay Company, which establish trade routes and exploit resources. Are we seeing that same transition now?',
-    a: 'We are. That’s exactly the transition we’ve been working on for 40 years — moving from government monopoly to commercial involvement.',
-  },
-  {
-    q: 'Our upcoming space event stems from encounters like one with Space Tango. This isn’t just an event but the beginning of a campaign to bring leaders together in a multi-disciplinary setting. At CityAge, we’re trying to link looking up at space opportunities with looking down at opportunities on Earth.',
-    a: 'That’s important work. These connections are crucial to understanding the full scope of what’s happening.',
-  },
-] as const
+}
 
 export default function MillerInterviewPage() {
   return (
@@ -34,9 +26,9 @@ export default function MillerInterviewPage() {
 
       <article>
         <header className={styles.opening}>
-          <h1>Space: commercialization is rocketing ahead under U.S. President Donald Trump</h1>
+          <h1>{miller.headline}</h1>
           <p className={styles.deck}>
-            Charles Miller, who spoke at CityAge Orbit in Washington, on the commercialization of space.
+            {miller.deck}
           </p>
           <Byline author="Miro Cernetig" interview>
             <strong>CityAge Orbit</strong>
@@ -75,7 +67,7 @@ export default function MillerInterviewPage() {
           </blockquote>
 
           <div className="space-y-8">
-            {EXCHANGES.map((turn) => (
+            {exchanges.map((turn) => (
               <div key={turn.q} className={styles.exchange}>
                 <p className={styles.question}>
                   {turn.q}

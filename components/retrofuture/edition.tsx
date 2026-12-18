@@ -37,14 +37,14 @@ const moreStories = [
 const onCover = new Set([miller, nield, canada, flights, ...moreStories.map(story => story.href)])
 const nextWest = NEXT_WEST_OPEN ? '/the-next-west' : '/contact?subject=next-west'
 
-// The preview can showcase the creative while the programme remains private.
-const north = NORTHERN_CENTURY_OPEN || process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development'
+// Public event links depend on editorial availability in every environment.
+const north = NORTHERN_CENTURY_OPEN
 
 export function Contents() {
   return (
     <nav aria-label="Contents">
       <p className={styles.label}>Sections</p>
-      {SECTIONS.map(section => <a key={section.slug} href={'/' + section.slug}>{section.name}</a>)}
+      {SECTIONS.filter(item => item.slug !== 'culture').map(section => <a key={section.slug} href={'/' + section.slug}>{section.name}</a>)}
       <p className={styles.label}>CityAge</p>
       <a href="#events">Events</a><a href="/studio">Studio</a><a href="/people">People</a>
       <a href="/partners">Partners</a><a href="/purpose">Purpose</a><a href="/contact">Contact</a>
@@ -101,7 +101,24 @@ export function Cover() {
 }
 
 export function EventFeature() {
-  const href = north ? (NORTHERN_CENTURY_OPEN ? '/northern-century' : '/contact') : nextWest
+  if (!north && !NEXT_WEST_OPEN) {
+    return (
+      <section id="events" className={styles.event} aria-label="CityAge Events">
+        <a href="/past-events/">
+          <div>
+            <span className={styles.label}><Compass/> CityAge Events</span>
+            <h2>On the <em>CityAge Stage</em></h2>
+            <p>Explore past forums and the ideas that brought people together.</p>
+            <span className={styles.action}>Past events →</span>
+          </div>
+          <div className={styles.landscape}>
+            <StoryImage src="/earth-lights.jpg" alt="Earth at night" sizes="(max-width: 759px) 100vw, 56vw" />
+          </div>
+        </a>
+      </section>
+    )
+  }
+  const href = north ? '/northern-century' : nextWest
   return (
     <section id="events" className={styles.event} aria-label="CityAge Events">
       <a href={href}>
@@ -109,7 +126,7 @@ export function EventFeature() {
           <span className={styles.label}><Compass/> CityAge Events <i>/</i> {north ? 'Ottawa' : 'Vancouver'}</span>
           <h2>{north ? <>The Northern <em>Century</em></> : <>The Next <em>West</em></>}</h2>
           <p>{north ? 'Who will build, finance and govern the next generation of northern infrastructure?' : 'Vancouver, January 2027. A half-day. Four rooms in one.'}</p>
-          <span className={styles.action}>{north ? (NORTHERN_CENTURY_OPEN ? 'Explore the programme' : 'Enquire about the forum') : (NEXT_WEST_OPEN ? 'Apply for an invitation' : 'Register your interest')}</span>
+          <span className={styles.action}>{north ? 'Explore the programme' : 'Apply for an invitation'}</span>
         </div>
         <div className={styles.landscape}>
           <StoryImage src={north ? '/northern-century-earth.jpg' : '/vancouver-banner.jpg'} alt={north ? 'The Arctic seen from orbit' : 'Vancouver'} sizes="(max-width: 759px) 100vw, 56vw" />
@@ -209,7 +226,7 @@ export function FromCityAge() {
         <p>Businesses, universities and governments working with CityAge since 2012.</p>
         <a className={styles.action} href="/partners">Our partners</a>
       </div>
-      {north ? <div>
+      {north && NEXT_WEST_OPEN ? <div>
         <span className={styles.label}>CityAge Events</span>
         <h2>The Next West</h2>
         <p>Vancouver, January 2027. A half-day. Four rooms in one.</p>

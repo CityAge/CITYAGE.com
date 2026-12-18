@@ -4,6 +4,7 @@ import { NEXT_WEST_OPEN, NORTHERN_CENTURY_OPEN } from '@/lib/site'
 /** The footer mirrors the masthead: the house line, the five sections, and the utilities. */
 const HOUSE = [
   { href: '/purpose', label: 'Purpose' },
+  { href: '/past-events/', label: 'Past events' },
   { href: '/studio', label: 'Studio' },
   { href: '/partners', label: 'Partners' },
   { href: '/people', label: 'People' },
@@ -23,6 +24,9 @@ const SECTIONS = [
 const UTILITIES = [
   { href: '/contact', label: 'Contact' },
   { href: '/subscribe', label: 'Subscribe' },
+  { href: '/search', label: 'Search' },
+  { href: '/contact?subject=contribute', label: 'Contribute' },
+  { href: '/ai-policy', label: 'AI Policy' },
   { href: '/privacy', label: 'Privacy' },
 ] as const
 
@@ -90,7 +94,7 @@ export function MagazineFooter() {
         <nav className="md:col-span-2 space-y-4" aria-label="Sections">
           <h3 className={HEAD}>Sections</h3>
           <ul className="space-y-3">
-            {SECTIONS.map((l) => (
+            {SECTIONS.filter(item => item.href !== '/culture').map((l) => (
               <li key={l.href}><a href={l.href} className={LINK}>{l.label}</a></li>
             ))}
           </ul>

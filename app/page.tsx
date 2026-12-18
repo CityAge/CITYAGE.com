@@ -41,7 +41,7 @@ export default async function Home() {
         <section className={styles.stage} aria-labelledby="stage">
           <div className={styles.line}>
             <h2 id="stage">The CityAge Stage</h2>
-            <a href="/people">1,000+ speakers ↗</a>
+            <a href="/people">Speaker directory ↗</a>
           </div>
           {reel.length > 0 && <DoorSpeakersStrip top={reel.slice(0, middle)} bottom={reel.slice(middle)} />}
         </section>

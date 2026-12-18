@@ -1,3 +1,4 @@
+import { nieldPath, canadaPath } from '@/lib/editorial-search'
 import type { Metadata } from 'next'
 import { fetchRelated, fetchStory, readMinutes, storyHref, type RelatedStory } from '@/lib/magazine'
 import { SITE_URL } from '@/lib/site'
@@ -70,6 +71,14 @@ function applyInline(text: string): string {
 }
 
 /** Each article gets its own <title> and Open Graph title/description. */
+function shareImage(article: { id: string; slug: string | null; image_url: string | null }) {
+  if (article.image_url) return article.image_url
+  const path = storyHref(article)
+  if (path === nieldPath) return SITE_URL + '/retrofuture/lift-off.jpg'
+  if (path === canadaPath) return SITE_URL + '/retrofuture/canada-globe.png'
+  return SITE_URL + '/earth-lights.jpg'
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params
   let article
@@ -94,7 +103,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       url: `${SITE_URL}${storyHref(article)}`,
       type: 'article',
       siteName: 'CityAge',
-      images: article.image_url ? [{ url: article.image_url }] : undefined,
+      images: [{ url: shareImage(article) }],
     },
   }
 }
@@ -131,7 +140,7 @@ export default async function MagazineArticlePage({ params }: { params: Promise<
     '@type': 'NewsArticle',
     headline: article.headline,
     description: article.deck || undefined,
-    image: article.image_url ? [article.image_url] : undefined,
+    image: [shareImage(article)],
     datePublished: article.published_at || undefined,
     dateModified: article.updated_at || article.published_at || undefined,
     articleSection: article.vertical,
