@@ -1,3 +1,4 @@
+import { presentArticle, presentListing } from '@/lib/story-presentation'
 import { nieldPath, canadaPath } from '@/lib/editorial-search'
 import type { Metadata } from 'next'
 import { fetchRelated, fetchStory, readMinutes, storyHref, type RelatedStory } from '@/lib/magazine'
@@ -72,7 +73,7 @@ function applyInline(text: string): string {
 
 /** Each article gets its own <title> and Open Graph title/description. */
 function shareImage(article: { id: string; slug: string | null; image_url: string | null }) {
-  if (article.image_url) return article.image_url
+  if (article.image_url) return new URL(article.image_url, SITE_URL).href
   const path = storyHref(article)
   if (path === nieldPath) return SITE_URL + '/retrofuture/lift-off.jpg'
   if (path === canadaPath) return SITE_URL + '/retrofuture/canada-globe.png'
@@ -81,13 +82,14 @@ function shareImage(article: { id: string; slug: string | null; image_url: strin
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params
-  let article
+  let record
   try {
-    article = await fetchStory(id)
+    record = await fetchStory(id)
   } catch {
     return {}
   }
-  if (!article) return {}
+  if (!record) return {}
+  const article = presentArticle(record)
 
   const title = `${article.headline} — CityAge`
   const description = article.deck || undefined
@@ -112,11 +114,12 @@ export default async function MagazineArticlePage({ params }: { params: Promise<
   const { id } = await params
 
   // A database failure throws here and shows error.tsx ("try again"), never the 404 page.
-  const article = await fetchStory(id)
-  if (!article) notFound()
+  const record = await fetchStory(id)
+  if (!record) notFound()
+  const article = presentArticle(record)
   // Old coded addresses forward permanently to the readable one.
   if (article.slug && id !== article.slug) permanentRedirect(storyHref(article))
-  const related: RelatedStory[] = await fetchRelated(article.vertical, article.id)
+  const related: RelatedStory[] = (await fetchRelated(article.vertical, article.id)).map(presentListing)
 
   // The Nield deck identifies the interviewer. Other stories retain their supplied author.
   const nield = article.slug === 'get-ready-for-trips-between-spaceports-and-rocket-ships-to-tokyo'
@@ -158,7 +161,7 @@ export default async function MagazineArticlePage({ params }: { params: Promise<
       <article className="flex-grow">
 
         <header className={styles.opening}>
-          <h1 className={article.headline.length < 40 ? styles.short : undefined}>{article.headline}</h1>
+          <h1 className={article.headline.length < 28 ? styles.short : styles.storyTitle}>{article.headline}</h1>
           {article.deck && (
             <p className={styles.deck} dangerouslySetInnerHTML={{ __html: applyInline(article.deck) }} />
           )}
@@ -175,8 +178,8 @@ export default async function MagazineArticlePage({ params }: { params: Promise<
         {/* ── HERO IMAGE ── */}
         {article.image_url && (
           <div className={styles.opening}>
-            <div className="relative w-full aspect-[16/9] overflow-hidden">
-              <StoryImage src={article.image_url} alt={article.headline} sizes="(max-width: 960px) 100vw, 960px" priority />
+            <div className={article.illustration ? "relative w-full aspect-[3/2] overflow-hidden" : "relative w-full aspect-[16/9] overflow-hidden"}>
+              <StoryImage src={article.image_url} alt={article.illustration?.alt ?? article.headline} sizes="(max-width: 960px) 100vw, 960px" priority />
             </div>
             {article.image_credit && (
               <p className={styles.source}>

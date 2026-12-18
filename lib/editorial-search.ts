@@ -7,6 +7,7 @@ export const canadaPath = '/magazine/canada-is-in-the-global-spotlight-which-cou
 const alternateTitles: Record<string, string[]> = {
   [miller.href]: ['The Business of Leaving Earth', 'Space and the City', 'Charles Miller on the Business of Spaceflight'],
   [nieldPath]: ['Tokyo in 90 Minutes?', 'George Nield', 'George Nield on the Rise of Spaceports', 'Space and the City', 'CityAge Orbit'],
+  '/magazine/controlling-the-alien-mind': ['Controlling the Alien Mind'],
   [canadaPath]: ['Which Canada Will the World See?'],
   '/magazine/jet-fuel-has-doubled-air-travels-urban-connective-tissue-is-tearing': ['When a City Loses Its Last Direct Flight'],
   '/magazine/q-day-by-2029-cities-must-encrypt-or-crack-open': ['Can Cities Encrypt in Time for Q-Day?'],

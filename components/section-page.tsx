@@ -1,3 +1,4 @@
+import { presentListing } from '@/lib/story-presentation'
 import { MagazineFooter } from '@/components/magazine-footer'
 import { Reader } from '@/components/retrofuture/reader'
 import { Globe } from '@/components/retrofuture/artwork'
@@ -9,7 +10,7 @@ import r from '@/components/retrofuture/reader.module.css'
 import s from '@/components/retrofuture/interior.module.css'
 
 export async function SectionPage({ name }: { name: SectionName }) {
-  const stories = (await fetchSectionStories(name)).map(story => ({
+  const stories = (await fetchSectionStories(name)).map(presentListing).map(story => ({
     ...story, href: storyHref(story), image_url: story.image_url || (storyHref(story) === nieldPath ? '/retrofuture/lift-off.jpg' : null),
   }))
   const entries = name === 'Frontiers'

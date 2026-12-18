@@ -128,3 +128,28 @@ test('Miller interview keeps the cover title and all six selected exchanges sear
  assert.equal(search('Artemis',[]).length,0)
  assert.equal(miller.exchanges[5].a.split('\n\n').length,3)
 })
+
+const {presentArticle}=load('lib/story-presentation.ts',{})
+test('The two repeated lines are suppressed without changing the original record',()=>{
+ const headline="Jet Fuel Has Doubled. Air Travel's Urban Connective Tissue Is Tearing."
+ const row=Object.freeze({slug:'jet-fuel-has-doubled-air-travels-urban-connective-tissue-is-tearing',headline,body:'## '+headline+'\n\nFirst paragraph.'})
+ const flight=presentArticle(row)
+ assert.equal(flight.body,'First paragraph.')
+ assert.equal(flight.headline,'When a City Loses Its Last Direct Flight')
+ const canada=presentArticle({slug:'canada-is-in-the-global-spotlight-which-country-will-the-world-see',author:'Bob Pickard',body:'Editor note\n\nBy Bob Pickard\n\nEssay.\n\nPermission note.'})
+ assert.equal(canada.body.trim().replace(/\n+/g,' '),'Editor note Essay. Permission note.')
+})
+test('Preserve credited photography on news stories without custom artwork',()=>{
+ const row={slug:'golden-domes-next-test-is-procurement',image_url:'/photo.jpg',image_credit:'Photographer',image_credit_url:'https://example.org',headline:'Golden Dome',body:'First paragraph.'}
+ const story=presentArticle(row)
+ for(const key of Object.keys(row)) assert.equal(story[key],row[key])
+})
+test('All six illustration credits use local artwork and have descriptive alt text',()=>{
+ for(const slug of ['jet-fuel-has-doubled-air-travels-urban-connective-tissue-is-tearing','iran-war-sends-borrowing-costs-surging-squeezing-city-budgets','q-day-by-2029-cities-must-encrypt-or-crack-open','ras-laffan-strike-cuts-17-of-qatars-lng-for-half-a-decade','cyclone-knocks-out-8-of-global-lng-asian-cities-now-exposed','institutional-capital-floods-space-and-cities-are-why-it-matters']){
+  const story=presentArticle({slug,headline:'News',image_credit_url:'https://example.org'})
+  assert.ok(fs.existsSync('public'+story.image_url),slug)
+  assert.ok(story.illustration.alt.length>20)
+  assert.match(story.image_credit,/CityAge.*AI/)
+  assert.equal(story.image_credit_url,null)
+ }
+})

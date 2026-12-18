@@ -112,3 +112,11 @@
   .face { width: 41px; }
   .credit { font-size: 13px; }
 }
+
+@media (max-width: 700px) {
+  .opening h1.storyTitle {
+    font-size: clamp(28px, 8.15vw, 52px);
+    line-height: 1.055;
+    overflow-wrap: anywhere;
+  }
+}

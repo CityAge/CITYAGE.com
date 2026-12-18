@@ -1,3 +1,4 @@
+import { coverTitle } from '@/lib/story-presentation'
 import type { Metadata } from 'next'
 import { Reader } from '@/components/retrofuture/reader'
 import { MagazineFooter } from '@/components/magazine-footer'
@@ -49,7 +50,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                 {hits.slice((page - 1) * 20, page * 20).map(item => (
                   <li key={item.href}>
                     <a href={item.href}>
-                      <h2>{item.headline}</h2>
+                      <h2>{coverTitle(item.href.split('/').pop() ?? null, item.headline)}</h2>
                       {item.deck && <p>{item.deck}</p>}
                       {item.author && <span className={s.meta}>{item.author}</span>}
                     </a>
