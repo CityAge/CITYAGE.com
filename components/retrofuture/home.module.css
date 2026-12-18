@@ -199,7 +199,7 @@
 .more > div:last-child { padding-right: 0; }
 .more { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-block: 1px solid var(--rule); padding-block: 34px; }
 .more > div:first-child a { display: block; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 17px; }
-.stage { padding-bottom: 36px; }
+.stage { border-top: 1px solid var(--rule); padding-bottom: 36px; }
 .page > footer { font-family: var(--grotesk); }
 .page > footer address, .page > footer p { font-family: 'Newsreader', Georgia, serif; }
 .page > footer div > a[href="/subscribe"] { background: var(--sun); color: #0b262e; }

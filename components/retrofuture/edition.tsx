@@ -22,7 +22,7 @@ const moreStories = [
     headline: 'Can Cities Encrypt in Time for Q-Day?',
   },
   {
-    href: '#orbit', image: 'lift-off.jpg', alt: 'Launch photographed by Forest Katsch',
+    href: '/search?q=Space%20and%20the%20City', image: 'lift-off.jpg', alt: 'Launch photographed by Forest Katsch',
     headline: 'Space and the City',
   },
   {

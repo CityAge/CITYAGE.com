@@ -2,7 +2,7 @@ import { CartoonFeature } from '@/components/retrofuture/cartoon'
 import type { Metadata } from 'next'
 import { DoorSpeakersStrip } from '@/components/door-speakers-strip'
 import { MagazineFooter } from '@/components/magazine-footer'
-import { Briefing, Contents, Cover, EventFeature, FromCityAge } from '@/components/retrofuture/edition'
+import { Briefing, Contents, Cover, EventFeature } from '@/components/retrofuture/edition'
 import { FrontPage } from '@/components/retrofuture/navigation'
 import styles from '@/components/retrofuture/home.module.css'
 import { fetchWellStories } from '@/lib/magazine'
@@ -39,7 +39,6 @@ export default async function Home() {
         <EventFeature />
         <Briefing stories={stories} />
         <CartoonFeature />
-        <FromCityAge />
         <section className={styles.stage} aria-labelledby="stage">
           <div className={styles.line}>
             <h2 id="stage">The CityAge Stage</h2>
