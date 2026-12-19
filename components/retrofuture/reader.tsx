@@ -8,7 +8,7 @@ import styles from './reader.module.css'
 
 const mode = 'cityage-reader-night'
 
-export function Reader({ children }: { children: ReactNode }) {
+export function Reader({ children, tagline = 'Intelligence for The Urban Planet' }: { children: ReactNode; tagline?: string }) {
   const [night, setNight] = useState(false)
   const [size, setSize] = useState(0)
   const [compact, setCompact] = useState(false)
@@ -46,7 +46,7 @@ export function Reader({ children }: { children: ReactNode }) {
       </div>
       <header ref={mast} className={home.mast + ' ' + styles.mast}>
         <div className={home.mark}><a href="/">{mark}</a></div>
-        <p>Intelligence for The Urban Planet</p>
+        <p>{tagline}</p>
       </header>
       {children}
     </div>
