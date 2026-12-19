@@ -15,6 +15,7 @@
 - Postal Code Editions: one place, one letter a week. 78521 (Starbase) is the first, at /78521 and later 78521.cityage.com; X0A (Eastern Arctic) and K1 (Ottawa) follow. Every edition uses the 78521 template; the place changes, the look does not.
 - Stories come from the Supabase `magazine` table. Do not hardcode stories.
 - Subscribe goes to Beehiiv.
+- Images (Miro, 19 Dec 2026): the site uses AI-generated images by default. A real photograph goes up only with the rights holder's clear written permission on file, and is credited. No stock photos without a licence record we can produce. The old WordPress pages (public/__archive) had their stock-risk photos removed for this reason; the list is docs/archive-images-removed.csv.
 - Interviews are Two Per Cent, in the house Q&A format: kicker line SECTION | TWO PER CENT | date | read time; headline; the interview intro as the deck; the dateline line "City, date. As spoken." in italic at the top of the body; one pull quote (a `> ` line) as the single bold move; bold-only lines are the questions, roman paragraphs the answers; no name labels. The subject's words are never changed.
 
 # Northern Pulse
