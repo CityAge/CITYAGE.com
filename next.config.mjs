@@ -2,12 +2,10 @@ import { legacyRedirects } from './lib/legacy-redirects.mjs'
 
 /** @type {import('next').NextConfig} */
 /**
- * The old WordPress site lives on at archive.cityage.com (Hostinger). Any address
- * the new site does not have is fetched from there behind the scenes, so every old
- * page, image and PDF keeps its cityage.com address. Old pages name cityage.com as
- * their official address, so Google sees no duplicate.
+ * The old WordPress site was retired on 19 Dec 2026 (Miro): its pages are no longer
+ * served. A private backup is in Google Drive ("CityAge old website backup (Dec 2026)").
+ * Old addresses forward to the closest new page, or to the homepage.
  */
-const ARCHIVE = 'https://archive.cityage.com'
 
 /** New pages: an old-style address with a trailing slash goes to the clean one. */
 const NEW_PAGES = 'power|money|cities|frontiers|culture|people|studio|partners|purpose|subscribe|contact|privacy|search|ai-policy'
@@ -36,38 +34,10 @@ const nextConfig = {
         // Legacy static pages in public/ served at clean URLs
         { source: '/next-vancouver', destination: '/next-vancouver.html' },
       ],
-      // Only when nothing on the new site matches: the old page, from the archive.
-      fallback: [
-        // First the frozen copy saved on Vercel (public/__archive), so visitors and Google
-        // never wait on Hostinger; only pages missing from the copy are fetched live.
-        { source: '/:path+/', destination: '/__archive/:path+/index.html' },
-        { source: '/:path+/', destination: `${ARCHIVE}/:path+/` },
-        { source: '/:path+', destination: `${ARCHIVE}/:path+` },
-      ],
     }
-  },
-  // Old pages pass through Vercel; keep a copy at Vercel's edge for a day so Hostinger
-  // is asked once, not on every visit (Hostinger throttles bursts from Vercel).
-  async headers() {
-    return [
-      // The frozen copy is only meant to be seen at the old addresses, never at /__archive.
-      {
-        source: '/__archive/:path*',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
-      },
-      {
-        source: '/:path+/',
-        headers: [{ key: 'Vercel-CDN-Cache-Control', value: 's-maxage=86400, stale-while-revalidate=604800' }],
-      },
-    ]
   },
   async redirects() {
     return [
-      // The old pages' images, styles and scripts load straight from the archive, not through
-      // Vercel: one old page needs ~60 files, and Hostinger refuses bursts from Vercel's servers.
-      { source: '/wp-content/:path*', destination: `${ARCHIVE}/wp-content/:path*`, permanent: false },
-      { source: '/wp-includes/:path*', destination: `${ARCHIVE}/wp-includes/:path*`, permanent: false },
-
       // Clean URLs → locked-design pages
       { source: '/home', destination: '/', permanent: false },
       { source: '/the-next-vancouver', destination: '/next-vancouver', permanent: false },
@@ -100,6 +70,14 @@ const nextConfig = {
       // Old addresses Google still asks for, forwarded to the closest page on cityage.com
       // (see lib/legacy-redirects.mjs).
       ...legacyRedirects(),
+
+      // Every other old WordPress address (they all ended in "/") now goes to the homepage.
+      // New-site areas are left out so their own addresses keep working.
+      {
+        source: '/:path((?!_next|api|magazine|frontiers|next-vancouver|northern-century|the-next-west|pulse|dispatches|78521|held-back).+)/',
+        destination: '/',
+        permanent: true,
+      },
     ]
   },
 }
