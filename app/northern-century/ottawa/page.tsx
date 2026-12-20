@@ -128,7 +128,8 @@ export default async function NorthernCenturyOttawa() {
               <div className={s.feed}>
                 {feed.map(story => {
                   const art = story.art_url ?? story.image_url
-                  const deck = story.summary?.trim() || story.deck?.trim()
+                  const fullDeck = story.deck?.trim()
+                  const deck = fullDeck && fullDeck.length <= 160 ? fullDeck : story.summary?.trim() || fullDeck
                   return (
                     <article key={story.id}>
                       <a href={story.href}>
