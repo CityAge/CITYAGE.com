@@ -18,7 +18,7 @@ cityage.com is a fully database-driven site: Supabase (Postgres) holds the conte
 - One accent for buttons: the orange of the sun in the house art (`--sun`, #ee4a10), with dark text on it. Links and labels use the sky blue (`--sky`).
 - Sections stay (Power, Money, Cities, Frontiers, Culture, in that order) but the homepage does not show a section rail, to keep it simple.
 - No house banner under the masthead yet: that is the next step, held by Miro.
-- Article pages open light (cream) with a reading switch, for now (Miro, 20 Dec 2026); the homepage is always black.
+- Day and night: the homepage opens black, with a "Light mode" switch in its menu; article pages open light (cream), with a night-mode button (top right) and A−/A+ text size, for now (Miro, 20 Dec 2026). Each reader's choice is remembered in their browser.
 - Speaker faces load from Supabase in The CityAge Stage strip above the footer, linking to /people.
 - Studio page stays as it is (dark page, Plato line, logo wall, film grid).
 - Purpose page copy stays as it is, with its row of four numbers (100+ forums, 50 cities, 1,000+ speakers, 18,000 in the network).
