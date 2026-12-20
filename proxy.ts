@@ -38,6 +38,12 @@ export function proxy(req: NextRequest) {
   const isPrivate =
     PRIVATE.some((p) => pathname === p || pathname.startsWith(`${p}/`)) || PRIVATE_EXACT.includes(pathname)
   if (!isPrivate) return NextResponse.next()
+  // Vercel previews are already behind Vercel's own sign-in, so held-back pages show there for review.
+  if (process.env.VERCEL_ENV === 'preview') {
+    const res = NextResponse.next()
+    res.headers.set('X-Robots-Tag', 'noindex, nofollow')
+    return res
+  }
 
   const key = process.env.PREVIEW_KEY
   const given = searchParams.get('preview')
