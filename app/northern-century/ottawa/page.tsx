@@ -123,7 +123,6 @@ export default async function NorthernCenturyOttawa() {
             <section className={s.band} aria-labelledby="latest">
               <div className={s.head}>
                 <h2 id="latest">Latest from <em>the North</em></h2>
-                <a href="/search?q=north">All stories →</a>
               </div>
               <div className={s.feed}>
                 {feed.map(story => {
