@@ -15,7 +15,7 @@
   --rule: #373c3d;
   --wire: #81b8c8;
   --ocean: #b6cedc;
-  --sun: #ee4a10; /* the sun in the house art: buttons only */
+  --sun: #f2c94c; /* buttons only: yellow reads clearly on black (Miro, 20 Dec 2026) */
   --grotesk: 'CityAge Space', Arial, sans-serif;
   --inset: clamp(18px, 2.65vw, 46px);
   --gap: clamp(16px, 1.6vw, 26px);
@@ -36,7 +36,7 @@
   --wire: #2c6271;
   --ocean: #243654;
   --rule: #c6cac8;
-  --sun: #ee4a10;
+  --sun: #f2c94c;
   color-scheme: light;
 }
 .page[data-light="true"] :is(.mini, .mast) img { filter: invert(1); }

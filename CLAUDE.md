@@ -14,8 +14,8 @@ cityage.com is a fully database-driven site: Supabase (Postgres) holds the conte
 ## The look (Miro, 19-20 Dec 2026): retro-futurism, Every-style
 
 - Black page, off-white type, the drawn CityAge wordmark as the masthead (kept as it is; no added flourish).
-- Every picture is a house illustration in the retro-futurist style (vermilion, cobalt, cream; 1950s print texture). Exceptions Miro approved: the Douglas Coupland still (Studio) and the Alien Mind photo, plus speaker headshots.
-- One accent for buttons: the orange of the sun in the house art (`--sun`, #ee4a10), with dark text on it. Links and labels use the sky blue (`--sky`).
+- Pictures are AI-made: house illustrations in the retro-futurist style for stories, varied in palette; event pages may use photorealistic AI images of places (never fake photos of real people or of a real venue's interior). Exceptions Miro approved: the Douglas Coupland still (Studio) and the Alien Mind photo, plus speaker headshots.
+- One accent for buttons: yellow (`--sun`, #f2c94c) with dark text, because orange was hard to read on black (Miro, 20 Dec 2026). Links and labels use the sky blue (`--sky`). The art is not tied to these colours: each image keeps the palette its subject needs, as on Every.
 - Sections stay (Power, Money, Cities, Frontiers, Culture, in that order) but the homepage does not show a section rail, to keep it simple.
 - No house banner under the masthead yet: that is the next step, held by Miro.
 - Day and night: the homepage opens black, with a "Light mode" switch in its menu; article pages open light (cream), with a night-mode button (top right) and A−/A+ text size, for now (Miro, 20 Dec 2026). Each reader's choice is remembered in their browser.
