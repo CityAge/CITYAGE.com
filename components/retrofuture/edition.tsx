@@ -91,7 +91,7 @@ export function EventFeature() {
             <span className={styles.label}><Compass/> CityAge Events</span>
             <h2>On the <em>CityAge Stage</em></h2>
             <p>More than 1,000 leaders have spoken at CityAge forums. Meet them.</p>
-            <span className={styles.action}>Meet the speakers →</span>
+            <span className={styles.action}>Meet the speakers</span>
           </div>
           <div className={styles.landscape}>
             <StoryImage src="/earth-lights.jpg" alt="Earth at night" sizes="(max-width: 759px) 100vw, 56vw" />
