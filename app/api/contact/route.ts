@@ -72,6 +72,7 @@ export async function POST(req: Request) {
 
   const name = text(body.name, 200)
   const organisation = text(body.organisation, 200)
+  const title = text(body.title, 200)
   const city = text(body.city, 200)
   const email = text(body.email, 320)
   const subject = text(body.subject, 100)
@@ -101,7 +102,7 @@ export async function POST(req: Request) {
         Prefer: 'return=minimal',
       },
       signal: AbortSignal.timeout(10000),
-      body: JSON.stringify({ id: rowId, name, organisation: organisation || null, email, enquiry: subject, message: storedMessage, source, email_sent: false }),
+      body: JSON.stringify({ id: rowId, name, title: title || null, organisation: organisation || null, email, enquiry: subject, message: storedMessage, source, email_sent: false }),
     })
     if (!res.ok) throw new Error('Insert rejected')
   } catch {
@@ -114,10 +115,13 @@ export async function POST(req: Request) {
   let emailError: string | null = null
   let receipt: string | null = null
   const rowLink = `https://supabase.com/dashboard/project/${new URL(supabase.url).hostname.split('.')[0]}/editor?table=contact_submissions`
+  // An event page's form asks for an invitation; every other form sends a note.
+  const isInvitation = source.startsWith('northern-century/')
+  const who = `${name}${title ? `, ${title}` : ''}${organisation ? `, ${organisation}` : ''}`
   const mail = {
-    subject: `Note from ${name}${organisation ? `, ${organisation}` : ''} — ${subject}`,
+    subject: isInvitation ? `Invitation request: ${who} — ${subject}` : `Note from ${who} — ${subject}`,
     text: [
-      `${name}${organisation ? `, ${organisation}` : ''}`,
+      who,
       `${email}`,
       `About: ${subject}`,
       `From the page: /${source}`,
