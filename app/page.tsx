@@ -6,6 +6,7 @@ import { Briefing, Contents, Cover, EventFeature } from '@/components/retrofutur
 import { FrontPage } from '@/components/retrofuture/navigation'
 import styles from '@/components/retrofuture/home.module.css'
 import { fetchWellStories } from '@/lib/magazine'
+import { coverHrefs, fetchCover } from '@/lib/front-page'
 import { fetchDoorSpeakerFaces } from '@/lib/speakers'
 import { SITE_URL } from '@/lib/site'
 
@@ -27,7 +28,7 @@ const ORGANIZATION_LD = {
 }
 
 export default async function Home() {
-  const [stories, faces] = await Promise.all([fetchWellStories(15), fetchDoorSpeakerFaces()])
+  const [cover, stories, faces] = await Promise.all([fetchCover(), fetchWellStories(15), fetchDoorSpeakerFaces()])
   // The speaker feed already applies the stable CityAge Stage shuffle.
   const reel = faces.slice(0, 48)
   const middle = Math.ceil(reel.length / 2)
@@ -35,9 +36,9 @@ export default async function Home() {
     <FrontPage menu={<Contents />}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_LD) }} />
       <main id="cover" className={styles.wrap}>
-        <Cover />
+        <Cover cover={cover} />
         <EventFeature />
-        <Briefing stories={stories} />
+        <Briefing stories={stories} exclude={coverHrefs(cover)} />
         <CartoonFeature />
         <section className={styles.stage} aria-labelledby="stage">
           <div className={styles.line}>

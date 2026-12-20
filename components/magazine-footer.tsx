@@ -4,7 +4,6 @@ import { NEXT_WEST_OPEN, NORTHERN_CENTURY_OPEN } from '@/lib/site'
 /** The footer mirrors the masthead: the house line, the five sections, and the utilities. */
 const HOUSE = [
   { href: '/purpose', label: 'Purpose' },
-  { href: '/past-events/', label: 'Past events' },
   { href: '/studio', label: 'Studio' },
   { href: '/partners', label: 'Partners' },
   { href: '/people', label: 'People' },

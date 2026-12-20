@@ -11,7 +11,7 @@ import s from '@/components/retrofuture/interior.module.css'
 
 export async function SectionPage({ name }: { name: SectionName }) {
   const stories = (await fetchSectionStories(name)).map(presentListing).map(story => ({
-    ...story, href: storyHref(story), image_url: story.image_url || (storyHref(story) === nieldPath ? '/retrofuture/lift-off.jpg' : null),
+    ...story, href: storyHref(story),
   }))
   const entries = name === 'Frontiers'
     ? [...stories, { ...miller, image_url: '/retrofuture/leaving-earth.png' }]

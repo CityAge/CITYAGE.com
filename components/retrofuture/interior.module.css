@@ -22,7 +22,7 @@
 .panel button[type=submit] { background:var(--sun); font-family:var(--grotesk); color:#111; }
 .panel button[type=submit]:hover { background:white; }
 .panel :is(input,select,textarea):focus { border-color:var(--sun); }
-.panel p a { color:var(--sun); }
+.panel p a { color:var(--sky); }
 .copy .names { font-size:.96em; line-height:1.75; }
 .copy .names span { white-space:normal; }
 .copy .names span + span::before { content:' · '; color:var(--sky); }

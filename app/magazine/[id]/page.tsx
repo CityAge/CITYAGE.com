@@ -75,7 +75,6 @@ function applyInline(text: string): string {
 function shareImage(article: { id: string; slug: string | null; image_url: string | null }) {
   if (article.image_url) return new URL(article.image_url, SITE_URL).href
   const path = storyHref(article)
-  if (path === nieldPath) return SITE_URL + '/retrofuture/lift-off.jpg'
   if (path === canadaPath) return SITE_URL + '/retrofuture/canada-globe.png'
   return SITE_URL + '/earth-lights.jpg'
 }

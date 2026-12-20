@@ -24,7 +24,8 @@ export function Globe() {
   )
 }
 
-export function Portrait() {
+/** A speaker's portrait inside drawn orbit rings. */
+export function Portrait({ src }: { src: string }) {
   return (
     <div className={styles.portrait}>
       <svg aria-hidden="true" viewBox="0 0 240 120" fill="none" stroke="currentColor" strokeWidth=".7">
@@ -33,7 +34,7 @@ export function Portrait() {
           <circle cx="24" cy="33" fill="currentColor" r="3.5"/><circle cx="220" cy="79" fill="currentColor" r="2.6"/>
         </g>
       </svg>
-      <Image src="/retrofuture/nield.png" alt="" width={76} height={86} unoptimized />
+      <Image src={src} alt="" width={76} height={86} unoptimized />
     </div>
   )
 }

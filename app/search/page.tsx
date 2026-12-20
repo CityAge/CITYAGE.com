@@ -1,9 +1,10 @@
-import { coverTitle } from '@/lib/story-presentation'
 import type { Metadata } from 'next'
 import { Reader } from '@/components/retrofuture/reader'
 import { MagazineFooter } from '@/components/magazine-footer'
 import { search, normalize } from '@/lib/editorial-search'
 import { fetchSearchRows } from '@/lib/search-rows'
+import { fetchCartoons } from '@/lib/cartoons'
+import { fetchCover } from '@/lib/front-page'
 import r from '@/components/retrofuture/reader.module.css'
 import s from '@/components/retrofuture/interior.module.css'
 
@@ -13,8 +14,10 @@ export const dynamic = 'force-dynamic'
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string; page?: string }> }) {
   const params = await searchParams
   const term = typeof params.q === 'string' ? params.q.trim().slice(0, 120) : ''
-  const rows = normalize(term) ? await fetchSearchRows() : []
-  const hits = search(term, rows ?? [])
+  const [rows, cartoons, cover] = normalize(term)
+    ? await Promise.all([fetchSearchRows(), fetchCartoons(), fetchCover()])
+    : [[], [], null]
+  const hits = search(term, rows ?? [], cartoons, cover)
   const pages = Math.max(1, Math.ceil(hits.length / 20))
   const page = Math.max(1, Math.min(pages, parseInt(params.page || '1', 10) || 1))
   const link = (n: number) => '/search?' + new URLSearchParams({ q: term, page: String(n) })
@@ -50,7 +53,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                 {hits.slice((page - 1) * 20, page * 20).map(item => (
                   <li key={item.href}>
                     <a href={item.href}>
-                      <h2>{coverTitle(item.href.split('/').pop() ?? null, item.headline)}</h2>
+                      <h2>{item.headline}</h2>
                       {item.deck && <p>{item.deck}</p>}
                       {item.author && <span className={s.meta}>{item.author}</span>}
                     </a>
@@ -63,7 +66,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
               </nav>}
             </>
           )}
-          <p className={s.more}><a href="/people">Find a speaker</a><a href="/past-events/">Past events</a></p>
+          <p className={s.more}><a href="/people">Find a speaker</a><a href="/studio">Watch Studio films</a></p>
         </div>
       </main>
       <MagazineFooter />

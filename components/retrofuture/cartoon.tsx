@@ -1,10 +1,11 @@
 import Link from 'next/link'
 import Image from '@/components/site-image'
-import { cartoons, type Cartoon } from '@/lib/cartoons'
+import { fetchCartoons, hasPage, type Cartoon } from '@/lib/cartoons'
 import s from './cartoon.module.css'
 
-export function CartoonFeature() {
-  const item = cartoons[0]
+/** The newest cartoon with its own page, shown on the homepage under The Briefing. */
+export async function CartoonFeature() {
+  const item = (await fetchCartoons()).find(hasPage)
   if (!item) return null
   const href = '/cartoons/' + item.slug
   return <section className={s.feature} aria-label="The CityAge Cartoon">
@@ -31,7 +32,7 @@ export function Drawing({ item, linked = false }: { item: Cartoon, linked?: bool
   return <figure>
     {linked ? <a href={href}>{art}</a> : art}
     <figcaption className={s.label}>
-      <i>{item.author}</i> · <a href={'https://x.com/' + item.handle}>@{item.handle}</a>
+      <i>{item.author}</i>{item.handle && <> · <a href={'https://x.com/' + item.handle}>@{item.handle}</a></>}
       {linked && <a className={s.story} href={href}>Behind the cartoon →</a>}
     </figcaption>
   </figure>

@@ -16,6 +16,7 @@
 - Stories come from the Supabase `magazine` table. Do not hardcode stories.
 - Subscribe goes to Beehiiv.
 - Images (Miro, 19 Dec 2026): the site uses AI-generated images by default. A real photograph goes up only with the rights holder's clear written permission on file, and is credited. No stock photos without a licence record we can produce. The old WordPress pages (public/__archive) had their stock-risk photos removed for this reason; the list is docs/archive-images-removed.csv.
+- Content lives in Supabase, never in the code (Miro, 20 Dec 2026): stories (`magazine`), the homepage cover (`front_page`) and cartoons (`cartoons`) are database rows; Next.js only displays them. The retro-futurism redesign replaces the black-and-gold look (see CLAUDE.md).
 - Interviews are Two Per Cent, in the house Q&A format: kicker line SECTION | TWO PER CENT | date | read time; headline; the interview intro as the deck; the dateline line "City, date. As spoken." in italic at the top of the body; one pull quote (a `> ` line) as the single bold move; bold-only lines are the questions, roman paragraphs the answers; no name labels. The subject's words are never changed.
 
 # Northern Pulse

@@ -15,7 +15,7 @@
   --rule: #373c3d;
   --wire: #81b8c8;
   --ocean: #b6cedc;
-  --sun: #c5edfa;
+  --sun: #ee4a10; /* the sun in the house art: buttons only */
   --grotesk: 'CityAge Space', Arial, sans-serif;
   --inset: clamp(18px, 2.65vw, 46px);
   --gap: clamp(16px, 1.6vw, 26px);
@@ -36,7 +36,7 @@
   --wire: #2c6271;
   --ocean: #243654;
   --rule: #c6cac8;
-  --sun: #bbeaf8;
+  --sun: #ee4a10;
   color-scheme: light;
 }
 .page[data-light="true"] :is(.mini, .mast) img { filter: invert(1); }
@@ -72,7 +72,7 @@
   padding: 0 21px;
   border-radius: 3px;
   background: var(--sun);
-  color: #0b262e;
+  color: #0b0b0a;
 }
 .bar .mini { position: absolute; left: 50%; transform: translateX(-50%); }
 .bar button:hover, .bar a:hover, .subscribe:hover { opacity: .77; }
@@ -202,7 +202,8 @@
 .stage { border-top: 1px solid var(--rule); padding-bottom: 36px; }
 .page > footer { font-family: var(--grotesk); }
 .page > footer address, .page > footer p { font-family: 'Newsreader', Georgia, serif; }
-.page > footer div > a[href="/subscribe"] { background: var(--sun); color: #0b262e; }
+.page > footer div > a[href="/subscribe"] { background: var(--sun); color: #0b0b0a; }
+.page > footer h3 { font-size: clamp(17px,1.5vw,22px); overflow-wrap: normal; white-space: nowrap; }
 
 @media (min-width: 1051px) {
   .wrap { width: min(89vw,1320px); }

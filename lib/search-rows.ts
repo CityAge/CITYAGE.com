@@ -11,7 +11,7 @@ export async function fetchSearchRows(): Promise<Row[] | null> {
     let cursor = ''
     while (true) {
       const query = new URLSearchParams({
-        select: 'id,slug,headline,deck,vertical,author,body,published_at',
+        select: 'id,slug,headline,display_headline,deck,vertical,author,body,published_at',
         status: 'eq.published', order: 'id.asc', limit: '100',
       })
       if (cursor) query.set('id', 'gt.' + cursor)

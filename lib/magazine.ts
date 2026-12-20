@@ -20,6 +20,15 @@ export type SectionStory = {
   deck: string | null
   vertical: string
   image_url: string | null
+  /** The story's house illustration (new design); falls back to image_url. */
+  art_url?: string | null
+  art_square_url?: string | null
+  art_alt?: string | null
+  art_position?: string | null
+  /** A one-line summary for the homepage, when the deck is too long. */
+  summary?: string | null
+  /** A shorter headline for the new design's listings. */
+  display_headline?: string | null
   published_at: string | null
   /** ceil(words / 220) from the body, min 1 */
   readMin: number
@@ -33,11 +42,17 @@ type StoryRow = {
   deck: string | null
   vertical: string
   image_url: string | null
+  art_url: string | null
+  art_square_url: string | null
+  art_alt: string | null
+  art_position: string | null
+  summary: string | null
+  display_headline: string | null
   published_at: string | null
   body: string | null
 }
 
-const STORY_SELECT = 'id,slug,author,headline,deck,vertical,image_url,published_at,body'
+const STORY_SELECT = 'id,slug,author,headline,deck,vertical,image_url,art_url,art_square_url,art_alt,art_position,summary,display_headline,published_at,body'
 const WORDS_PER_MINUTE = 220
 
 /** A story's address: the readable slug when it has one, else the row id. */
@@ -59,6 +74,12 @@ function toStory(row: StoryRow): SectionStory {
     deck: row.deck,
     vertical: row.vertical,
     image_url: row.image_url,
+    art_url: row.art_url,
+    art_square_url: row.art_square_url,
+    art_alt: row.art_alt,
+    art_position: row.art_position,
+    summary: row.summary,
+    display_headline: row.display_headline,
     published_at: row.published_at,
     readMin: readMinutes(row.body),
   }
@@ -109,11 +130,14 @@ export type StoryRecord = {
   image_url: string | null
   image_credit: string | null
   image_credit_url: string | null
+  art_url: string | null
+  art_alt: string | null
+  display_headline: string | null
   published_at: string | null
   updated_at: string | null
 }
 
-export type RelatedStory = Pick<StoryRecord, 'id' | 'slug' | 'headline' | 'image_url' | 'body'>
+export type RelatedStory = Pick<StoryRecord, 'id' | 'slug' | 'headline' | 'image_url' | 'body' | 'art_url' | 'art_alt' | 'display_headline'>
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
@@ -145,7 +169,7 @@ async function readRows<T>(query: string): Promise<T[]> {
  */
 export async function fetchStory(param: string): Promise<StoryRecord | null> {
   const column = UUID_RE.test(param) ? 'id' : 'slug'
-  const select = 'id,slug,headline,deck,body,vertical,sub_vertical,author,image_url,image_credit,image_credit_url,published_at,updated_at'
+  const select = 'id,slug,headline,deck,body,vertical,sub_vertical,author,image_url,image_credit,image_credit_url,art_url,art_alt,display_headline,published_at,updated_at'
   const rows = await readRows<StoryRecord>(
     `select=${select}&${column}=eq.${encodeURIComponent(param)}&status=eq.published&limit=1`,
   )
@@ -156,10 +180,18 @@ export async function fetchStory(param: string): Promise<StoryRecord | null> {
 export async function fetchRelated(vertical: string, excludeId: string, limit = 3): Promise<RelatedStory[]> {
   try {
     return await readRows<RelatedStory>(
-      `select=id,slug,headline,image_url,body&status=eq.published&vertical=eq.${encodeURIComponent(vertical)}` +
+      `select=id,slug,headline,image_url,art_url,art_alt,display_headline,body&status=eq.published&vertical=eq.${encodeURIComponent(vertical)}` +
         `&id=neq.${encodeURIComponent(excludeId)}&order=published_at.desc&limit=${limit}`,
     )
   } catch {
     return []
   }
+}
+
+/** Sections that have at least one published story, in the locked order. Empty sections stay hidden. */
+export async function fetchActiveSections(): Promise<(typeof SECTIONS)[number][]> {
+  const { readTable } = await import('@/lib/supabase/rest')
+  const rows = await readTable<{ vertical: string }>('magazine', 'select=vertical&status=eq.published')
+  const live = new Set(rows.map(row => row.vertical))
+  return SECTIONS.filter(section => live.has(section.name))
 }

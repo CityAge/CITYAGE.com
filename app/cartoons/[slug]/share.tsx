@@ -17,7 +17,8 @@ export default function Share({ item }: { item: Cartoon }) {
   }
   function share(platform: 'X' | 'LinkedIn') {
     const url = encodeURIComponent(link())
-    const text = encodeURIComponent(item.caption + ' by @' + item.handle + ' for CityAge')
+    const by = item.handle ? ' by @' + item.handle : ''
+    const text = encodeURIComponent((item.caption ?? item.title) + by + ' for CityAge')
     window.open(platform === 'X' ? 'https://twitter.com/intent/tweet?text=' + text + '&url=' + url
       : 'https://www.linkedin.com/sharing/share-offsite/?url=' + url, '_blank', 'noopener,noreferrer')
   }
@@ -25,7 +26,7 @@ export default function Share({ item }: { item: Cartoon }) {
     <button onClick={copy}>Copy link</button>
     <button onClick={() => share('LinkedIn')}>LinkedIn ↗</button>
     <button onClick={() => share('X')}>X ↗</button>
-    <a href={item.social} download={'CityAge-' + item.slug + '.png'}>Download social image ↓</a>
+    {item.social && <a href={item.social} download={'CityAge-' + item.slug + '.png'}>Download social image ↓</a>}
     <span role="status">{message}</span>
   </div>
 }
