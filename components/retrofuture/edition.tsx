@@ -23,7 +23,7 @@ export async function Contents() {
       <p className={styles.label}>Sections</p>
       {sections.map(section => <a key={section.slug} href={'/' + section.slug}>{section.name}</a>)}
       <p className={styles.label}>CityAge</p>
-      <a href="#events">Events</a><a href="/studio">Studio</a><a href="/people">People</a>
+      <a href={north || NEXT_WEST_OPEN ? '#events' : '#speakers'}>Events</a><a href="/studio">Studio</a><a href="/people">People</a>
       <a href="/partners">Partners</a><a href="/purpose">Purpose</a><a href="/contact">Contact</a>
       <a href="/search">Search</a><a href="/subscribe">Subscribe</a>
     </nav>
@@ -65,6 +65,7 @@ export function Cover({ cover }: { cover: CoverData }) {
               </div>}
               <div>
                 <h2><Headline text={item.headline} /></h2>
+                {item.byline && <span className={styles.name}>{item.byline}</span>}
               </div>
             </a>
           </Fragment>
@@ -82,24 +83,9 @@ function Tail({ text }: { text: string }) {
   return <>{head}<span className={styles.tail}>{last}<svg aria-hidden="true" viewBox="0 0 30 14" fill="none" stroke="currentColor" strokeWidth="1.05"><path d="M0 7H28M22 1l6 6-6 6"/></svg></span></>
 }
 
+/** The next event. Shows only while an event is open; the speaker faces follow it either way. */
 export function EventFeature() {
-  if (!north && !NEXT_WEST_OPEN) {
-    return (
-      <section id="events" className={styles.event} aria-label="CityAge Events">
-        <a href="/people">
-          <div>
-            <span className={styles.label}><Compass/> CityAge Events</span>
-            <h2>On the <em>CityAge Stage</em></h2>
-            <p>More than 1,000 leaders have spoken at CityAge forums. Meet them.</p>
-            <span className={styles.action}>Meet the speakers</span>
-          </div>
-          <div className={styles.landscape}>
-            <StoryImage src="/earth-lights.jpg" alt="Earth at night" sizes="(max-width: 759px) 100vw, 56vw" />
-          </div>
-        </a>
-      </section>
-    )
-  }
+  if (!north && !NEXT_WEST_OPEN) return null
   const href = north ? '/northern-century' : nextWest
   return (
     <section id="events" className={styles.event} aria-label="CityAge Events">
@@ -122,6 +108,7 @@ function BriefingItem({ story }: { story: SectionStory }) {
   const author = story.author?.trim()
   const deck = story.deck?.trim()
   const summary = story.summary?.trim() || (deck && deck.length <= 80 ? deck : null)
+  const long = story.summary_long?.trim()
   const art = story.art_url ?? story.image_url
   return (
     <article>
@@ -134,7 +121,8 @@ function BriefingItem({ story }: { story: SectionStory }) {
           </picture>
         )}
         <h3>{story.headline}</h3>
-        {summary && <p>{summary}</p>}
+        {long && <p className={summary ? styles.wide : undefined}>{long}</p>}
+        {summary && <p className={long ? styles.narrow : undefined}>{summary}</p>}
         {author && <span className={styles.signature}>
           {author.toLowerCase() === 'miro cernetig' && <span className={styles.authorFace}>
             <Image src="/miro-cernetig.png" alt="" width={96} height={96} />
