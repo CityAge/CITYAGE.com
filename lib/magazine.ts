@@ -27,6 +27,8 @@ export type SectionStory = {
   art_position?: string | null
   /** A one-line summary for the homepage, when the deck is too long. */
   summary?: string | null
+  /** Two short sentences for the homepage Briefing on wide screens. Phones show `summary`. */
+  summary_long?: string | null
   /** A shorter headline for the new design's listings. */
   display_headline?: string | null
   published_at: string | null
@@ -47,12 +49,13 @@ type StoryRow = {
   art_alt: string | null
   art_position: string | null
   summary: string | null
+  summary_long: string | null
   display_headline: string | null
   published_at: string | null
   body: string | null
 }
 
-const STORY_SELECT = 'id,slug,author,headline,deck,vertical,image_url,art_url,art_square_url,art_alt,art_position,summary,display_headline,published_at,body'
+const STORY_SELECT = 'id,slug,author,headline,deck,vertical,image_url,art_url,art_square_url,art_alt,art_position,summary,summary_long,display_headline,published_at,body'
 const WORDS_PER_MINUTE = 220
 
 /** A story's address: the readable slug when it has one, else the row id. */
@@ -79,6 +82,7 @@ function toStory(row: StoryRow): SectionStory {
     art_alt: row.art_alt,
     art_position: row.art_position,
     summary: row.summary,
+    summary_long: row.summary_long,
     display_headline: row.display_headline,
     published_at: row.published_at,
     readMin: readMinutes(row.body),

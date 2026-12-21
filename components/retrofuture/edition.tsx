@@ -107,6 +107,7 @@ function BriefingItem({ story }: { story: SectionStory }) {
   const author = story.author?.trim()
   const deck = story.deck?.trim()
   const summary = story.summary?.trim() || (deck && deck.length <= 80 ? deck : null)
+  const long = story.summary_long?.trim()
   const art = story.art_url ?? story.image_url
   return (
     <article>
@@ -119,7 +120,8 @@ function BriefingItem({ story }: { story: SectionStory }) {
           </picture>
         )}
         <h3>{story.headline}</h3>
-        {summary && <p>{summary}</p>}
+        {long && <p className={summary ? styles.wide : undefined}>{long}</p>}
+        {summary && <p className={long ? styles.narrow : undefined}>{summary}</p>}
         {author && <span className={styles.signature}>
           {author.toLowerCase() === 'miro cernetig' && <span className={styles.authorFace}>
             <Image src="/miro-cernetig.png" alt="" width={96} height={96} />

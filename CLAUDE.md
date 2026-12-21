@@ -4,7 +4,7 @@
 
 cityage.com is a fully database-driven site: Supabase (Postgres) holds the content, Next.js only displays it, and everything is searchable. Never type stories, headlines, captions, cover choices or cartoon details into the code; that is the old way.
 
-- Stories: the `magazine` table. `display_headline` is a shorter headline for the new design; `art_url`, `art_square_url`, `art_alt`, `art_position` give a story its house illustration; `summary` is its one-line homepage summary.
+- Stories: the `magazine` table. `display_headline` is a shorter headline for the new design; `art_url`, `art_square_url`, `art_alt`, `art_position` give a story its house illustration; `summary` is its one-line homepage summary (phones); `summary_long` is the two-sentence version the Briefing shows on wide screens.
 - Homepage cover: the `front_page` table (slot `lead`, `pick`, `more`, in `position` order). In `headline`, a new line starts a new line and `*words*` are italic. Changing the cover is a database edit, not a code change.
 - The Briefing under the cover fills itself with the newest published stories not already on the cover.
 - Cartoons: the `cartoons` table, newest first. A `signed` cartoon has its caption drawn in and no page of its own.
