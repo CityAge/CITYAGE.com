@@ -10,7 +10,7 @@ export function proposedCover(cover: Cover): Cover {
   const lead: CoverItem = {
     ...cover.lead,
     id: 'proposed-lead',
-    headline: 'The Arctic Defence Boom\nIs *Open for Business*',
+    headline: 'The Arctic\nDefence Boom\nIs *Open for Business*',
     deck: 'Where the money is going, and what it takes to win it.',
     href: '/magazine/ottawa-arctic-defence-boom-open-for-business',
     image_url: '/retrofuture/inuvik-airbase.webp',
