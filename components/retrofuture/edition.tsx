@@ -65,6 +65,7 @@ export function Cover({ cover }: { cover: CoverData }) {
               </div>}
               <div>
                 <h2><Headline text={item.headline} /></h2>
+                {item.byline && <span className={styles.name}>{item.byline}</span>}
               </div>
             </a>
           </Fragment>

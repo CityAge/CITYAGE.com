@@ -163,6 +163,7 @@
 .thumb { position: relative; flex: none; width: clamp(54px,5.05vw,74px); aspect-ratio: 1; }
 .thumb img { object-position: inherit; }
 .page .shorts h2 { font-size: clamp(17px,1.5vw,21px); line-height: 1.14; letter-spacing: -.024em; text-wrap: balance; }
+.name { display: block; margin-top: 6px; color: var(--quiet); font: 500 11px/1.3 var(--grotesk); letter-spacing: .06em; text-transform: uppercase; }
 .more p { color: var(--detail); font-size: 17px; }
 .event { border-block: 1px solid var(--rule); padding: clamp(18px,2.1vw,36px) 0; }
 .event > a { display: grid; grid-template-columns: 40% 58%; gap: 2%; align-items: center; }

@@ -7,7 +7,6 @@ import { FrontPage } from '@/components/retrofuture/navigation'
 import styles from '@/components/retrofuture/home.module.css'
 import { fetchWellStories } from '@/lib/magazine'
 import { coverHrefs, fetchCover } from '@/lib/front-page'
-import { proposedCover } from '@/lib/cover-preview'
 import { fetchDoorSpeakerFaces } from '@/lib/speakers'
 import { SITE_URL } from '@/lib/site'
 
@@ -29,8 +28,7 @@ const ORGANIZATION_LD = {
 }
 
 export default async function Home() {
-  const [liveCover, stories, faces] = await Promise.all([fetchCover(), fetchWellStories(15), fetchDoorSpeakerFaces()])
-  const cover = proposedCover(liveCover)
+  const [cover, stories, faces] = await Promise.all([fetchCover(), fetchWellStories(15), fetchDoorSpeakerFaces()])
   // The speaker feed already applies the stable CityAge Stage shuffle.
   const reel = faces.slice(0, 48)
   const middle = Math.ceil(reel.length / 2)
