@@ -1,0 +1,63 @@
+.search { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--ink); }
+.search input { min-width:0; flex:1; padding:6px 0; font:400 1.2em Newsreader, Georgia, serif; }
+.search input::placeholder { color:var(--quiet); }
+.search button, .meta, .more, .pager { font:525 14px/1.4 var(--grotesk); }
+.search button { color:var(--sky); min-height:44px; }
+.meta { display:block; color:var(--quiet); margin:0 0 20px; }
+.results { list-style:none; }
+.results li,.suggestions a { display:block; border-top:1px solid var(--rule); padding:22px 0; }
+.results a { display:block; }
+.results li h2,.suggestions h2 { font-size:1.4em; line-height:1.14; }
+.results p { margin-top:10px; font-size:.93em; line-height:1.35; color:var(--detail); }
+.results span { margin:12px 0 0; font-size:13px; }
+.suggestions h2 { margin-bottom:24px; }
+.suggestions a { display:flex; justify-content:space-between; padding:12px 0; }
+.suggestions span { color:var(--quiet); }
+.results a:hover h2,.suggestions a:hover,.more a:hover,.pager a:hover { color:var(--sky); text-decoration:underline; text-underline-offset:.14em; }
+.more,.pager { display:flex; flex-wrap:wrap; gap:25px; padding-top:24px; border-top:1px solid var(--rule); margin-top:22px; }
+.more a,.pager a,.copy a { color:var(--sky); text-decoration:underline; text-underline-offset:3px; }
+.copy p + p { margin-top:1em; }
+.copy h2 { margin:1.5em 0 .4em; }
+.copy .panel { padding:clamp(20px,4vw,42px); background:#0b0f11; color:#fbf9f4; margin:28px 0 20px; color-scheme:dark; }
+.panel button[type=submit] { background:var(--sun); font-family:var(--grotesk); color:#111; }
+.panel button[type=submit]:hover { background:white; }
+.panel :is(input,select,textarea):focus { border-color:var(--sun); }
+.panel p a { color:var(--sky); }
+.copy .names { font-size:.96em; line-height:1.75; }
+.copy .names span { white-space:normal; }
+.copy .names span + span::before { content:' · '; color:var(--sky); }
+.section { width:min(94%,1150px); margin:0 auto; padding-bottom:72px; }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px 26px; }
+.grid article { border-top:1px solid var(--rule); padding-top:20px; }
+.grid article h2 { font-size:calc(28px + var(--adjust)); line-height:1.1; margin:15px 0 10px; }
+.grid article p { font-size:calc(18px + var(--adjust)); color:var(--detail); margin-bottom:12px; }
+.grid a:hover h2 { text-decoration:underline; text-underline-offset:.15em; }
+.art { aspect-ratio:16/10; position:relative; overflow:hidden; display:grid; place-items:center; background:var(--paper); }
+.art img { object-fit:cover; }
+.art svg { width:100%; height:100%; max-height:100%; }
+.people :global(#people-wall),.people :global(#people-list) { background:var(--paper); color:var(--ink); }
+.people :global(#people-wall) :is(input,button,.people-result-name,.people-result-org,.people-result-title,.people-results-count,.people-empty,.people-search-label),
+.people :global(#people-list) :is(h2,h3,a,li,span) { color:var(--ink); }
+.people :global(#people-wall) :is(input,.people-result),.people :global(#people-list) { border-color:var(--rule); }
+.people :global(#people-wall) input:focus-visible { outline:2px solid var(--sky); }
+.people :global(#people-wall) :global(.people-search) { padding-top:0; }
+.people :global(#people-list) h3 { font-size:25px; }
+@media(max-width:920px){ .grid {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media(max-width:700px){
+  .search input { font-size:17px; }
+  .search button { font-size:13px; }
+  .section {width:calc(100% - 40px);}
+  .grid {grid-template-columns:minmax(0,1fr);gap:16px;}
+  .grid article h2 {font-size:calc(24px + var(--adjust));}
+}
+
+.people :global(#people-wall) :global(.people-result) { background:var(--paper); }
+.people :global(#people-wall) input::placeholder { color:var(--quiet); }
+.panel fieldset { border:none; padding:0; margin:0; }
+.panel form { overflow-wrap:normal; }
+.panel form :is(input, select, textarea) { font-size:18px; }
+@media(max-width:600px){
+ .panel form > p:first-of-type { font-size:18px; }
+ .panel form select { width:100%; }
+ .panel form textarea { min-height:100px; height:132px; }
+}

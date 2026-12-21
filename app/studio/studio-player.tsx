@@ -53,7 +53,7 @@ type Film = {
   stillImage: string | null
   watchUrl?: string
   thumb: string | null
-  credit?: string
+  director: string
   cardDescription?: string
   watchLabel?: string
 }
@@ -68,7 +68,7 @@ const FILMS: Film[] = [
     vimeoId: '393076418',
     stillImage: null,
     thumb: '/best-day-ever-thumb.jpg',
-    credit: 'Directed by Miro Cernetig',
+    director: 'Miro Cernetig',
     cardDescription: 'A film with Douglas Coupland',
   },
   {
@@ -80,7 +80,7 @@ const FILMS: Film[] = [
     vimeoId: '1197480982',
     stillImage: null,
     thumb: '/giltrudes-dwelling-thumb.jpg',
-    credit: 'Directed by Jeremy Lutter',
+    director: 'Jeremy Lutter',
   },
   {
     id: 'facing-saddam',
@@ -92,7 +92,7 @@ const FILMS: Film[] = [
     stillImage: '/facing-saddam-still.png',
     watchUrl: 'https://tv.apple.com/ca/episode/facing-saddam/umc.cmc.71rhkd7ko45ypb6z2h4ywr4gs?showId=umc.cmc.3wiwjhiezu1c36dfaz8cnk21b',
     thumb: '/facing-saddam-still.png',
-    credit: 'Directed by Miro Cernetig',
+    director: 'Miro Cernetig',
     watchLabel: 'Watch on Apple TV',
   },
   {
@@ -105,7 +105,7 @@ const FILMS: Film[] = [
     stillImage: '/facing-trump-thumb.jpg',
     watchUrl: 'https://tv.apple.com/ca/show/facing/umc.cmc.3wiwjhiezu1c36dfaz8cnk21b',
     thumb: '/facing-trump-thumb.jpg',
-    credit: 'Directed by Miro Cernetig',
+    director: 'Miro Cernetig',
     watchLabel: 'View the series on Apple TV',
   },
   {
@@ -117,7 +117,7 @@ const FILMS: Film[] = [
     vimeoId: '241956203',
     stillImage: null,
     thumb: '/sketch-in-the-city-thumb.jpg',
-    credit: 'Directed by Miro Cernetig',
+    director: 'Miro Cernetig',
     cardDescription: 'Maxime Frappier on creativity through sketching.',
   },
   {
@@ -129,7 +129,7 @@ const FILMS: Film[] = [
     vimeoId: '125818228',
     stillImage: null,
     thumb: '/west-coast-modernism-thumb.jpg',
-    credit: 'Directed by Miro Cernetig',
+    director: 'Miro Cernetig',
   },
   {
     id: 'grosvenor-history',
@@ -140,7 +140,8 @@ const FILMS: Film[] = [
     vimeoId: '266034155',
     stillImage: null,
     thumb: '/grosvenor-history-thumb.jpg',
-    credit: 'Directed by Miro Cernetig for Grosvenor Americas',
+    director: 'Miro Cernetig',
+    cardDescription: 'For Grosvenor Americas',
   },
   {
     id: 'harbour-air',
@@ -151,7 +152,7 @@ const FILMS: Film[] = [
     vimeoId: '141440365',
     stillImage: null,
     thumb: '/harbour-air-thumb.jpg',
-    credit: 'Directed by Miro Cernetig',
+    director: 'Miro Cernetig',
   },
   {
     id: 'digging-up-a-ship',
@@ -162,7 +163,7 @@ const FILMS: Film[] = [
     vimeoId: '199052432',
     stillImage: null,
     thumb: '/digging-up-a-ship-thumb.jpg',
-    credit: 'Directed by Miro Cernetig',
+    director: 'Miro Cernetig',
   },
   {
     id: 'deep-sea-mining',
@@ -173,7 +174,7 @@ const FILMS: Film[] = [
     vimeoId: '286643094',
     stillImage: null,
     thumb: '/deep-sea-mining-thumb.jpg',
-    credit: 'Directed by Miro Cernetig',
+    director: 'Miro Cernetig',
   },
   {
     id: 'chinas-sexual-revolution',
@@ -185,7 +186,7 @@ const FILMS: Film[] = [
     stillImage: null,
     watchUrl: 'https://tubitv.com/movies/608855/china-s-sexual-revolution',
     thumb: '/chinas-sexual-revolution-thumb.jpg',
-    credit: 'Directed by Miro Cernetig',
+    director: 'Miro Cernetig',
     watchLabel: 'Watch on Tubi · Takes a few seconds to load',
   },
   {
@@ -198,7 +199,7 @@ const FILMS: Film[] = [
     stillImage: null,
     watchUrl: 'https://www.primevideo.com/detail/0SY3XAQ5LEZDYLQ9F41FDWZ84L',
     thumb: '/polar-bear-safari-thumb.jpg',
-    credit: 'Directed by Miro Cernetig',
+    director: 'Miro Cernetig',
     watchLabel: 'Watch on Prime Video · Takes a few seconds to load',
   },
   {
@@ -211,7 +212,7 @@ const FILMS: Film[] = [
     stillImage: null,
     watchUrl: 'https://www.youtube.com/watch?v=MLRBDD7x77M',
     thumb: '/carbon-hunters-thumb.jpg',
-    credit: 'Directed by Miro Cernetig',
+    director: 'Miro Cernetig',
     watchLabel: 'Watch the trailer',
   },
   {
@@ -224,7 +225,7 @@ const FILMS: Film[] = [
     stillImage: null,
     watchUrl: 'https://www.primevideo.com/detail/0HBUUQSC8OYN1W79EVX02W0FFS',
     thumb: '/juggling-dreams-thumb.jpg',
-    credit: 'Directed by Miro Cernetig',
+    director: 'Miro Cernetig',
     watchLabel: 'Watch on Prime Video · Takes a few seconds to load',
   },
   {
@@ -237,7 +238,7 @@ const FILMS: Film[] = [
     stillImage: null,
     watchUrl: 'https://www.youtube.com/watch?v=sw2qF83VMTc',
     thumb: '/castros-gold-thumb.jpg',
-    credit: 'Directed by Miro Cernetig',
+    director: 'Miro Cernetig',
   },
   {
     id: 'the-new-american-city',
@@ -249,7 +250,7 @@ const FILMS: Film[] = [
     stillImage: null,
     watchUrl: 'https://www.youtube.com/watch?v=xMhFP2oM3CY',
     thumb: '/new-american-city-thumb.jpg',
-    credit: 'Directed by Miro Cernetig',
+    director: 'Miro Cernetig',
     cardDescription: 'CityAge’s inaugural event in the USA',
   },
 ]
@@ -604,7 +605,9 @@ export function StudioPlayer() {
                   ) : null}
                 </div>
                 <div className="sv-card-name">{film.title}</div>
-                {film.credit ? <div className="sv-card-credit">{film.credit}</div> : null}
+                {film.director !== 'Miro Cernetig' && (
+                  <div className="sv-card-credit">Directed by {film.director}</div>
+                )}
                 {film.cardDescription ? <div className="sv-card-credit">{film.cardDescription}</div> : null}
                 {film.watchLabel ? <div className="sv-card-credit">{film.watchLabel}</div> : null}
               </>

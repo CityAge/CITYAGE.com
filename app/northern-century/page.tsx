@@ -19,7 +19,7 @@ const THESIS = [
 ] as const
 
 const ROOMS = [
-  { city: 'Ottawa', when: 'Spring 2027', note: 'Invitation only', href: '#invite' },
+  { city: 'Ottawa', when: 'May 31, 2027', note: 'Invitation only', href: '/northern-century/ottawa' },
   { city: 'Washington', when: 'To follow', note: null, href: '#invite' },
 ] as const
 

@@ -23,13 +23,16 @@ const SECTIONS = [
 const UTILITIES = [
   { href: '/contact', label: 'Contact' },
   { href: '/subscribe', label: 'Subscribe' },
+  { href: '/search', label: 'Search' },
+  { href: '/contact?subject=contribute', label: 'Contribute' },
+  { href: '/ai-policy', label: 'AI Policy' },
   { href: '/privacy', label: 'Privacy' },
 ] as const
 
 const HEAD = 'text-[11px] font-bold tracking-[0.18em] uppercase text-white'
 const LINK = 'text-[11px] font-bold tracking-[0.12em] uppercase text-white/70 hover:text-white transition-colors'
 
-export function MagazineFooter() {
+export function MagazineFooter({ showTagline = true }: { showTagline?: boolean }) {
   return (
     <footer className="bg-black text-white py-14 px-8 mt-auto font-serif">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-10 border-t border-white/15 pt-12">
@@ -47,7 +50,7 @@ export function MagazineFooter() {
               decoding="async"
             />
           </h2>
-          <p className="w-[min(64vw,18rem)] text-center text-white/85 text-[15px] md:text-[16px] leading-snug">Intelligence for the urban planet</p>
+          {showTagline && <p className="w-[min(64vw,18rem)] text-center text-white/85 text-[15px] md:text-[16px] leading-snug">Intelligence for the urban planet</p>}
           <p className="text-white/80 text-[16px] md:text-[17px] leading-relaxed max-w-[360px]">Earth’s two per cent. Where human and financial capital meet.</p>
           <a
             href="/subscribe"
@@ -90,7 +93,7 @@ export function MagazineFooter() {
         <nav className="md:col-span-2 space-y-4" aria-label="Sections">
           <h3 className={HEAD}>Sections</h3>
           <ul className="space-y-3">
-            {SECTIONS.map((l) => (
+            {SECTIONS.filter(item => item.href !== '/culture').map((l) => (
               <li key={l.href}><a href={l.href} className={LINK}>{l.label}</a></li>
             ))}
           </ul>

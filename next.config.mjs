@@ -8,10 +8,10 @@ import { legacyRedirects } from './lib/legacy-redirects.mjs'
  */
 
 /** New pages: an old-style address with a trailing slash goes to the clean one. */
-const NEW_PAGES = 'power|money|cities|frontiers|culture|people|studio|partners|purpose|subscribe|contact|privacy|search|ai-policy'
+const NEW_PAGES = 'power|money|cities|frontiers|culture|people|studio|partners|purpose|subscribe|contact|privacy|search|ai-policy|cartoons'
 
 const nextConfig = {
-  // Old addresses end in "/". Keep them exactly as they are, so they reach the archive unchanged.
+  // Old addresses end in "/". Keep them as they are, so the redirects below can match them.
   skipTrailingSlashRedirect: true,
   images: {
     remotePatterns: [
@@ -74,7 +74,7 @@ const nextConfig = {
       // Every other old WordPress address (they all ended in "/") now goes to the homepage.
       // New-site areas are left out so their own addresses keep working.
       {
-        source: '/:path((?!_next|api|magazine|frontiers|next-vancouver|northern-century|the-next-west|pulse|dispatches|78521|held-back).+)/',
+        source: '/:path((?!_next|api|magazine|frontiers|cartoons|next-vancouver|northern-century|the-next-west|pulse|dispatches|78521|held-back).+)/',
         destination: '/',
         permanent: true,
       },

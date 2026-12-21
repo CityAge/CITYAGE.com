@@ -1,0 +1,37 @@
+.feature {
+  order: 5;
+  border-top: 1px solid var(--rule);
+  padding: 25px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+.sketch { display: block; position: relative; overflow: hidden; width: 208px; aspect-ratio: 1.55; }
+.sketch img { width: 100%; height: auto; position: absolute; top: -32%; }
+.label, .tools { font: 500 13px/1.4 var(--grotesk); color: var(--quiet); }
+.feature .label { font-size: 12px; }
+.quote { font: italic 410 clamp(26px,2.3vw,34px)/1.12 Newsreader,Georgia,serif; letter-spacing: -.022em; text-wrap: balance; margin: 8px 0; }
+.feature a:hover, .gallery a:hover, .tools button:hover { color: var(--sky); text-decoration: underline; text-underline-offset: 4px; }
+.gallery { width: min(540px,calc(100% - 40px)); margin: 0 auto 80px; text-align: center; }
+.gallery h1 { font: 450 clamp(38px,4vw,54px)/1.06 Newsreader,Georgia,serif; letter-spacing: -.042em; margin: 14px 0 24px; }
+.entry { border-top: 1px solid var(--rule); padding: 18px 0 36px; }
+.entry h2 { margin-bottom: 14px; }
+.art { width: 100%; height: auto; display: block; }
+.gallery .quote { font-size: calc(clamp(24px,5vw,34px) + var(--adjust)); margin: 18px 0 10px; }
+.gallery figcaption i { font: italic 420 21px/1 Newsreader,Georgia,serif; color: var(--ink); }
+.story { display: block; padding: 14px 0; }
+.context, .tools { border-top: 1px solid var(--rule); padding-top: 20px; margin-top: 24px; text-align: left; }
+.context p { margin-top: 10px; font: 400 calc(19px + var(--adjust))/1.48 Newsreader,Georgia,serif; }
+.context a { text-decoration: underline; text-underline-offset: 3px; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; padding-top: 6px; }
+.tools button, .tools a { padding: 14px 0; font: inherit; color: inherit; }
+.tools span { width: 100%; user-select: all; }
+@media(max-width:759px) {
+  .feature { padding: 20px 0; gap: 16px; justify-content: flex-start; }
+  .sketch { width: 34%; flex: none; aspect-ratio: 1.03; }
+  .sketch img { top: -9%; }
+  .feature .quote { font-size: clamp(20px,5.7vw,25px); margin: 5px 0; }
+  .feature .label { font-size: 11px; }
+}
+.gallery .context h2.label { font: 550 13px/1.4 var(--grotesk); letter-spacing: 0; }

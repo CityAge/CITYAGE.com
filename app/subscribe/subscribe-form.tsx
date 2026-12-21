@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react'
 
-type Status = 'idle' | 'submitting' | 'done' | 'pending' | 'error'
+type Status = 'idle' | 'submitting' | 'done' | 'error'
 
 export function SubscribeForm() {
   const [status, setStatus] = useState<Status>('idle')
@@ -19,22 +19,22 @@ export function SubscribeForm() {
         body: JSON.stringify(data),
       })
       const body = await res.json()
-      setStatus(res.ok ? (body.destination === 'beehiiv' ? 'done' : 'pending') : 'error')
+      setStatus(res.ok && body.ok && body.destination === 'saved' ? 'done' : 'error')
     } catch {
       setStatus('error')
     }
   }
 
-  if (status === 'done' || status === 'pending') {
+  if (status === 'done') {
     return (
       <p role="status" className="font-serif text-[22px] leading-[1.75] text-[#F9F9F7]">
-        {status === 'done' ? 'You have been added to the CityAge list.' : 'We received your subscription request.'}
+        Thank you. We’ve saved your signup for The Urban Planet.
       </p>
     )
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-8">
+    <form method="post" action="/api/subscribe" onSubmit={onSubmit} className="space-y-8">
       <div className="absolute -left-[9999px] w-px h-px overflow-hidden" aria-hidden="true">
         <input name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
@@ -72,9 +72,10 @@ export function SubscribeForm() {
       </p>
       {status === 'error' ? (
         <p role="alert" className="font-serif text-[16px] text-[#F9F9F7]">
-          We couldn’t save your signup. Please try again. Your details are still here.
+          We couldn’t confirm your signup. Your details are still here. Please try again.
         </p>
       ) : null}
+      <noscript><p>Please enable JavaScript to sign up.</p></noscript>
       <button
         type="submit"
         disabled={status === 'submitting'}

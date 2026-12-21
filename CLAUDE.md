@@ -1,22 +1,32 @@
 # Locked decisions (do not change)
 
-- The magazine is the front door of cityage.com. Monocle-style: masthead, section rail, story well.
-- The drawn CityAge wordmark (/logo-ca-black.png, /logo-ca-white.png) is the masthead. Never replace with typeset text.
-- Homepage order: Next West plate → house nav (Purpose / Events / Studio / Partners / Subscribe; Events is a dropdown of the event franchises, not a page) → drawn masthead → section rail POWER | MONEY | CITIES | FRONTIERS | CULTURE → story well (Miller as FRONTIERS lead) → speaker-faces strip → footer.
-- Section names and order: Power, Money, Cities, Frontiers, Culture.
-- Speaker faces load server-side from Supabase and sit in a strip directly above the footer, linking to /people.
-- Studio page stays exactly as it is (dark page, Plato line, logo wall, film grid).
-- Purpose page copy stays as it is. One approved addition (16 Nov 2026): a row of four numbers under "A small room of enormous influence." (100+ forums, 50 cities, 1,000+ speakers, 18,000 in the network).
-- Network figure everywhere is 18,000 (Miro, 16 Nov 2026). Speakers: 1,000+.
-- The newsletter is The Urban Planet, a Sunday letter.
-- Design tokens: Newsreader (variable, optical sizing) for all text; drawn wordmark for the masthead; cream #F9F9F7, gold #C5A059; type scale lead 40 / rail 24 / deck 18 / body 17 / kicker+meta 12 caps.
-- House look (Miro, 11 Dec 2026): BLACK AND GOLD is the foundation of the CityAge brand: cityage.com, the Postal Code Editions and Studio. Every new thing starts from it. No more palette swings; improve it, don't replace it. Black #0B0B0A, off-white text #F2EEE4 (never pure white), secondary #B8B2A4 / #8A8475, hairlines #2A2824, gold #C5A059; Newsreader for text, JetBrains Mono caps for data lines, kickers and live readings; white drawn wordmark on black. What makes it work: one giant symbol up top (78521 on an edition, 2% on cityage.com), a live data strip, strict numbered order, nothing decorative. Subpages may go much further creatively, but they start from this foundation. Reference: the live /78521 page and the Drive folder "CityAge Design Foundation - Black and Gold". NOT SHIPPED YET: the main site stays as it is until Miro says ship; then the whole site moves in one pass (homepage, sections, articles, Purpose), never piecemeal.
-- Day mode: black is the default everywhere. Article pages only may offer a small "Day" reading switch that remembers each reader's choice. The homepage, editions and Studio are always black.
-- Postal Code Editions: one place, one letter a week. 78521 (Starbase) is the first, at /78521 and later 78521.cityage.com; X0A (Eastern Arctic) and K1 (Ottawa) follow. Every edition uses the 78521 template; the place changes, the look does not.
-- Stories come from the Supabase `magazine` table. Do not hardcode stories.
-- Subscribe goes to Beehiiv.
-- Images (Miro, 19 Dec 2026): the site uses AI-generated images by default. A real photograph goes up only with the rights holder's clear written permission on file, and is credited. No stock photos without a licence record we can produce. The old WordPress pages (public/__archive) had their stock-risk photos removed for this reason; the list is docs/archive-images-removed.csv.
+## The house rule: content lives in Supabase, never in the code (Miro, 20 Dec 2026)
+
+cityage.com is a fully database-driven site: Supabase (Postgres) holds the content, Next.js only displays it, and everything is searchable. Never type stories, headlines, captions, cover choices or cartoon details into the code; that is the old way.
+
+- Stories: the `magazine` table. `display_headline` is a shorter headline for the new design; `art_url`, `art_square_url`, `art_alt`, `art_position` give a story its house illustration; `summary` is its one-line homepage summary.
+- Homepage cover: the `front_page` table (slot `lead`, `pick`, `more`, in `position` order). In `headline`, a new line starts a new line and `*words*` are italic. Changing the cover is a database edit, not a code change.
+- The Briefing under the cover fills itself with the newest published stories not already on the cover.
+- Cartoons: the `cartoons` table, newest first. A `signed` cartoon has its caption drawn in and no page of its own.
+- Menu sections appear only once they have a published story (Culture is hidden until it has one).
+- Picture files are static files under `public/` for now (`public/retrofuture`, `public/cartoons`); the database row says which file a story, slot or cartoon uses. The `site-art` storage bucket exists for moving them into Supabase.
+
+## The look (Miro, 19-20 Dec 2026): retro-futurism, Every-style
+
+- Black page, off-white type, the drawn CityAge wordmark as the masthead (kept as it is; no added flourish).
+- Pictures are AI-made: house illustrations in the retro-futurist style for stories, varied in palette; event pages may use photorealistic AI images of places (never fake photos of real people or of a real venue's interior). Exceptions Miro approved: the Douglas Coupland still (Studio) and the Alien Mind photo, plus speaker headshots.
+- One accent for buttons: yellow (`--sun`, #f2c94c) with dark text, because orange was hard to read on black (Miro, 20 Dec 2026). Links and labels use the sky blue (`--sky`). The art is not tied to these colours: each image keeps the palette its subject needs, as on Every.
+- Sections stay (Power, Money, Cities, Frontiers, Culture, in that order) but the homepage does not show a section rail, to keep it simple.
+- No house banner under the masthead yet: that is the next step, held by Miro.
+- Day and night: the homepage opens black, with a "Light mode" switch in its menu; article pages open light (cream), with a night-mode button (top right) and A−/A+ text size, for now (Miro, 20 Dec 2026). Each reader's choice is remembered in their browser.
+- Speaker faces load from Supabase in The CityAge Stage strip above the footer, linking to /people.
+- Studio page stays as it is (dark page, Plato line, logo wall, film grid).
+- Purpose page copy stays as it is, with its row of four numbers (100+ forums, 50 cities, 1,000+ speakers, 18,000 in the network).
+- Network figure everywhere is 18,000. Speakers: 1,000+.
+- The newsletter is The Urban Planet, a Sunday letter. Subscribe goes to Beehiiv.
+- Images (Miro, 19 Dec 2026): AI-generated house illustrations by default. A real photograph goes up only with the rights holder's clear written permission on file (stored in Google Drive), and is credited. No stock photos without a licence record we can produce. The old WordPress pages were retired on 19 Dec 2026; a private backup is in Google Drive.
 - Interviews are Two Per Cent, in the house Q&A format: kicker line SECTION | TWO PER CENT | date | read time; headline; the interview intro as the deck; the dateline line "City, date. As spoken." in italic at the top of the body; one pull quote (a `> ` line) as the single bold move; bold-only lines are the questions, roman paragraphs the answers; no name labels. The subject's words are never changed.
+- Postal Code Editions: one place, one letter a week. 78521 (Starbase) is the first, at /78521; X0A (Eastern Arctic) and K1 (Ottawa) follow, all from the 78521 template.
 
 # Northern Pulse
 

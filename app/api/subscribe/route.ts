@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server'
-import { CITYAGE_PUBLICATION_ID } from '@/lib/beehiiv'
 import { supabaseEnv } from '@/lib/supabase/env'
 
 export async function POST(req: Request) {
@@ -56,39 +55,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Please keep interests under 2,000 characters.' }, { status: 400 })
   }
 
-  // Beehiiv when configured. Either way, one row is written to contact_submissions so the
-  // optional "What interests you?" answer is kept (the public key can insert, not update,
-  // so the row is written once, after the Beehiiv result is known).
-  let beehiivOk = false
-  const key = process.env.BEEHIIV_API_KEY
-  if (key) {
-    try {
-      const res = await fetch(
-        `https://api.beehiiv.com/v2/publications/${CITYAGE_PUBLICATION_ID}/subscriptions`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-            Authorization: `Bearer ${key}`,
-          },
-          body: JSON.stringify({
-            email,
-            reactivate_existing: true,
-            send_welcome_email: true,
-            utm_source: 'magazine',
-            referring_site: 'https://cityage.com/subscribe',
-          }),
-          signal: AbortSignal.timeout(15000),
-        },
-      )
-      beehiivOk = res.ok || res.status === 409
-    } catch {
-      /* fall through to the local record */
-    }
-  }
-
-  const source = typeof body.source === 'string' && body.source.trim() === 'preview-test' ? 'preview-test' : 'subscribe'
+  // Collection only. A welcome email or mailing-list enrolment is a separate decision.
+  const source = process.env.VERCEL_ENV === 'preview' ? 'preview-test' : 'subscribe'
   const supabase = supabaseEnv()
   let stored = false
   if (supabase) {
@@ -101,6 +69,7 @@ export async function POST(req: Request) {
           Authorization: `Bearer ${supabase.key}`,
           Prefer: 'return=minimal',
         },
+        signal: AbortSignal.timeout(10000),
         body: JSON.stringify({
           name: 'Subscribe',
           email,
@@ -109,22 +78,19 @@ export async function POST(req: Request) {
           message: JSON.stringify({
             kind: 'newsletter_signup',
             consent_text: 'By subscribing, you ask to receive the CityAge newsletter by email.',
-            form_version: '2026-11-16',
+            form_version: '2026-12-18-collection',
             interests: interests || null,
-            beehiiv_status: beehiivOk ? 'subscribed' : 'pending',
+            signup_status: 'collected',
           }),
         }),
       })
       stored = res.ok
       if (!res.ok) console.error('[subscribe] storage rejected signup', res.status)
-    } catch (err) {
-      console.error('[subscribe] storage failed', err)
+    } catch {
+      console.error('[subscribe] storage failed')
     }
   }
 
-  // Beehiiv has them: success, even if the extra row could not be written.
-  if (beehiivOk) return NextResponse.json({ ok: true, destination: 'beehiiv' })
-  // Not in Beehiiv: only a stored row keeps the address.
-  if (stored) return NextResponse.json({ ok: true, destination: 'pending' })
+  if (stored) return NextResponse.json({ ok: true, destination: 'saved' }, { status: 201 })
   return NextResponse.json({ error: 'Could not save signup.' }, { status: 503 })
 }

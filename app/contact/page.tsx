@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
-import { MagazineHeader } from '@/components/magazine-header'
+import { Reader } from '@/components/retrofuture/reader'
+import r from '@/components/retrofuture/reader.module.css'
+import s from '@/components/retrofuture/interior.module.css'
 import { MagazineFooter } from '@/components/magazine-footer'
 import { NoteForm, type Subject } from '@/components/note-form'
 
@@ -24,23 +26,20 @@ export default async function ContactPage({
   }
   const selectedSubject = typeof subject === 'string' ? PRESETS[subject] : undefined
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F9F7]">
-      <MagazineHeader />
-
-      <main className="flex-grow bg-[#111111] text-[#F9F9F7]">
-        <div className="relative max-w-[640px] mx-auto px-6 py-16 md:py-24">
-          <span className="type-kicker block mb-5">Contact</span>
-          <h1 className="type-lead-h text-white mb-4">Write to us.</h1>
-          <p className="type-deck text-[#F9F9F7]/85 mb-3">Vancouver · Ottawa · Washington.</p>
-          <p className="type-body text-[#F9F9F7] mb-12">
-            Every note is read by Miro Cernetig.
-          </p>
-
-          <NoteForm source="contact" subject={selectedSubject} tone="dark" />
-        </div>
+    <Reader>
+      <main>
+        <header className={r.opening}>
+          <h1>Write to us.</h1>
+          <p className={r.deck}>Vancouver · Ottawa · Washington.</p>
+        </header>
+        <article className={r.reading + ' ' + s.copy}>
+          <p>Every note is read by Miro Cernetig.</p>
+          <div className={s.panel}>
+            <NoteForm source="contact" subject={selectedSubject} tone="dark" />
+          </div>
+        </article>
       </main>
-
       <MagazineFooter />
-    </div>
+    </Reader>
   )
 }

@@ -1,0 +1,79 @@
+.collection {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, 100vw - 44px);
+  margin-top: -22px;
+}
+.heading, .credit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.heading { border-top: 1px solid var(--rule); padding-block: 6px; }
+.collection .heading h2 {
+  margin: 0 auto;
+  font: 440 clamp(23px,2.2vw,31px)/1.08 Newsreader,Georgia,serif;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.heading button { min-width: 44px; height: 44px; display: grid; place-items: center; }
+.heading button:hover, .credit a:hover { color: var(--sky); }
+.collection figure { touch-action: pan-y pinch-zoom; }
+.enlarge {
+  position: relative;
+  width: 100%;
+  display: block;
+  height: clamp(355px,58svh,610px);
+  cursor: zoom-in !important;
+}
+.enlarge img { object-fit: contain; }
+.collection figure:has(figcaption p) .enlarge { height: calc(clamp(355px,58svh,610px) - 54px); }
+.collection figcaption p, .viewer p {
+  font: italic 410 calc(clamp(23px,3vw,32px) + var(--adjust))/1.16 Newsreader,Georgia,serif;
+  letter-spacing: -.02em;
+  padding: 10px 0 6px;
+}
+.credit { font: 500 13px/1.4 var(--grotesk); color: var(--quiet); padding: 16px 0; }
+.credit i { font: italic 420 21px/1 Newsreader,Georgia,serif; color: var(--ink); }
+.strip {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 15px 0 9px;
+  border-top: 1px solid var(--rule);
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+  scroll-snap-type: x proximity;
+}
+.strip button {
+  position: relative;
+  flex: 0 0 74px;
+  height: 64px;
+  opacity: .65;
+  scroll-snap-align: center;
+}
+.strip button:hover, .strip button:focus-visible, .strip button[aria-pressed=true] { opacity: 1; }
+.strip button[aria-pressed=true]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -6px;
+  height: 2px;
+  background: var(--ink);
+}
+.strip img { object-fit: cover; object-position: 50% 42%; }
+.viewer { position: fixed; margin: auto; width: min(1040px,96vw); max-height: 95svh; color: var(--ink); background: var(--paper); overscroll-behavior: contain; }
+.viewer::backdrop { background: #000c; }
+.viewer img { width: 100%; height: auto; }
+.viewer button { display: block; position: sticky; top: 0; margin-left: auto; padding: 14px 20px; background: var(--paper); font: 500 14px var(--grotesk); }
+@media (max-width: 620px) {
+  .collection { margin-top: -12px; width: calc(100vw - 36px); }
+  .heading { gap: 4px; }
+  .heading svg { width: 25px; }
+  .enlarge { height: min(110vw,56svh); }
+  .collection figure:has(figcaption p) .enlarge { height: min(103vw,52svh); }
+  .strip button { flex-basis: 64px; height: 58px; }
+  .credit { font-size: 12px; gap: 5px; }
+}
