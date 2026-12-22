@@ -177,6 +177,10 @@
 .bannerWhere { font-size: clamp(16px,1.35vw,20px); white-space: nowrap; }
 .banner a:hover b { opacity: .85; }
 .banner .bannerClose { position: absolute; top: 4px; right: 6px; width: 32px; height: 32px; font-size: 21px; line-height: 1; opacity: .8; }
+@media (max-width: 1150px) {
+  .banner a { display: grid; grid-template-columns: 1fr auto; align-content: center; gap: 5px 14px; padding: 0 46px 0 40%; }
+  .banner b { grid-area: 1 / 2 / span 2; align-self: center; padding: 12px 14px; font-size: 10px; }
+}
 /* The invitation: the Earth from edge to edge, black in day and night. */
 .event { position: relative; width: 100vw; margin-left: calc(50% - 50vw); background: #060807; color: #f4efe6; overflow: hidden; }
 .event > a { display: block; }
@@ -271,11 +275,12 @@
   .shorts a { gap: 16px; padding: 16px 0; }
   .thumb { width: clamp(62px,17vw,84px); }
   .page .shorts h2 { font-size: clamp(21px,5vw,25px); }
-  .banner { width: calc(100% - 2 * var(--inset)); height: 96px; background-position: -34px center; }
-  .banner a { flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; padding: 0 30px 0 37%; }
-  .banner strong { font-size: 21px; }
-  .banner b { margin: 0; padding: 0; background: none; color: var(--sun); font-size: 10px; letter-spacing: .06em; }
-  .bannerWhere { font-size: 15px; }
+  .banner { width: calc(100% - 2 * var(--inset)); height: 98px; background-image: linear-gradient(90deg, transparent 112px, #125c89 150px), url('/retrofuture/northern-banner.webp'); background-size: auto, auto 100%; background-position: 0 0, -48px center; background-repeat: no-repeat; }
+  .banner a { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; padding: 0 8px 0 148px; }
+  .banner strong { font-size: clamp(17px,4.9vw,22px); }
+  .banner b { margin: 3px 0 0; padding: 0; background: none; color: var(--sun); font-size: 10px; letter-spacing: .05em; white-space: nowrap; }
+  .bannerWhere { font-size: 15px; line-height: 1.1; }
+  .banner .bannerClose { top: 0; right: 0; width: 28px; height: 28px; font-size: 18px; }
   .slot { display: grid; grid-template-columns: min(26%,108px) 1fr; column-gap: 15px; align-content: start; }
   .event { order: 5; }
   .landscape { aspect-ratio: 1.35; }
