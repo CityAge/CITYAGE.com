@@ -3,7 +3,8 @@ import Image from '@/components/site-image'
 import { StoryImage } from '@/components/story-image'
 import { fetchActiveSections, storyHref, type SectionStory } from '@/lib/magazine'
 import { NEXT_WEST_OPEN, NORTHERN_CENTURY_OPEN } from '@/lib/site'
-import { Compass, Globe, Orbit, Portrait } from './artwork'
+import { fetchEventPage } from '@/lib/event-pages'
+import { Globe, Orbit, Portrait } from './artwork'
 import { Headline } from './headline'
 import type { Cover as CoverData } from '@/lib/front-page'
 import styles from './home.module.css'
@@ -83,21 +84,45 @@ function Tail({ text }: { text: string }) {
   return <>{head}<span className={styles.tail}>{last}<svg aria-hidden="true" viewBox="0 0 30 14" fill="none" stroke="currentColor" strokeWidth="1.05"><path d="M0 7H28M22 1l6 6-6 6"/></svg></span></>
 }
 
-/** The next event. Shows only while an event is open; the speaker faces follow it either way. */
-export function EventFeature() {
-  if (!north && !NEXT_WEST_OPEN) return null
-  const href = north ? '/northern-century' : nextWest
+/** The event the homepage invites people to. Null until the event page is open; previews always show it. */
+async function openEvent() {
+  if (!north && process.env.VERCEL_ENV !== 'preview') return null
+  return fetchEventPage('northern-century/ottawa')
+}
+
+function eventDay(date: string | null) {
+  return date ? new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' }) : null
+}
+
+/** One line under the masthead. Its words come from the `event_pages` row. */
+export async function EventLine() {
+  const event = await openEvent()
+  if (!event) return null
   return (
-    <section id="events" className={styles.event} aria-label="CityAge Events">
-      <a href={href}>
-        <div>
-          <span className={styles.label}><Compass/> CityAge Events <i>/</i> {north ? 'Ottawa' : 'Vancouver'}</span>
-          <h2>{north ? <>The Northern <em>Century</em></> : <>The Next <em>West</em></>}</h2>
-          <p>{north ? 'Who will build, finance and govern the next generation of northern infrastructure?' : 'Vancouver, January 2027. A half-day. Four rooms in one.'}</p>
-          <span className={styles.action}>{north ? 'Explore the programme' : 'Apply for an invitation'}</span>
-        </div>
-        <div className={styles.landscape}>
-          <StoryImage src={north ? '/northern-century-earth.jpg' : '/vancouver-banner.jpg'} alt={north ? 'The Arctic seen from orbit' : 'Vancouver'} sizes="(max-width: 759px) 100vw, 56vw" />
+    <a className={styles.invite} href={`/${event.slug}`}>
+      <strong><Headline text={event.name} /></strong>
+      <span>{[event.city, eventDay(event.event_date)].filter(Boolean).join(', ')}</span>
+      <b>Request your invitation</b>
+    </a>
+  )
+}
+
+/** The next event, under the cover. Shows only while an event is open; the speaker faces follow it either way. */
+export async function EventFeature() {
+  const event = await openEvent()
+  if (!event) return null
+  return (
+    <section id="events" className={styles.event} aria-label="Next event">
+      <a href={`/${event.slug}`}>
+        {event.hero_image && <div className={styles.landscape}>
+          <StoryImage src={event.hero_image} alt={event.hero_alt ?? ''} sizes="100vw" />
+        </div>}
+        <div className={styles.eventText}>
+          <div>
+            <h2><Headline text={event.name} /></h2>
+            <p>{[event.city, eventDay(event.event_date), event.venue].filter(Boolean).join(' · ')}</p>
+          </div>
+          <span className={styles.eventButton}>Request your invitation</span>
         </div>
       </a>
     </section>

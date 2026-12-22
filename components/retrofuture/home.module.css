@@ -20,6 +20,7 @@
   --inset: clamp(18px, 2.65vw, 46px);
   --gap: clamp(16px, 1.6vw, 26px);
   --reel-bg: var(--paper);
+  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
   color-scheme: dark;
@@ -165,23 +166,41 @@
 .page .shorts h2 { font-size: clamp(17px,1.5vw,21px); line-height: 1.14; letter-spacing: -.024em; text-wrap: balance; }
 .name { display: block; margin-top: 6px; color: var(--quiet); font: 500 11px/1.3 var(--grotesk); letter-spacing: .06em; text-transform: uppercase; }
 .more p { color: var(--detail); font-size: 17px; }
-.event { border-block: 1px solid var(--rule); padding: clamp(18px,2.1vw,36px) 0; }
-.event > a { display: grid; grid-template-columns: 40% 58%; gap: 2%; align-items: center; }
-.event h2 { font-size: clamp(37px,4vw,54px); line-height: .91; margin: .28em 0 .22em; }
-.event em { display: block; }
-.event p { max-width: 22em; font-size: clamp(17px,1.5vw,23px); }
-.landscape { aspect-ratio: 2.23; }
+.invite {
+  display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 4px 1.3em;
+  width: min(calc(100% - 2 * var(--inset)), 1460px); margin: 0 auto clamp(20px,2vw,32px); padding: 11px 0 12px;
+  border-block: 1px solid var(--rule); font-size: 19px; line-height: 1.2;
+}
+.invite strong { font-weight: 450; }
+.invite b { font: 665 11px/1.3 var(--grotesk); letter-spacing: .1em; text-transform: uppercase; color: var(--sun); }
+.page[data-light="true"] .invite b { color: var(--sky); }
+.invite b::after { content: ' ⟶'; font-family: Arial,sans-serif; }
+.invite:hover b { text-decoration: underline; text-underline-offset: 4px; }
+/* The invitation: the Earth from edge to edge, black in day and night. */
+.event { position: relative; width: 100vw; margin-left: calc(50% - 50vw); background: #060807; color: #f4efe6; overflow: hidden; }
+.event > a { display: block; }
+.landscape { aspect-ratio: 1672/616; background: none; }
 .landscape img { object-position: center top; }
+.landscape::after { content: ''; position: absolute; inset: 40% 0 -1px; background: linear-gradient(transparent, rgb(6 8 7 / .8) 62%, #060807); }
+.eventText {
+  position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+  width: min(89vw,1320px); margin: clamp(-150px,-9vw,-60px) auto 0; padding-bottom: clamp(26px,3vw,44px);
+}
+.event h2 { font-size: clamp(44px,6vw,88px); line-height: .95; }
+.event p { margin-top: 14px; font-size: clamp(18px,1.5vw,22px); }
+.eventButton { flex-shrink: 0; padding: 17px 28px; border-radius: 3px; background: var(--sun); color: #0b0b0a; font: 665 12px/1.3 var(--grotesk); letter-spacing: .118em; text-transform: uppercase; }
+.page .event a:hover h2 { color: inherit; }
+.event a:hover .eventButton { opacity: .85; }
 .line { display: flex; justify-content: space-between; align-items: center; padding: 24px 0 20px; gap: 1em; }
 .line h2 { font-size: 31px; line-height: 1.12; letter-spacing: -.024em; }
-.line a, .more .label, .event .label, .more .action, .event .action {
+.line a, .more .label, .more .action {
   font: 500 12px/1.3 var(--grotesk);
   letter-spacing: .025em;
   text-transform: none;
   color: var(--detail);
 }
 .line a { flex-shrink: 0; font-size: 13px; }
-.more .label, .event .label { color: var(--quiet); }
+.more .label { color: var(--quiet); }
 .briefing { border-top: 1px solid var(--rule); padding-bottom: 35px; }
 .grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: calc(2 * var(--gap)); }
 .grid article { position: relative; }
@@ -225,7 +244,6 @@
   .label, .action { font-size: 10px; gap: .65em; }
   .briefs > * + * { margin-top: 14px; padding-top: 14px; }
   .lead h2 { font-size: 5vw; }
-  .landscape { aspect-ratio: 1.8; }
 }
 @media (max-width: 960px) {
   .portrait { height: 70px; }
@@ -250,11 +268,13 @@
   .shorts a { gap: 16px; padding: 16px 0; }
   .thumb { width: clamp(62px,17vw,84px); }
   .page .shorts h2 { font-size: clamp(21px,5vw,25px); }
-  .event { order: 4; padding: 21px 0 26px; }
-  .event > a { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 20px; }
-  .event h2 { font-size: 38px; }
-  .event p { font-size: 18px; }
-  .landscape { aspect-ratio: 2.2; }
+  .invite { font-size: 18px; }
+  .event { order: 4; }
+  .landscape { aspect-ratio: 1.35; }
+  .landscape img { object-position: 52% top; }
+  .eventText { flex-direction: column; align-items: stretch; margin-top: -76px; }
+  .event h2 { font-size: 46px; }
+  .eventButton { text-align: center; }
   .briefs { order: 2; padding: 0; }
   .briefs > a { display: grid; grid-template-columns: 1fr 32%; column-gap: 12px; align-content: center; padding: 20px 0; margin: 0; }
   .briefs > a:last-child { display: block; }
