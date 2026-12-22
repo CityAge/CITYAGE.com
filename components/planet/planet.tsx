@@ -106,7 +106,7 @@ export function Planet({ stories, event, stage }: { stories: SectionStory[]; eve
       <div className={`${s.wrap} ${s.orbit}`} data-where="400 km up  Low Earth orbit">
         <Where name="Low Earth orbit" value="400 km up" />
         <Card sizes="(max-width: 759px) 100vw, 40vw" stop={{ href: '/frontiers/the-inflection-point-was-real', title: 'The Business of Leaving Earth', by: 'Miro Cernetig', art: '/retrofuture/leaving-earth.png', alt: 'A shuttle climbs above the city in vermilion and cobalt' }} />
-        {capital && <Card stop={capital} sizes="(max-width: 759px) 100vw, 30vw" />}
+        {capital && <Card stop={{ ...capital, text: null }} sizes="(max-width: 759px) 100vw, 30vw" />}
       </div>
 
       <div className={s.horizon}><StoryImage src="/northern-century-ottawa-hero.jpg" alt="The top of the Earth seen from orbit" sizes="100vw" /></div>

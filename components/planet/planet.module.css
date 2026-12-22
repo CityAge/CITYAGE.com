@@ -6,7 +6,7 @@
 
 /* The planet: always dark; the cold of space at the top, the warmth of the south at the bottom. */
 .planet {
-  --paper: #070808; --ink: #fcfbf7; --detail: #dadad4; --quiet: #bebfbd; --sky: #a5e6f6; --rule: #373c3d; --wire: #81b8c8; --ocean: #b6cedc;
+  --paper: #070808; --ink: #fcfbf7; --detail: #dadad4; --quiet: #bebfbd; --sky: #a5e6f6; --rule: #373c3d; --wire: #81b8c8; --ocean: #b6cedc; --reel-bg: #061317;
   position: relative; overflow: hidden; color: var(--ink); padding-bottom: clamp(40px,5vw,80px);
   background: linear-gradient(#050607 0, #050607 1000px, #061019 34%, #08140f 62%, #15100a 88%, #0c0a08);
 }
@@ -40,7 +40,7 @@
 .flip .art { order: 2; }
 .wide .art, .flip .art { margin: 0; }
 .wide h3, .flip h3 { font-size: clamp(34px,4.1vw,60px); line-height: .99; }
-.small { max-width: 720px; margin-left: 8%; }
+.small { max-width: 900px; margin: 0 auto; }
 .small > a { display: grid; grid-template-columns: 46% 1fr; gap: 26px; align-items: center; }
 .small .art { aspect-ratio: 16/9; margin: 0; }
 .small h3 { font-size: clamp(24px,2.1vw,31px); }
@@ -57,15 +57,15 @@
 .event h3 { margin: .2em 0 .1em; font-size: clamp(40px,4.9vw,74px); line-height: .94; letter-spacing: -.04em; }
 .button { display: inline-block; margin-top: 24px; padding: 16px 24px; border-radius: 3px; background: #f2c94c; color: #0b0b0a; font: 665 12px/1.2 'CityAge Space',Arial,sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 .canada { display: flex; align-items: center; gap: 26px; width: fit-content; margin: 34px 0 30px auto; }
-.canada svg { width: 170px; height: 100px; flex-shrink: 0; margin: 0; }
+.canada svg { width: 176px; height: 104px; flex-shrink: 0; margin: 0 -34px; }
 .canada h3 { font-size: clamp(24px,2.1vw,31px); }
 
-.halves { display: grid; grid-template-columns: 1fr clamp(50px,7vw,110px) 1fr; padding-top: 54px; }
+.halves { display: grid; margin-top: 30px; grid-template-columns: 1fr clamp(50px,7vw,110px) 1fr; padding-top: 54px; }
 .halves > div > article + article { margin-top: clamp(44px,5vw,78px); }
 .halves > div:last-child { padding-top: clamp(110px,15vw,230px); }
 .meridian { position: relative; }
-.meridian::before { content: ''; position: absolute; left: 50%; top: 34px; bottom: 0; border-left: 1px dashed var(--wire); opacity: .6; }
-.meridian span { position: absolute; top: 0; font: italic 400 17px/1.1 'Newsreader',Georgia,serif; color: var(--wire); }
+.meridian::before { content: ''; position: absolute; left: 50%; top: -34px; bottom: 0; border-left: 1px dashed var(--wire); opacity: .6; }
+.meridian span { position: absolute; top: -34px; font: italic 400 17px/1.1 'Newsreader',Georgia,serif; color: var(--wire); }
 .meridian span:first-child { right: calc(50% + 12px); }
 .meridian span:last-child { left: calc(50% + 12px); }
 
@@ -90,9 +90,10 @@
   .small { margin: 0; }
   .small > a { grid-template-columns: 1fr; gap: 15px; }
   .canada { margin: 26px 0 20px; gap: 16px; }
-  .canada svg { width: 116px; height: 72px; }
+  .canada svg { width: 122px; height: 72px; margin: 0 -22px; }
   .halves > div:last-child { padding-top: 48px; }
   .meridian { display: none; }
+  .halves { margin-top: 0; padding-top: 20px; }
   .open { display: block; }
   .readout { left: 88px; top: 13px; font-size: 11px; }
 }
