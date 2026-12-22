@@ -8,7 +8,8 @@ import { storyHref, type SectionStory } from '@/lib/magazine'
  * The news feed is the newest published stories whose `franchise` matches the page's.
  */
 export type EventTheme = { title: string; text: string }
-export type EventSession = { time: string; title: string; note?: string }
+/** A session with an `image` is shown as an illustrated card; one without is a slim line. */
+export type EventSession = { time: string; title: string; note?: string; image?: string; alt?: string }
 
 export type EventPage = {
   id: string
@@ -35,6 +36,8 @@ export type EventPage = {
   hero_alt: string | null
   request_heading: string | null
   request_text: string | null
+  host_name: string | null
+  host_note: string | null
 }
 
 export type SpeakerSlot = {

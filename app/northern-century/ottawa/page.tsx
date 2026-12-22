@@ -1,8 +1,13 @@
 import type { Metadata } from 'next'
+import Image from '@/components/site-image'
+import { LOGO_WHITE } from '@/components/magazine-header-chrome'
+import { MagazineFooter } from '@/components/magazine-footer'
+import { ContributorPortrait, contributorRole } from '@/components/retrofuture/byline'
+import home from '@/components/retrofuture/home.module.css'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Headline } from '@/components/retrofuture/headline'
-import { fetchEventPage, fetchFranchiseFeed, fetchSpeakerSlots, type EventPage, type SpeakerSlot } from '@/lib/event-pages'
+import { fetchEventPage, fetchFranchiseFeed, fetchSpeakerSlots, type EventPage, type EventSession, type SpeakerSlot } from '@/lib/event-pages'
 import { RequestForm } from './request-form'
 import s from './event.module.css'
 
@@ -28,6 +33,21 @@ function shortDate(iso: string | null) {
 }
 function hours(page: EventPage) {
   return page.starts_at && page.ends_at ? `${page.starts_at}–${page.ends_at}` : page.starts_at ?? ''
+}
+
+const weekday = (iso: string | null) =>
+  iso ? new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-CA', { weekday: 'long', timeZone: 'UTC' }) : null
+
+/** Keeps the running order, but gathers neighbouring sessions of the same kind so cards can sit side by side. */
+function groupSessions(sessions: EventSession[]) {
+  const groups: { cards: boolean; items: EventSession[] }[] = []
+  for (const session of sessions) {
+    const cards = Boolean(session.image)
+    const last = groups.at(-1)
+    if (last && last.cards === cards) last.items.push(session)
+    else groups.push({ cards, items: [session] })
+  }
+  return groups
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -65,38 +85,41 @@ export default async function NorthernCenturyOttawa() {
   const confirmed = slots.filter(slot => slot.confirmed && slot.speaker)
 
   return (
-    <div className={s.page}>
-      <div className={s.wrap}>
-        <header className={s.top}>
-          <Link href="/" aria-label="CityAge home">
+    <div className={home.page}>
+      <div className={s.page}>
+      <div className={home.dock}>
+        <nav className={`${home.bar} ${s.bar}`} aria-label="Main">
+          <Link href="/"><span className={s.back} aria-hidden="true">⟵</span>Front page</Link>
+          <a className={home.subscribe} href="#request">Request your invitation</a>
+        </nav>
+      </div>
+      <header className={`${home.mast} ${s.mast}`}>
+        <div className={home.mark}>
+          <Link href="/" aria-label="CityAge home"><Image src={LOGO_WHITE} alt="CityAge" width={517} height={119} unoptimized loading="eager" /></Link>
+        </div>
+        <p>Intelligence for The Urban Planet</p>
+      </header>
+
+      <main>
+        <section className={s.opening}>
+          {page.kicker && <p className={s.label}>{page.kicker}</p>}
+          <h1><Headline text={page.name} /></h1>
+          {page.subtitle && <p className={s.subtitle}>{page.subtitle}</p>}
+          <div className={s.cta}>
+            <a className={s.button} href="#request">Request your invitation</a>
+            {page.seats_note && <span className={s.quiet}>{page.seats_note}</span>}
+          </div>
+        </section>
+
+        {page.hero_image && (
+          <div className={s.planet}>
+            {/* A fixed image for this page (Miro, 20 Dec 2026): it stays, so it lives with the code. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-ca-white.png" alt="CityAge" width={120} height={22} />
-          </Link>
-          <a className={`${s.button} ${s.small}`} href="#request">Request your invitation</a>
-        </header>
+            <img src={page.hero_image} alt={page.hero_alt ?? ''} width={1672} height={616} fetchPriority="high" />
+          </div>
+        )}
 
-        <main>
-          <section className={s.opening}>
-            <div>
-              {page.kicker && <p className={s.label}>{page.kicker}</p>}
-              <h1><Headline text={page.name} /></h1>
-              {page.subtitle && <p className={s.subtitle}>{page.subtitle}</p>}
-            </div>
-            <div>
-              {page.intro && <p className={s.intro}>{page.intro}</p>}
-              <div className={s.cta}>
-                <a className={s.button} href="#request">Request your invitation</a>
-                {page.seats_note && <span className={s.quiet}>{page.seats_note}</span>}
-              </div>
-            </div>
-          </section>
-
-          {page.hero_image && (
-            // A fixed image for this page (Miro, 20 Dec 2026): it stays, so it lives with the code.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img className={s.hero} src={page.hero_image} alt={page.hero_alt ?? ''} width={1672} height={616} fetchPriority="high" />
-          )}
-
+        <div className={s.wrap}>
           <dl className={s.details}>
             {date && <div><dt>Date</dt><dd>{date}{hours(page) && <> · <span className={s.hours}>{hours(page)}</span></>}</dd></div>}
             {page.venue && <div><dt>Venue</dt><dd>{page.venue}</dd></div>}
@@ -104,10 +127,51 @@ export default async function NorthernCenturyOttawa() {
             {page.attendance && <div><dt>Attendance</dt><dd>{page.attendance}</dd></div>}
           </dl>
 
-          {(page.quote || page.thesis) && (
-            <section className={s.band}>
+          {(page.quote || page.thesis || page.intro) && (
+            <section className={`${s.band} ${s.case}`}>
               {page.quote && <p className={s.quote}>“<Headline text={page.quote} />”</p>}
-              {page.thesis && <p className={s.thesis}>{page.thesis}</p>}
+              <div>
+                {page.intro && <p className={s.intro}>{page.intro}</p>}
+                {page.thesis && <p className={s.thesis}>{page.thesis}</p>}
+              </div>
+            </section>
+          )}
+
+          {page.host_note && (
+            <section className={`${s.band} ${s.host}`} aria-label={page.host_name ? `A welcome from ${page.host_name}` : 'Welcome'}>
+              {page.host_name && (
+                <div className={s.hostCard}>
+                  <ContributorPortrait name={page.host_name} />
+                  <p className={s.label}>Your host</p>
+                  <strong>{page.host_name}</strong>
+                  {contributorRole(page.host_name) && <small>{contributorRole(page.host_name)}</small>}
+                </div>
+              )}
+              <div className={s.note}>
+                {page.host_note.split(/\n\s*\n/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+              </div>
+            </section>
+          )}
+
+          {page.programme.length > 0 && (
+            <section className={s.band} aria-labelledby="programme">
+              <div className={s.head}>
+                <h2 id="programme">The <em>afternoon</em></h2>
+                {page.programme_note && <span className={s.quiet}>{page.programme_note}</span>}
+              </div>
+              {groupSessions(page.programme).map((group, i) => (
+                <ol key={i} className={group.cards ? s.sessions : s.programme}>
+                  {group.items.map(session => (
+                    <li key={`${session.time}-${session.title}`}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {session.image && <img src={session.image} alt={session.alt ?? ''} loading="lazy" width={1200} height={800} />}
+                      <time>{session.time}</time>
+                      <div><h3>{session.title}</h3>{session.note && <p>{session.note}</p>}</div>
+                    </li>
+                  ))}
+                </ol>
+              ))}
+              {page.programme.some(session => session.image) && <p className={s.credit}>CityAge illustrations · Images created with AI</p>}
             </section>
           )}
 
@@ -173,43 +237,30 @@ export default async function NorthernCenturyOttawa() {
             </section>
           )}
 
-          {page.programme.length > 0 && (
-            <section className={s.band} aria-labelledby="programme">
-              <div className={s.head}>
-                <h2 id="programme">The <em>programme</em></h2>
-                {page.programme_note && <span className={s.quiet}>{page.programme_note}</span>}
-              </div>
-              <ol className={s.programme}>
-                {page.programme.map(session => (
-                  <li key={`${session.time}-${session.title}`}>
-                    <time>{session.time}</time>
-                    <div><h3>{session.title}</h3>{session.note && <p>{session.note}</p>}</div>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )}
-
           <section className={s.band} id="request" aria-labelledby="request-heading">
-            <div className={s.request}>
-              <div>
-                {page.seats_note && <p className={s.label}>{page.seats_note}</p>}
-                <h2 id="request-heading"><Headline text={page.request_heading ?? 'Request your *invitation*'} /></h2>
-                {page.request_text && <p>{page.request_text}</p>}
+            <div className={s.card}>
+              <header>
+                <Image src="/logo-ca-black.png" alt="CityAge" width={150} height={28} unoptimized />
+                <p className={s.cardName}><Headline text={page.name} /></p>
+                <p className={s.cardWhen}>
+                  {[weekday(page.event_date), date].filter(Boolean).join(', ')}{hours(page) && <> · <span className={s.hours}>{page.starts_at} to {page.ends_at}</span></>}
+                  <br />{[page.venue, page.city].filter(Boolean).join(', ')}
+                </p>
+              </header>
+              <div className={s.request}>
+                <div>
+                  <h2 id="request-heading"><Headline text={page.request_heading ?? 'Request your *invitation*'} /></h2>
+                  {page.request_text && <p>{page.request_text}</p>}
+                  {page.seats_note && <p className={s.quiet}>{page.seats_note}</p>}
+                </div>
+                <RequestForm source={SLUG} />
               </div>
-              <RequestForm source={SLUG} />
             </div>
           </section>
-        </main>
-
-        <footer className={s.foot}>
-          <Link href="/" aria-label="CityAge home">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-ca-white.png" alt="CityAge" width={110} height={20} />
-          </Link>
-          <p>{plain(page.name)} is presented by CityAge{page.city && ` · ${page.city}`}{date && `, ${date}`}{hours(page) && ` · ${page.starts_at} to ${page.ends_at}`}</p>
-        </footer>
+        </div>
+      </main>
       </div>
+      <MagazineFooter />
     </div>
   )
 }
