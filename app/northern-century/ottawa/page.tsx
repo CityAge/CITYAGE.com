@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Headline } from '@/components/retrofuture/headline'
 import { fetchEventPage, fetchFranchiseFeed, fetchSpeakerSlots, type EventPage, type EventSession, type SpeakerSlot } from '@/lib/event-pages'
+import { PolarEarth } from './polar-earth'
 import { RequestForm } from './request-form'
 import s from './event.module.css'
 
@@ -111,13 +112,7 @@ export default async function NorthernCenturyOttawa() {
           </div>
         </section>
 
-        {page.hero_image && (
-          <div className={s.planet}>
-            {/* A fixed image for this page (Miro, 20 Dec 2026): it stays, so it lives with the code. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={page.hero_image} alt={page.hero_alt ?? ''} width={1672} height={616} fetchPriority="high" />
-          </div>
-        )}
+        <PolarEarth label={page.hero_alt ?? 'The Earth turning slowly, seen from directly above the North Pole'} />
 
         <div className={s.wrap}>
           <dl className={s.details}>
@@ -171,7 +166,7 @@ export default async function NorthernCenturyOttawa() {
                   ))}
                 </ol>
               ))}
-              {page.programme.some(session => session.image) && <p className={s.credit}>CityAge illustrations · Images created with AI</p>}
+              {page.programme.some(session => session.image) && <p className={s.credit}>CityAge illustrations · Images created with AI. Earth imagery: NASA</p>}
             </section>
           )}
 

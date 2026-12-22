@@ -1,0 +1,40 @@
+/* The Earth from 90° North. It turns counter-clockwise, as it does seen from above the pole. */
+.sky {
+  --globe: min(86vw, 1080px);
+  /* Reaches up behind the title, so the glow fades out instead of being cut */
+  position: relative; overflow: hidden; margin-top: -150px; height: calc(var(--globe) * .97 + 150px);
+  background: url('/retrofuture/stars.webp') center 60px / 1600px auto repeat-x;
+}
+.sky::after { content: ''; position: absolute; inset: auto 0 -1px; height: 190px; background: linear-gradient(transparent, #070808 88%); pointer-events: none; }
+.globe { position: absolute; top: 176px; left: 50%; width: var(--globe); height: var(--globe); margin-left: calc(var(--globe) / -2); border-radius: 50%;
+  box-shadow: 0 0 5px 1px rgb(190 228 255 / .75), 0 0 26px 4px rgb(96 170 245 / .55), 0 0 110px 16px rgb(48 112 200 / .34); }
+.earth, .clouds, .light, .circle { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; }
+.earth { animation: turn 240s linear infinite; will-change: transform; }
+.clouds { animation: turn 205s linear infinite; opacity: .8; will-change: transform; }
+@keyframes turn { from { transform: rotate(48deg); } to { transform: rotate(-312deg); } }
+.sky[data-paused="true"] :is(.earth, .clouds) { animation-play-state: paused; }
+
+/* Sunlight from the upper left, and the blue edge of the air */
+.light { background:
+  radial-gradient(circle at 50% 50%, transparent 58%, rgb(74 140 214 / .16) 63%, rgb(120 188 246 / .46) 68.6%, rgb(196 230 255 / .8) 70.6%),
+  radial-gradient(circle at 34% 26%, transparent 38%, rgb(2 6 16 / .3) 68%, rgb(1 3 9 / .7) 100%); }
+
+.circle { overflow: visible; }
+.circle :is(circle, path) { fill: none; }
+.circle circle { stroke: #ffe9b0; stroke-width: 1.7; stroke-dasharray: 11 7; opacity: .85; }
+.circle text { fill: #fff; font: 500 13px/1 'CityAge Space', Arial, sans-serif; letter-spacing: .16em; paint-order: stroke; stroke: rgb(4 12 24 / .55); stroke-width: 3px; }
+
+.pause { position: absolute; z-index: 1; right: var(--inset, 24px); bottom: 24px; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / .28); border-radius: 50%; background: rgb(7 8 8 / .5); cursor: pointer; }
+.pause:hover { border-color: #fff; }
+.pause:focus-visible { outline: 2px solid #a5e6f6; outline-offset: 3px; }
+.pause svg { width: 12px; fill: #f2eee4; }
+
+@media (max-width: 720px) {
+  .sky { --globe: 126vw; height: calc(122vw + 150px); }
+  .circle text { font-size: 19px; }
+  .circle circle { stroke-width: 2.4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .earth, .clouds { animation: none; transform: rotate(0deg); }
+  .pause { display: none; }
+}
