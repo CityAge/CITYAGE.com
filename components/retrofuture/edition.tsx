@@ -5,6 +5,7 @@ import { fetchActiveSections, storyHref, type SectionStory } from '@/lib/magazin
 import { NEXT_WEST_OPEN, NORTHERN_CENTURY_OPEN } from '@/lib/site'
 import { fetchEventPage } from '@/lib/event-pages'
 import { Globe, Orbit, Portrait } from './artwork'
+import { Dismissible } from './dismissible'
 import { Headline } from './headline'
 import type { Cover as CoverData } from '@/lib/front-page'
 import styles from './home.module.css'
@@ -94,16 +95,18 @@ function eventDay(date: string | null) {
   return date ? new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' }) : null
 }
 
-/** One line under the masthead. Its words come from the `event_pages` row. */
-export async function EventLine() {
+/** The banner under the masthead. Its words come from the `event_pages` row. A reader can close it. */
+export async function EventBanner() {
   const event = await openEvent()
   if (!event) return null
   return (
-    <a className={styles.invite} href={`/${event.slug}`}>
-      <strong><Headline text={event.name} /></strong>
-      <span>{[event.city, eventDay(event.event_date)].filter(Boolean).join(', ')}</span>
-      <b>Request your invitation</b>
-    </a>
+    <Dismissible id={event.slug} className={styles.banner} closeClassName={styles.bannerClose}>
+      <a href={`/${event.slug}`}>
+        <strong><Headline text={event.name} /></strong>
+        <span className={styles.bannerWhere}>{[event.city, eventDay(event.event_date)].filter(Boolean).join(', ')}</span>
+        <b>Request your invitation</b>
+      </a>
+    </Dismissible>
   )
 }
 
@@ -159,9 +162,15 @@ function BriefingItem({ story }: { story: SectionStory }) {
   )
 }
 
-/** The newest stories not already on the cover. Fills itself as stories are published. */
+/**
+ * The newest stories not already on the cover. Fills itself as stories are published.
+ * Two rows once there are six; one row until then. Previews show the open slots.
+ */
 export function Briefing({ stories, exclude }: { stories: SectionStory[]; exclude: Set<string> }) {
-  const items = stories.filter(story => !exclude.has(storyHref(story))).slice(0, 3)
+  const fresh = stories.filter(story => !exclude.has(storyHref(story)))
+  const preview = process.env.VERCEL_ENV === 'preview'
+  const items = fresh.slice(0, fresh.length >= 6 ? 6 : 3)
+  const open = preview ? 6 - items.length : 0
   return (
     <section className={styles.briefing} aria-labelledby="briefing">
       <div className={styles.line}>
@@ -171,6 +180,13 @@ export function Briefing({ stories, exclude }: { stories: SectionStory[]; exclud
       {items.length > 0 && (
         <div className={styles.grid}>
           {items.map(story => <BriefingItem key={story.id} story={story} />)}
+          {Array.from({ length: open }, (_, index) => (
+            <article key={index} className={styles.slot}>
+              <span className={styles.frame} />
+              <h3>Your next story</h3>
+              <p>Open slot</p>
+            </article>
+          ))}
         </div>
       )}
     </section>

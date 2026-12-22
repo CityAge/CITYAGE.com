@@ -166,16 +166,17 @@
 .page .shorts h2 { font-size: clamp(17px,1.5vw,21px); line-height: 1.14; letter-spacing: -.024em; text-wrap: balance; }
 .name { display: block; margin-top: 6px; color: var(--quiet); font: 500 11px/1.3 var(--grotesk); letter-spacing: .06em; text-transform: uppercase; }
 .more p { color: var(--detail); font-size: 17px; }
-.invite {
-  display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 4px 1.3em;
-  width: min(calc(100% - 2 * var(--inset)), 1460px); margin: 0 auto clamp(20px,2vw,32px); padding: 11px 0 12px;
-  border-block: 1px solid var(--rule); font-size: 19px; line-height: 1.2;
+/* The banner under the masthead, day and night alike. */
+.banner {
+  position: relative; width: min(89vw,1320px); height: clamp(92px,8.1vw,122px); margin: 0 auto clamp(22px,2.2vw,34px);
+  background: #125c89 url('/retrofuture/northern-banner.webp') left center / auto 100% no-repeat; color: #fcf6e8;
 }
-.invite strong { font-weight: 450; }
-.invite b { font: 665 11px/1.3 var(--grotesk); letter-spacing: .1em; text-transform: uppercase; color: var(--sun); }
-.page[data-light="true"] .invite b { color: var(--sky); }
-.invite b::after { content: ' ⟶'; font-family: Arial,sans-serif; }
-.invite:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.banner a { display: flex; align-items: center; height: 100%; padding: 0 58px 0 31%; gap: clamp(14px,1.7vw,28px); }
+.banner strong { font-weight: 480; font-size: clamp(25px,2.75vw,42px); line-height: 1; letter-spacing: -.025em; white-space: nowrap; }
+.banner b { margin-left: auto; flex-shrink: 0; padding: 13px 20px; border-radius: 3px; background: var(--sun); color: #0b0b0a; font: 665 11px/1.2 var(--grotesk); letter-spacing: .1em; text-transform: uppercase; }
+.bannerWhere { font-size: clamp(16px,1.35vw,20px); white-space: nowrap; }
+.banner a:hover b { opacity: .85; }
+.banner .bannerClose { position: absolute; top: 4px; right: 6px; width: 32px; height: 32px; font-size: 21px; line-height: 1; opacity: .8; }
 /* The invitation: the Earth from edge to edge, black in day and night. */
 .event { position: relative; width: 100vw; margin-left: calc(50% - 50vw); background: #060807; color: #f4efe6; overflow: hidden; }
 .event > a { display: block; }
@@ -202,11 +203,13 @@
 .line a { flex-shrink: 0; font-size: 13px; }
 .more .label { color: var(--quiet); }
 .briefing { border-top: 1px solid var(--rule); padding-bottom: 35px; }
-.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: calc(2 * var(--gap)); }
+.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: calc(2 * var(--gap)); row-gap: 34px; }
 .grid article { position: relative; }
-.grid article + article::before { content: ''; position: absolute; inset: 0 auto 0 calc(-1 * var(--gap)); width: 1px; background: var(--rule); }
+.grid article:not(:nth-child(3n + 1))::before { content: ''; position: absolute; inset: 0 auto 0 calc(-1 * var(--gap)); width: 1px; background: var(--rule); }
 .frame { display: block; aspect-ratio: 1.65; margin-bottom: 18px; }
 .frame img { object-fit: cover; }
+.slot .frame { border: 1px dashed #6b7273; background: none; }
+.slot :is(h3,p) { color: var(--quiet); }
 .frame .coin { object-position: center top; }
 .grid h3, .more h2 { font-size: clamp(21px,2.04vw,27px); line-height: 1.12; letter-spacing: -.024em; }
 .more h2 { margin: 12px 0 7px; }
@@ -268,7 +271,12 @@
   .shorts a { gap: 16px; padding: 16px 0; }
   .thumb { width: clamp(62px,17vw,84px); }
   .page .shorts h2 { font-size: clamp(21px,5vw,25px); }
-  .invite { font-size: 18px; }
+  .banner { width: calc(100% - 2 * var(--inset)); height: 96px; background-position: -34px center; }
+  .banner a { flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; padding: 0 30px 0 37%; }
+  .banner strong { font-size: 21px; }
+  .banner b { margin: 0; padding: 0; background: none; color: var(--sun); font-size: 10px; letter-spacing: .06em; }
+  .bannerWhere { font-size: 15px; }
+  .slot { display: grid; grid-template-columns: min(26%,108px) 1fr; column-gap: 15px; align-content: start; }
   .event { order: 5; }
   .landscape { aspect-ratio: 1.35; }
   .landscape img { object-position: 52% top; }
@@ -287,10 +295,10 @@
   .line h2 { font-size: 27px; }
   .line a { font-size: 12px; }
   .briefing { padding-bottom: 24px; }
-  .grid { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; row-gap: 0; }
   .grid article { padding: 18px 0; border-top: 1px solid var(--rule); }
   .grid article:last-child { padding-bottom: 0; }
-  .grid article + article::before { display: none; }
+  .grid article:not(:nth-child(3n + 1))::before { display: none; }
   .grid a:has(.frame) { display: grid; grid-template-columns: min(26%,108px) 1fr; column-gap: 15px; align-items: start; }
   .frame { grid-row: 1 / span 3; aspect-ratio: 1; width: 100%; margin: 0; }
   .frame .cyclone { object-position: 72% center; }
