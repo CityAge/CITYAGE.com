@@ -1,205 +1,168 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import Image from '@/components/site-image'
-import { LOGO_WHITE } from '@/components/magazine-header-chrome'
-import { MagazineFooter } from '@/components/magazine-footer'
-import home from '@/components/retrofuture/home.module.css'
 import { Headline } from '@/components/retrofuture/headline'
-import { fetchEventPage, fetchFranchiseFeed, fetchNorthernProjects, type FeedStory, type NorthernProject } from '@/lib/event-pages'
+import { fetchEventPage } from '@/lib/event-pages'
+import { fetchNorthernFront, northernToday, type NorthernItem } from '@/lib/northern'
 import { JoinForm } from './join-form'
 import s from './ottawa/event.module.css'
 import h from './hub.module.css'
 
 /**
- * The Northern Century hub: the campaign's front page, with the Ottawa event as one part of it.
- * Words and the three pillars come from the `event_pages` row (slug northern-century), stories from
- * `magazine` (same franchise), projects from `northern_projects`. Only the layout is code.
+ * The Northern Century front page: three columns of words for people in a hurry.
+ * The name and tagline come from the `event_pages` row northern-century; every
+ * headline, tender and person is a row in `northern_items`. Only the layout is code.
  */
 const SLUG = 'northern-century'
 const EVENT = 'northern-century/ottawa'
 export const revalidate = 60
 
 const plain = (text: string | null | undefined) => (text ?? '').replace(/\*/g, '')
-const shortDate = (iso: string | null) =>
-  iso ? new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : ''
-const status = (value: string | null) => (value ?? '').replace(/_/g, ' ')
+const MONTHS = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.']
+const day = (iso: string) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}`
+const daysTo = (iso: string, from: string) => Math.round((Date.parse(iso) - Date.parse(from)) / 86_400_000)
+const outside = (url: string | null) => (url?.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await fetchEventPage(SLUG)
-  const title = `${plain(page?.name) || 'The Northern Century'} | CityAge`
+  const title = plain(page?.name) || 'The Northern Century'
   return { title, description: plain(page?.subtitle), alternates: { canonical: `/${SLUG}` }, openGraph: { title, images: ['/northern-century-ottawa-hero.jpg'] } }
 }
 
-const storyArt = (story: FeedStory) => story.art_url ?? story.image_url
-const storyDeck = (story: FeedStory) => {
-  const deck = story.deck?.trim()
-  return deck && deck.length <= 200 ? deck : story.summary?.trim() || deck
-}
-
-export default async function NorthernCentury() {
-  const page = await fetchEventPage(SLUG)
-  if (!page) notFound()
-  const [event, stories, projects] = await Promise.all([fetchEventPage(EVENT), fetchFranchiseFeed(page.franchise, 5), fetchNorthernProjects()])
-  const [lead, ...rest] = stories
-  const bySlug = new Map(projects.map(project => [project.slug, project]))
-  const day = event?.event_date && new Date(`${event.event_date}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' })
-  const when = [event?.city, day].filter(Boolean).join(', ')
-
+function Story({ item }: { item: NorthernItem }) {
   return (
-    <div className={home.page}>
-      <div className={s.page}>
-        <div className={home.dock}>
-          <nav className={`${home.bar} ${s.bar}`} aria-label="Main">
-            <Link href="/"><span className={s.back} aria-hidden="true">⟵</span>Front page</Link>
-            <a className={home.subscribe} href="#join">Join the list</a>
-          </nav>
-        </div>
-        <header className={`${home.mast} ${s.mast}`}>
-          <div className={home.mark}>
-            <Link href="/" aria-label="CityAge home"><Image src={LOGO_WHITE} alt="CityAge" width={517} height={119} unoptimized loading="eager" /></Link>
-          </div>
-          <p>Intelligence for The Urban Planet</p>
-        </header>
-
-        <main>
-          <h1 className={h.srOnly}>{plain(page.name)}</h1>
-          <div className={h.arc}>
-            <picture>
-              <source media="(max-width: 720px)" srcSet="/northern-century-arc-phone.webp" width={500} height={330} />
-              { }
-              <img src="/northern-century-arc.webp" alt="The curve of the Earth over the Arctic, from Canada’s islands and Greenland to Norway, with the sun on the horizon" width={1344} height={420} fetchPriority="high" />
-            </picture>
-            <svg className={h.wide} viewBox="0 0 1344 420" fontFamily="Newsreader, Georgia, serif">
-              <defs>
-                <path id="nc-title" d="M56.3,316.2 A1162,1162 0 0 1 1287.7,316.2" />
-                <path id="nc-date" d="M56.3,316.2 A1162,1162 0 0 1 1287.7,316.2" />
-              </defs>
-              <text aria-hidden="true" fontSize="84" fontWeight="460" letterSpacing="-1.6" fill="#fcfbf7" textAnchor="middle">
-                <textPath href="#nc-title" startOffset="50%"><Headline2 text={page.name} /></textPath>
-              </text>
-              {event && <>
-                <text aria-hidden="true" fontSize="13" fontWeight="600" letterSpacing="1.4" fill="#a5e6f6" textAnchor="middle" fontFamily="'CityAge Space', Arial, sans-serif">
-                  <textPath href="#nc-date" startOffset="12.5%">{when.toUpperCase()}</textPath>
-                </text>
-                <a className={h.sun} href={`/${EVENT}#request`} aria-label="Request your invitation to the Ottawa event">
-                  <circle cx="1165.5" cy="217.1" r="62" fill="transparent" />
-                  <text fontSize="13" fontWeight="700" letterSpacing=".7" fill="#0b0b0a" textAnchor="middle" fontFamily="'CityAge Space', Arial, sans-serif">
-                    <tspan x="1165.5" y="199">REQUEST</tspan><tspan x="1165.5" y="215">YOUR</tspan><tspan x="1165.5" y="231">INVITATION</tspan>
-                  </text>
-                </a>
-              </>}
-            </svg>
-            <svg className={h.phone} viewBox="0 0 500 330" fontFamily="Newsreader, Georgia, serif" aria-hidden="true">
-              <text fontSize="76" fontWeight="450" letterSpacing="-2.6" fill="#fcfbf7" textAnchor="middle">
-                <tspan x="250" y="70">The Northern</tspan><tspan x="250" y="140" fontStyle="italic">Century</tspan>
-              </text>
-            </svg>
-          </div>
-
-          <section className={h.promise} aria-label="The campaign">
-            {page.subtitle && <p><Headline text={page.subtitle} /></p>}
-            {page.intro && <p>{page.intro}</p>}
-          </section>
-
-          <div className={s.wrap}>
-            {lead && (
-              <section className={s.band} aria-labelledby="latest">
-                <div className={s.head}><h2 id="latest">Latest from <em>the North</em></h2></div>
-                <article className={h.lead}>
-                  <a href={lead.href}>
-                    {storyArt(lead) && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={storyArt(lead)!} alt={lead.art_url ? lead.art_alt ?? '' : ''} style={lead.art_position ? { objectPosition: lead.art_position } : undefined} />
-                    )}
-                    <div>
-                      <p className={h.meta}>{shortDate(lead.published_at)} · {lead.vertical}</p>
-                      <h3>{lead.display_headline || lead.headline}</h3>
-                      {storyDeck(lead) && <p className={h.deck}>{storyDeck(lead)}</p>}
-                      {lead.author && <p className={h.author}>{lead.author}</p>}
-                    </div>
-                  </a>
-                </article>
-                {rest.length > 0 && (
-                  <div className={`${s.feed} ${h.rest} ${rest.length < 3 ? s.few : ''}`}>
-                    {rest.map(story => (
-                      <article key={story.id}>
-                        <a href={story.href}>
-                          {storyArt(story)
-                            // eslint-disable-next-line @next/next/no-img-element
-                            ? <img className={s.thumb} src={storyArt(story)!} alt={story.art_url ? story.art_alt ?? '' : ''} loading="lazy" style={story.art_position ? { objectPosition: story.art_position } : undefined} />
-                            : <span className={s.thumb} />}
-                          <p className={s.feedMeta}>{shortDate(story.published_at)} · {story.vertical}</p>
-                          <h3>{story.display_headline || story.headline}</h3>
-                          {storyDeck(story) && <p className={s.feedDeck}>{storyDeck(story)}</p>}
-                          {story.author && <p className={s.byline}>{story.author}</p>}
-                        </a>
-                      </article>
-                    ))}
-                  </div>
-                )}
-              </section>
-            )}
-
-            {page.themes.length > 0 && (
-              <section className={s.band} aria-label={page.themes.map(theme => theme.title).join(', ')}>
-                <div className={h.pillars}>
-                  {page.themes.map(theme => (
-                    <section key={theme.title}>
-                      <h2>{theme.title}</h2>
-                      <p>{theme.text}</p>
-                      <ul>
-                        {(theme.projects ?? []).map(slug => bySlug.get(slug)).filter((p): p is NorthernProject => Boolean(p)).map(project => (
-                          <li key={project.slug}>
-                            <a href={project.story_url || project.source_url || undefined}>
-                              <p className={h.meta}>{[project.place?.trim(), status(project.status)].filter(Boolean).join(' · ')}</p>
-                              <h3>{project.name}</h3>
-                              <p>{project.summary}</p>
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </section>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {event && (
-              <section className={s.band} aria-labelledby="room">
-                <div className={h.room}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {event.hero_image && <img src={event.hero_image} alt={event.hero_alt ?? ''} loading="lazy" />}
-                  <div>
-                    <p className={s.label}>The room</p>
-                    <h2 id="room">{when}</h2>
-                    <p className={h.text}>{[event.venue && `${event.venue}.`, plain(event.subtitle)].filter(Boolean).join(' ')}</p>
-                    <Link className={s.button} href={`/${EVENT}`}>See the event</Link>
-                  </div>
-                </div>
-              </section>
-            )}
-
-            <section className={s.band} id="join" aria-labelledby="join-heading">
-              <div className={s.card}>
-                <div className={h.list}>
-                  <div>
-                    <h2 id="join-heading"><Headline text={page.request_heading ?? 'Follow *the North*'} /></h2>
-                    {page.request_text && <p>{page.request_text}</p>}
-                  </div>
-                  <JoinForm />
-                </div>
-              </div>
-            </section>
-          </div>
-        </main>
-      </div>
-      <MagazineFooter />
-    </div>
+    <a href={item.source_url ?? undefined}>
+      {item.pillar && <p className={`${h.cap} ${h.sky}`}>{item.pillar}</p>}
+      <h3>{item.headline}</h3>
+      {item.line && <p>{item.line}</p>}
+    </a>
   )
 }
 
-/** The same *italic* rule as Headline, for words set inside an SVG. */
-function Headline2({ text }: { text: string }) {
-  return <>{text.split(/(\*[^*]+\*)/).map((part, i) => part.startsWith('*') ? <tspan key={i} fontStyle="italic">{part.slice(1, -1)}</tspan> : part)}</>
+export default async function NorthernCentury() {
+  const [page, event, front] = await Promise.all([fetchEventPage(SLUG), fetchEventPage(EVENT), fetchNorthernFront()])
+  if (!page) notFound()
+  const { note, lead, stories, pulse, tenders, next, people } = front
+  const today = northernToday()
+  const weekday = new Date(`${today}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' })
+
+  return (
+    <div className={s.page}>
+      <div className={h.sheet}>
+        <div className={`${h.top} ${h.cap}`}>
+          <Link href="/">From CityAge</Link>
+          <time dateTime={today}>{weekday}, {day(today)}, {today.slice(0, 4)}</time>
+        </div>
+        <header className={h.mast}>
+          <h1><Headline text={page.name} /></h1>
+          {page.subtitle && <p><Headline text={page.subtitle} /></p>}
+        </header>
+
+        <main>
+          <div className={h.cols}>
+            <section className={h.pulse} aria-labelledby="pulse">
+              <h2 className={h.title} id="pulse">Pulse</h2>
+              <ul className={h.list}>
+                {pulse.map(item => (
+                  <li key={item.id}>
+                    <a href={item.source_url ?? undefined} {...outside(item.source_url)}>
+                      <p className={`${h.cap} ${h.sky}`}>{[item.happened_on && day(item.happened_on), item.pillar].filter(Boolean).join(' · ')}</p>
+                      <h3>{item.headline}</h3>
+                      {item.line && <p className={h.why}>{item.line}</p>}
+                      {item.source_name && <p className={h.via}>via {item.source_name} ↗</p>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <div className={h.main}>
+              <div className={h.front}>
+                {note && (
+                  <aside className={h.note}>
+                    <p>{note.headline}</p>
+                    {note.source_name && <div className={h.cap}>{note.source_name}</div>}
+                  </aside>
+                )}
+                {lead && (
+                  <a className={h.lead} href={lead.source_url ?? undefined}>
+                    {lead.pillar && <p className={`${h.cap} ${h.sky}`}>{lead.pillar}</p>}
+                    <h2>{lead.headline}</h2>
+                    {lead.line && <p className={h.deck}>{lead.line}</p>}
+                  </a>
+                )}
+              </div>
+              {stories.length > 0 && <section className={h.stories} aria-label="From CityAge">{stories.map(item => <Story key={item.id} item={item} />)}</section>}
+            </div>
+
+            <div className={h.right}>
+              {tenders.length > 0 && <>
+                <h2 className={h.title}>Open tenders</h2>
+                <ul className={h.list}>
+                  {tenders.map(item => (
+                    <li key={item.id}>
+                      <a href={item.source_url ?? undefined} {...outside(item.source_url)}>
+                        <p className={`${h.cap} ${h.sky}`}>{item.pillar}</p>
+                        <h3>{item.headline}</h3>
+                        <p className={h.facts}>
+                          <span>{item.value_text}</span>
+                          <span className={daysTo(item.closes_on!, today) <= 7 ? h.soon : undefined}>Closes {day(item.closes_on!)}</span>
+                        </p>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>}
+              {next.length > 0 && <>
+                <h2 className={h.title}>Coming next</h2>
+                <ul className={h.list}>
+                  {next.map(item => (
+                    <li key={item.id}>
+                      <a href={item.source_url ?? undefined} {...outside(item.source_url)}>
+                        <h3>{item.headline}</h3>
+                        <p className={h.facts}><span>{item.value_text}</span><span>{item.pillar}</span></p>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>}
+              <p className={h.fine}>Always confirm dates and terms on the official notice.</p>
+              {event?.event_date && (
+                <section className={h.room} aria-labelledby="room">
+                  <p className={`${h.cap} ${h.sky}`}>The room</p>
+                  <h2 id="room">{event.city}, {day(event.event_date)}</h2>
+                  {event.venue && <p>{event.venue}</p>}
+                  <Link className={h.button} href={`/${EVENT}`}>Request your invitation</Link>
+                </section>
+              )}
+            </div>
+          </div>
+
+          {people.length > 0 && (
+            <section className={h.people} aria-labelledby="people">
+              <h2 className={h.title} id="people">They have spoken at CityAge</h2>
+              <ul>
+                {people.map(({ id, speaker }) => (
+                  <li key={id}><strong>{speaker!.name}</strong><small>{[speaker!.title, speaker!.organisation !== 'Independent' && speaker!.organisation].filter(Boolean).join(', ')}</small></li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <section className={h.join} id="join" aria-labelledby="join-heading">
+            <div>
+              <h2 id="join-heading"><Headline text={page.request_heading ?? 'Follow *the North*'} /></h2>
+              {page.request_text && <p>{page.request_text}</p>}
+            </div>
+            <JoinForm />
+          </section>
+        </main>
+
+        <footer className={h.foot}>
+          <p>The Northern Century is published by CityAge. Miro Cernetig, Publisher.</p>
+          <nav aria-label="Footer"><Link href="/">CityAge</Link><Link href="/contact">Contact</Link><Link href="/ai-policy">AI policy</Link><Link href="/privacy">Privacy</Link></nav>
+        </footer>
+      </div>
+    </div>
+  )
 }

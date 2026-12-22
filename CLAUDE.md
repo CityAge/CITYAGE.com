@@ -38,11 +38,13 @@ cityage.com is a fully database-driven site: Supabase (Postgres) holds the conte
 - Look: the CityAge masthead, the Earth from edge to edge (a still picture, no lines or labels on it; Miro turned down a turning Earth, 21 Dec 2026), four house illustrations, and the request form as a cream invitation card.
 - It is the pattern for future event pages.
 
-## The Northern Century hub (Miro, 22 Dec 2026)
+## The Northern Century front page (Miro, 22 Dec 2026)
 
-- `/northern-century` is the campaign's front page: building, protecting and investing in the democratic North. The Ottawa event is one part of it, on its own unchanged page. Private until Miro opens it.
-- Words and the three pillars (Build, Protect, Invest) come from the `event_pages` row `northern-century`; each pillar lists `northern_projects` by slug. Stories are `magazine` rows with the franchise `northern-century`.
-- Same look as the event page. The opening is the engraved arc of the Earth with the name standing on the horizon.
+- `/northern-century` is a news front page for busy CEOs, 100 per cent CityAge. Private until Miro opens it. The Ottawa event keeps its own page.
+- White type on black, three columns, no pictures. The Northern Century is the masthead; CityAge is one small line at the top left ("From CityAge") and in the footer. Tagline: Build. Protect. Invest. The democratic North.
+- Left, Pulse (news, our own headline, always credited and linked). Middle, the publisher's line or a quote, one big headline, then CityAge stories. Right, open tenders (closing soonest first), what is coming, and the Ottawa invitation. A short row of people at the bottom.
+- Every line is a row in `northern_items`. Tender names, buyers, dates and values come from the official notice, never from a model. A tender drops off after its closing date.
+- Yellow is only for the invitation and for tenders closing within a week. A story in the middle does not repeat in Pulse.
 
 # Northern Pulse
 
