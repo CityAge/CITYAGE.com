@@ -3,6 +3,7 @@ import Image from '@/components/site-image'
 import { StoryImage } from '@/components/story-image'
 import { fetchActiveSections, storyHref, type SectionStory } from '@/lib/magazine'
 import { NEXT_WEST_OPEN, NORTHERN_CENTURY_OPEN } from '@/lib/site'
+import { fetchEventPage } from '@/lib/event-pages'
 import { Compass, Globe, Orbit, Portrait } from './artwork'
 import { Headline } from './headline'
 import type { Cover as CoverData } from '@/lib/front-page'
@@ -23,7 +24,7 @@ export async function Contents() {
       <p className={styles.label}>Sections</p>
       {sections.map(section => <a key={section.slug} href={'/' + section.slug}>{section.name}</a>)}
       <p className={styles.label}>CityAge</p>
-      <a href={north || NEXT_WEST_OPEN ? '#events' : '#speakers'}>Events</a><a href="/studio">Studio</a><a href="/people">People</a>
+      <a href={north ? '/northern-century/ottawa' : NEXT_WEST_OPEN ? '#events' : '#speakers'}>Events</a><a href="/studio">Studio</a><a href="/people">People</a>
       <a href="/partners">Partners</a><a href="/purpose">Purpose</a><a href="/contact">Contact</a>
       <a href="/search">Search</a><a href="/subscribe">Subscribe</a>
     </nav>
@@ -83,21 +84,35 @@ function Tail({ text }: { text: string }) {
   return <>{head}<span className={styles.tail}>{last}<svg aria-hidden="true" viewBox="0 0 30 14" fill="none" stroke="currentColor" strokeWidth="1.05"><path d="M0 7H28M22 1l6 6-6 6"/></svg></span></>
 }
 
-/** The next event. Shows only while an event is open; the speaker faces follow it either way. */
+/** One line under the masthead inviting people to the next event. Its words come from the `event_pages` row. Previews always show it. */
+export async function EventLine() {
+  if (!north && process.env.VERCEL_ENV !== 'preview') return null
+  const event = await fetchEventPage('northern-century/ottawa')
+  if (!event) return null
+  const day = event.event_date && new Date(`${event.event_date}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' })
+  return (
+    <a className={styles.invite} href={`/${event.slug}`}>
+      <strong><Headline text={event.name} /></strong>
+      <span>{[event.city, day].filter(Boolean).join(', ')}</span>
+      <b>Request your invitation</b>
+    </a>
+  )
+}
+
+/** The Next West panel, under the cover. The Northern Century uses the line under the masthead instead. */
 export function EventFeature() {
-  if (!north && !NEXT_WEST_OPEN) return null
-  const href = north ? '/northern-century' : nextWest
+  if (!NEXT_WEST_OPEN) return null
   return (
     <section id="events" className={styles.event} aria-label="CityAge Events">
-      <a href={href}>
+      <a href={nextWest}>
         <div>
-          <span className={styles.label}><Compass/> CityAge Events <i>/</i> {north ? 'Ottawa' : 'Vancouver'}</span>
-          <h2>{north ? <>The Northern <em>Century</em></> : <>The Next <em>West</em></>}</h2>
-          <p>{north ? 'Who will build, finance and govern the next generation of northern infrastructure?' : 'Vancouver, January 2027. A half-day. Four rooms in one.'}</p>
-          <span className={styles.action}>{north ? 'Explore the programme' : 'Apply for an invitation'}</span>
+          <span className={styles.label}><Compass/> CityAge Events <i>/</i> Vancouver</span>
+          <h2>The Next <em>West</em></h2>
+          <p>Vancouver, January 2027. A half-day. Four rooms in one.</p>
+          <span className={styles.action}>Apply for an invitation</span>
         </div>
         <div className={styles.landscape}>
-          <StoryImage src={north ? '/northern-century-earth.jpg' : '/vancouver-banner.jpg'} alt={north ? 'The Arctic seen from orbit' : 'Vancouver'} sizes="(max-width: 759px) 100vw, 56vw" />
+          <StoryImage src="/vancouver-banner.jpg" alt="Vancouver" sizes="(max-width: 759px) 100vw, 56vw" />
         </div>
       </a>
     </section>

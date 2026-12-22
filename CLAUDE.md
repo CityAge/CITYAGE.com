@@ -20,6 +20,7 @@ cityage.com is a fully database-driven site: Supabase (Postgres) holds the conte
 - No house banner under the masthead yet: that is the next step, held by Miro.
 - Day and night: the homepage opens black, with a "Light mode" switch in its menu; article pages open light (cream), with a night-mode button (top right) and A−/A+ text size, for now (Miro, 20 Dec 2026). Each reader's choice is remembered in their browser.
 - Homepage order (Miro, 21 Dec 2026): cover, next event (only while one is open), The CityAge Stage speaker faces, The Briefing, cartoon. On phones every cover story comes before the faces. The faces load from Supabase and link to /people.
+- The Northern Century is announced on the homepage by one line of words under the masthead, nothing else: no picture banner, no Earth panel (Miro, 21 Dec 2026). It appears when the event page opens (`NORTHERN_CENTURY_OPEN`).
 - The cover's right column shows a small byline in capitals under each headline (`front_page.byline`).
 - Studio page stays as it is (dark page, Plato line, logo wall, film grid).
 - Purpose page copy stays as it is, with its row of four numbers (100+ forums, 50 cities, 1,000+ speakers, 18,000 in the network).

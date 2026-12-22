@@ -2,7 +2,7 @@ import { CartoonFeature } from '@/components/retrofuture/cartoon'
 import type { Metadata } from 'next'
 import { DoorSpeakersStrip } from '@/components/door-speakers-strip'
 import { MagazineFooter } from '@/components/magazine-footer'
-import { Briefing, Contents, Cover, EventFeature } from '@/components/retrofuture/edition'
+import { Briefing, Contents, Cover, EventFeature, EventLine } from '@/components/retrofuture/edition'
 import { FrontPage } from '@/components/retrofuture/navigation'
 import styles from '@/components/retrofuture/home.module.css'
 import { fetchWellStories } from '@/lib/magazine'
@@ -35,6 +35,7 @@ export default async function Home() {
   return (
     <FrontPage menu={<Contents />}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_LD) }} />
+      <EventLine />
       <main id="cover" className={styles.wrap}>
         <Cover cover={cover} />
         <EventFeature />
