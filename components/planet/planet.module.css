@@ -27,9 +27,9 @@
 .art img { transition: transform .5s ease; }
 .card a:hover .art img { transform: scale(1.015); }
 
-.orbit { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr .1fr 1fr; align-items: end; row-gap: 20px; }
+.orbit { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr .1fr 1fr; align-items: start; row-gap: 20px; }
 .orbit > .where { grid-column: 1/-1; justify-content: center; }
-.orbit > article:last-child { grid-column: 3; margin-bottom: clamp(-90px,-5vw,-30px); }
+.orbit > article:last-child { grid-column: 3; margin-top: clamp(20px,4vw,64px); }
 .orbit h3 { font-size: clamp(25px,2.3vw,34px); }
 .horizon { position: relative; aspect-ratio: 1672/616; margin-top: clamp(10px,3vw,40px); }
 .horizon::after { content: ''; position: absolute; inset: 55% 0 -1px; background: linear-gradient(transparent, #060b10); }
