@@ -38,7 +38,6 @@ export default async function Home() {
       <EventLine />
       <main id="cover" className={styles.wrap}>
         <Cover cover={cover} />
-        <EventFeature />
         <section className={styles.stage} id="speakers" aria-labelledby="stage">
           <div className={styles.line}>
             <h2 id="stage">The CityAge Stage</h2>
@@ -46,6 +45,7 @@ export default async function Home() {
           </div>
           {reel.length > 0 && <DoorSpeakersStrip top={reel.slice(0, middle)} bottom={reel.slice(middle)} />}
         </section>
+        <EventFeature />
         <Briefing stories={stories} exclude={coverHrefs(cover)} />
         <CartoonFeature />
       </main>
