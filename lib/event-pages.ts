@@ -7,7 +7,8 @@ import { storyHref, type SectionStory } from '@/lib/magazine'
  * Speaker slots come from `event_speakers`, joined to `speakers` once confirmed.
  * The news feed is the newest published stories whose `franchise` matches the page's.
  */
-export type EventTheme = { title: string; text: string }
+/** On a campaign hub a theme can also list `northern_projects` by slug. */
+export type EventTheme = { title: string; text: string; projects?: string[] }
 /** A session with an `image` is shown as an illustrated card; one without is a slim line. */
 export type EventSession = { time: string; title: string; note?: string; image?: string; alt?: string }
 
@@ -81,4 +82,11 @@ export async function fetchFranchiseFeed(franchise: string | null, limit = 4): P
       `&status=eq.published&franchise=eq.${encodeURIComponent(franchise)}&order=published_at.desc&limit=${limit}`,
   )
   return rows.filter(row => row.id && row.headline).map(row => ({ ...row, href: storyHref(row) }))
+}
+
+export type NorthernProject = { slug: string; name: string; place: string | null; status: string | null; summary: string | null; source_url: string | null; story_url: string | null }
+
+/** The published projects behind Northern Pulse, also used on The Northern Century hub. */
+export async function fetchNorthernProjects(): Promise<NorthernProject[]> {
+  return readTable<NorthernProject>('northern_projects', 'select=slug,name,place,status,summary,source_url,story_url&published=is.true')
 }

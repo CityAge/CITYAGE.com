@@ -38,6 +38,12 @@ cityage.com is a fully database-driven site: Supabase (Postgres) holds the conte
 - Look: the CityAge masthead, the Earth from edge to edge (a still picture, no lines or labels on it; Miro turned down a turning Earth, 21 Dec 2026), four house illustrations, and the request form as a cream invitation card.
 - It is the pattern for future event pages.
 
+## The Northern Century hub (Miro, 22 Dec 2026)
+
+- `/northern-century` is the campaign's front page: building, protecting and investing in the democratic North. The Ottawa event is one part of it, on its own unchanged page. Private until Miro opens it.
+- Words and the three pillars (Build, Protect, Invest) come from the `event_pages` row `northern-century`; each pillar lists `northern_projects` by slug. Stories are `magazine` rows with the franchise `northern-century`.
+- Same look as the event page. The opening is the engraved arc of the Earth with the name standing on the horizon.
+
 # Northern Pulse
 
 The product is one motion: a slowly rotating globe opening on Canada and Europe; click a dot, fly down to the real place with satellite imagery, read the card, come back up. Everything else on /pulse is furniture and must never get in the way of that motion.

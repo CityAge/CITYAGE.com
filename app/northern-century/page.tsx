@@ -1,201 +1,205 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import Image from '@/components/site-image'
-import { MagazineHeader } from '@/components/magazine-header'
+import { LOGO_WHITE } from '@/components/magazine-header-chrome'
 import { MagazineFooter } from '@/components/magazine-footer'
-import { DoorSpeakersStrip } from '@/components/door-speakers-strip'
-import { fetchNorthernCenturyFaces } from '@/lib/speakers'
-import { PulseLazy } from '@/components/pulse/pulse-lazy'
-import { NoteForm } from '@/components/note-form'
+import home from '@/components/retrofuture/home.module.css'
+import { Headline } from '@/components/retrofuture/headline'
+import { fetchEventPage, fetchFranchiseFeed, fetchNorthernProjects, type FeedStory, type NorthernProject } from '@/lib/event-pages'
+import { JoinForm } from './join-form'
+import s from './ottawa/event.module.css'
+import h from './hub.module.css'
 
-export const revalidate = 3600
+/**
+ * The Northern Century hub: the campaign's front page, with the Ottawa event as one part of it.
+ * Words and the three pillars come from the `event_pages` row (slug northern-century), stories from
+ * `magazine` (same franchise), projects from `northern_projects`. Only the layout is code.
+ */
+const SLUG = 'northern-century'
+const EVENT = 'northern-century/ottawa'
+export const revalidate = 60
 
-/** Replace with the Beehiiv publication link when the newsletter exists. */
-const SUBSCRIBE_HREF = '/subscribe'
-
-const THESIS = [
-  'Laurier said the twentieth century would belong to Canada. He was early. The twenty-first belongs to the North — the countries that share the pole, the North Atlantic, the minerals, the shipping lanes and the satellites, and the same adversaries across the ice.',
-  'The Northern Century is a network of the leaders shaping it, the intelligence they need, and the rooms where they meet. Ottawa first. Then Washington.',
-] as const
-
-const ROOMS = [
-  { city: 'Ottawa', when: 'May 31, 2027', note: 'Invitation only', href: '/northern-century/ottawa' },
-  { city: 'Washington', when: 'To follow', note: null, href: '#invite' },
-] as const
+const plain = (text: string | null | undefined) => (text ?? '').replace(/\*/g, '')
+const shortDate = (iso: string | null) =>
+  iso ? new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : ''
+const status = (value: string | null) => (value ?? '').replace(/_/g, ' ')
 
 export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: 'The Northern Century — CityAge',
-    description: THESIS[0].split('. ')[0] + '.',
-  }
+  const page = await fetchEventPage(SLUG)
+  const title = `${plain(page?.name) || 'The Northern Century'} | CityAge`
+  return { title, description: plain(page?.subtitle), alternates: { canonical: `/${SLUG}` }, openGraph: { title, images: ['/northern-century-ottawa-hero.jpg'] } }
 }
 
-function Band({
-  title,
-  children,
-  className = '',
-}: {
-  title: string
-  children: React.ReactNode
-  className?: string
-}) {
-  return (
-    <section className={`border-t border-black/10 py-16 md:py-24 ${className}`}>
-      <div className="max-w-[1100px] mx-auto px-6 md:px-12">
-        <h2 className="type-section tracking-tight text-black mb-8 md:mb-10">
-          {title}
-        </h2>
-        {children}
-      </div>
-    </section>
-  )
+const storyArt = (story: FeedStory) => story.art_url ?? story.image_url
+const storyDeck = (story: FeedStory) => {
+  const deck = story.deck?.trim()
+  return deck && deck.length <= 200 ? deck : story.summary?.trim() || deck
 }
 
-export default async function NorthernCenturyPage() {
-  const members = await fetchNorthernCenturyFaces()
-  const mid = Math.ceil(members.length / 2)
+export default async function NorthernCentury() {
+  const page = await fetchEventPage(SLUG)
+  if (!page) notFound()
+  const [event, stories, projects] = await Promise.all([fetchEventPage(EVENT), fetchFranchiseFeed(page.franchise, 5), fetchNorthernProjects()])
+  const [lead, ...rest] = stories
+  const bySlug = new Map(projects.map(project => [project.slug, project]))
+  const day = event?.event_date && new Date(`${event.event_date}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' })
+  const when = [event?.city, day].filter(Boolean).join(', ')
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F9F7]">
-      <MagazineHeader />
-
-      <main className="flex-grow">
-        {/* 1. PLATE — full bleed, the Earth fills it, copy sits bottom-left */}
-        <section
-          className="ca-photo relative w-full h-[80vh] min-h-[480px] overflow-hidden bg-black"
-          style={{ position: 'relative', overflow: 'hidden' }}
-        >
-          <Image
-            src="/northern-century-earth.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            priority
-            className="object-cover object-top"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/15" />
-          <div className="absolute inset-0 flex items-end">
-            <div className="w-full max-w-[1100px] mx-auto px-6 md:px-12 pb-10 md:pb-16">
-              <span className="type-kicker block mb-3 md:mb-4">
-                A CityAge campaign
-              </span>
-              <h1 className="font-serif font-medium text-[1.7rem] md:text-[2.9rem] leading-[1.02] tracking-tight text-white m-0">
-                The Northern Century.
-              </h1>
-              <p className="type-deck text-white/85 mt-3 md:mt-4 m-0">
-                The twenty-first century belongs to the North.
-              </p>
-            </div>
+    <div className={home.page}>
+      <div className={s.page}>
+        <div className={home.dock}>
+          <nav className={`${home.bar} ${s.bar}`} aria-label="Main">
+            <Link href="/"><span className={s.back} aria-hidden="true">⟵</span>Front page</Link>
+            <a className={home.subscribe} href="#join">Join the list</a>
+          </nav>
+        </div>
+        <header className={`${home.mast} ${s.mast}`}>
+          <div className={home.mark}>
+            <Link href="/" aria-label="CityAge home"><Image src={LOGO_WHITE} alt="CityAge" width={517} height={119} unoptimized loading="eager" /></Link>
           </div>
-        </section>
+          <p>Intelligence for The Urban Planet</p>
+        </header>
 
-        {/* 2. THESIS — black band, cream text, gold rule under the h1 above */}
-        <section className="bg-black text-[#F9F9F7] py-16 md:py-24">
-          <div className="max-w-[1100px] mx-auto px-6 md:px-12">
-            <div className="max-w-[760px]">
-              <div className="w-12 h-[2px] bg-[#C5A059] mb-10 md:mb-12" aria-hidden="true" />
-              <p className="type-body text-[#F9F9F7] mb-8">
-                {THESIS[0]}
-              </p>
-              <p className="type-body text-[#F9F9F7]/75">
-                {THESIS[1]}
-              </p>
-            </div>
+        <main>
+          <h1 className={h.srOnly}>{plain(page.name)}</h1>
+          <div className={h.arc}>
+            <picture>
+              <source media="(max-width: 720px)" srcSet="/northern-century-arc-phone.webp" width={500} height={330} />
+              { }
+              <img src="/northern-century-arc.webp" alt="The curve of the Earth over the Arctic, from Canada’s islands and Greenland to Norway, with the sun on the horizon" width={1344} height={420} fetchPriority="high" />
+            </picture>
+            <svg className={h.wide} viewBox="0 0 1344 420" fontFamily="Newsreader, Georgia, serif">
+              <defs>
+                <path id="nc-title" d="M56.3,316.2 A1162,1162 0 0 1 1287.7,316.2" />
+                <path id="nc-date" d="M56.3,316.2 A1162,1162 0 0 1 1287.7,316.2" />
+              </defs>
+              <text aria-hidden="true" fontSize="84" fontWeight="460" letterSpacing="-1.6" fill="#fcfbf7" textAnchor="middle">
+                <textPath href="#nc-title" startOffset="50%"><Headline2 text={page.name} /></textPath>
+              </text>
+              {event && <>
+                <text aria-hidden="true" fontSize="13" fontWeight="600" letterSpacing="1.4" fill="#a5e6f6" textAnchor="middle" fontFamily="'CityAge Space', Arial, sans-serif">
+                  <textPath href="#nc-date" startOffset="12.5%">{when.toUpperCase()}</textPath>
+                </text>
+                <a className={h.sun} href={`/${EVENT}#request`} aria-label="Request your invitation to the Ottawa event">
+                  <circle cx="1165.5" cy="217.1" r="62" fill="transparent" />
+                  <text fontSize="13" fontWeight="700" letterSpacing=".7" fill="#0b0b0a" textAnchor="middle" fontFamily="'CityAge Space', Arial, sans-serif">
+                    <tspan x="1165.5" y="199">REQUEST</tspan><tspan x="1165.5" y="215">YOUR</tspan><tspan x="1165.5" y="231">INVITATION</tspan>
+                  </text>
+                </a>
+              </>}
+            </svg>
+            <svg className={h.phone} viewBox="0 0 500 330" fontFamily="Newsreader, Georgia, serif" aria-hidden="true">
+              <text fontSize="76" fontWeight="450" letterSpacing="-2.6" fill="#fcfbf7" textAnchor="middle">
+                <tspan x="250" y="70">The Northern</tspan><tspan x="250" y="140" fontStyle="italic">Century</tspan>
+              </text>
+            </svg>
           </div>
-        </section>
 
-        {/* 3. MAP */}
-        <Band title="The North, from above.">
-          <div className="h-[640px] max-md:h-[480px] bg-black">
-            <PulseLazy mode="embed" />
-          </div>
-        </Band>
-
-        {/* 4. MEMBERS */}
-        <section className="border-t border-black/10 py-16 md:py-24">
-          <div className="max-w-[1100px] mx-auto px-6 md:px-12">
-            <h2 className="type-section tracking-tight text-black mb-8 md:mb-10">
-              The people shaping the North.
-            </h2>
-          </div>
-          <div style={{ minHeight: 136, background: '#120f0b' }}>
-            <DoorSpeakersStrip top={members.slice(0, mid)} bottom={members.slice(mid)} />
-          </div>
-          <div className="max-w-[1100px] mx-auto px-6 md:px-12">
-            <p className="type-deck text-black/75 mt-8">
-              A network of five hundred. Founding members first.
-            </p>
-          </div>
-        </section>
-
-        {/* 5. THE BRIEF */}
-        <Band title="Intelligence that matters, north of sixty.">
-          <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-16 items-center">
-            <p className="type-body text-black max-w-[640px]">
-              Stories, reports and calls, from the magazine and from the network. A newsletter of
-              its own is coming.
-            </p>
-            <Link
-              href={SUBSCRIBE_HREF}
-              className="inline-block bg-[#C5A059] text-black px-8 py-2.5 text-[11px] font-black tracking-[0.15em] uppercase hover:bg-black hover:text-[#C5A059] transition-colors justify-self-start md:justify-self-end"
-            >
-              Subscribe
-            </Link>
-          </div>
-        </Band>
-
-        {/* 6. THE CALLS */}
-        <Band title="Calls we're making.">
-          <p className="type-deck text-black/75 mb-8">
-            Falsifiable, dated, kept score. First calls this autumn.
-          </p>
-          <ol aria-label="Calls" className="border-t border-black/15 min-h-[120px]" />
-        </Band>
-
-        {/* 7. THE ROOMS */}
-        <Band title="The rooms.">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
-            {ROOMS.map((room) => (
-              <Link key={room.city} href={room.href} className="block group border-t border-black/10 pt-6">
-                <span className="type-kicker">
-                  {room.when}
-                </span>
-                <h3 className="type-rail-h tracking-normal mt-2 group-hover:text-[#1A365D] transition-colors">
-                  {room.city}
-                </h3>
-                <div className="type-meta mt-4">
-                  {[room.city, room.when, room.note].filter(Boolean).join(' · ')}
-                </div>
-              </Link>
-            ))}
-          </div>
-        </Band>
-
-        {/* 7b. THE INVITATION */}
-        <Band title="Apply for an invitation.">
-          <section id="invite">
-            <p className="type-body text-black mb-6 max-w-[640px]">
-              Seats are limited and the room is curated. Tell us who you are and which room you belong in.
-            </p>
-            <div className="border border-black/20 bg-[#F9F9F7] px-5 py-8 md:px-8 md:py-10 max-w-[720px]">
-              <NoteForm source="northern-century" subject="The Northern Century" tone="light" />
-            </div>
+          <section className={h.promise} aria-label="The campaign">
+            {page.subtitle && <p><Headline text={page.subtitle} /></p>}
+            {page.intro && <p>{page.intro}</p>}
           </section>
-        </Band>
 
-        {/* 8. CONVENERS */}
-        <Band title="Conveners." className="pb-24 md:pb-36">
-          <div
-            aria-label="Conveners"
-            className="grid grid-cols-[repeat(auto-fill,minmax(110px,1fr))] gap-3 min-h-[132px]"
-          />
-          <p className="font-mono text-[11px] tracking-[0.2em] uppercase text-black/40 mt-6">
-            Announced this autumn.
-          </p>
-        </Band>
-      </main>
+          <div className={s.wrap}>
+            {lead && (
+              <section className={s.band} aria-labelledby="latest">
+                <div className={s.head}><h2 id="latest">Latest from <em>the North</em></h2></div>
+                <article className={h.lead}>
+                  <a href={lead.href}>
+                    {storyArt(lead) && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={storyArt(lead)!} alt={lead.art_url ? lead.art_alt ?? '' : ''} style={lead.art_position ? { objectPosition: lead.art_position } : undefined} />
+                    )}
+                    <div>
+                      <p className={h.meta}>{shortDate(lead.published_at)} · {lead.vertical}</p>
+                      <h3>{lead.display_headline || lead.headline}</h3>
+                      {storyDeck(lead) && <p className={h.deck}>{storyDeck(lead)}</p>}
+                      {lead.author && <p className={h.author}>{lead.author}</p>}
+                    </div>
+                  </a>
+                </article>
+                {rest.length > 0 && (
+                  <div className={`${s.feed} ${h.rest} ${rest.length < 3 ? s.few : ''}`}>
+                    {rest.map(story => (
+                      <article key={story.id}>
+                        <a href={story.href}>
+                          {storyArt(story)
+                            // eslint-disable-next-line @next/next/no-img-element
+                            ? <img className={s.thumb} src={storyArt(story)!} alt={story.art_url ? story.art_alt ?? '' : ''} loading="lazy" style={story.art_position ? { objectPosition: story.art_position } : undefined} />
+                            : <span className={s.thumb} />}
+                          <p className={s.feedMeta}>{shortDate(story.published_at)} · {story.vertical}</p>
+                          <h3>{story.display_headline || story.headline}</h3>
+                          {storyDeck(story) && <p className={s.feedDeck}>{storyDeck(story)}</p>}
+                          {story.author && <p className={s.byline}>{story.author}</p>}
+                        </a>
+                      </article>
+                    ))}
+                  </div>
+                )}
+              </section>
+            )}
 
+            {page.themes.length > 0 && (
+              <section className={s.band} aria-label={page.themes.map(theme => theme.title).join(', ')}>
+                <div className={h.pillars}>
+                  {page.themes.map(theme => (
+                    <section key={theme.title}>
+                      <h2>{theme.title}</h2>
+                      <p>{theme.text}</p>
+                      <ul>
+                        {(theme.projects ?? []).map(slug => bySlug.get(slug)).filter((p): p is NorthernProject => Boolean(p)).map(project => (
+                          <li key={project.slug}>
+                            <a href={project.story_url || project.source_url || undefined}>
+                              <p className={h.meta}>{[project.place?.trim(), status(project.status)].filter(Boolean).join(' · ')}</p>
+                              <h3>{project.name}</h3>
+                              <p>{project.summary}</p>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {event && (
+              <section className={s.band} aria-labelledby="room">
+                <div className={h.room}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {event.hero_image && <img src={event.hero_image} alt={event.hero_alt ?? ''} loading="lazy" />}
+                  <div>
+                    <p className={s.label}>The room</p>
+                    <h2 id="room">{when}</h2>
+                    <p className={h.text}>{[event.venue && `${event.venue}.`, plain(event.subtitle)].filter(Boolean).join(' ')}</p>
+                    <Link className={s.button} href={`/${EVENT}`}>See the event</Link>
+                  </div>
+                </div>
+              </section>
+            )}
+
+            <section className={s.band} id="join" aria-labelledby="join-heading">
+              <div className={s.card}>
+                <div className={h.list}>
+                  <div>
+                    <h2 id="join-heading"><Headline text={page.request_heading ?? 'Follow *the North*'} /></h2>
+                    {page.request_text && <p>{page.request_text}</p>}
+                  </div>
+                  <JoinForm />
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
       <MagazineFooter />
     </div>
   )
+}
+
+/** The same *italic* rule as Headline, for words set inside an SVG. */
+function Headline2({ text }: { text: string }) {
+  return <>{text.split(/(\*[^*]+\*)/).map((part, i) => part.startsWith('*') ? <tspan key={i} fontStyle="italic">{part.slice(1, -1)}</tspan> : part)}</>
 }

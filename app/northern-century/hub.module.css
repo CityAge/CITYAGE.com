@@ -1,0 +1,60 @@
+/* The Northern Century hub. Type, colours, cards and the news grid come from the event page's own styles. */
+.arc { position: relative; margin-top: clamp(-14px, -1vw, 0px); }
+.arc picture, .arc img { display: block; width: 100%; height: auto; }
+.arc svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.arc .phone { display: none; }
+.sun text { transition: opacity .15s; }
+.sun:hover text { opacity: .65; }
+.sun:focus-visible circle { stroke: #a5e6f6; stroke-width: 3; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.promise { text-align: center; padding: 0 clamp(18px, 2.65vw, 46px) clamp(40px, 4.4vw, 64px); }
+.promise p:first-child { font-size: clamp(27px, 3vw, 44px); line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
+.promise p + p { font-size: clamp(18px, 1.4vw, 20px); line-height: 1.5; color: var(--detail); margin: 18px auto 0; max-width: 58ch; }
+.join { margin-top: 26px; }
+
+/* The lead story: picture beside words */
+.lead a { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(26px, 4vw, 60px); align-items: center; text-decoration: none; }
+.lead img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.lead h3 { font-size: clamp(36px, 4.4vw, 64px); line-height: 1; letter-spacing: -.04em; margin-top: 16px; }
+.lead a:hover h3 { text-decoration: underline; text-underline-offset: .1em; text-decoration-thickness: 2px; }
+.lead .deck { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; color: var(--detail); margin-top: 18px; }
+.meta { font: 500 11px/1.3 var(--grotesk); letter-spacing: .14em; text-transform: uppercase; color: var(--sky); }
+.author { font: 600 12px/1.3 var(--grotesk); letter-spacing: .12em; text-transform: uppercase; margin-top: 18px !important; }
+.rest { margin-top: 48px; }
+
+/* Build, Protect, Invest */
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 -26px; }
+.pillars > section { padding: 0 26px; }
+.pillars > section + section { border-left: 1px solid var(--rule); }
+.pillars h2 { font-size: clamp(38px, 4vw, 58px); line-height: 1; letter-spacing: -.04em; font-style: italic; }
+.pillars > section > p { color: var(--detail); font-size: 18px; line-height: 1.4; margin-top: 12px; min-height: 2.8em; }
+.pillars ul { list-style: none; margin: 24px 0 0; padding: 0; }
+.pillars li { border-top: 1px solid var(--rule); padding: 18px 0 20px; }
+.pillars li a { text-decoration: none; display: block; }
+.pillars li a:hover h3 { text-decoration: underline; text-underline-offset: .14em; }
+.pillars h3 { font-size: 23px; line-height: 1.15; margin-top: 8px; }
+.pillars li p:last-child { font-size: 15.5px; line-height: 1.5; color: var(--detail); margin-top: 8px; }
+
+/* The Ottawa room */
+.room { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 76px); align-items: center; }
+.room img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.room h2 { font-size: clamp(42px, 5vw, 74px); line-height: .98; letter-spacing: -.045em; margin-top: 16px; }
+.room .text { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; color: var(--detail); margin: 20px 0 28px; }
+
+.list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px clamp(32px, 5vw, 72px); align-items: center; padding: clamp(28px, 4vw, 56px) clamp(16px, 4vw, 52px); }
+.list h2 { font-size: clamp(38px, 4.4vw, 62px); line-height: 1; letter-spacing: -.04em; }
+.list h2 + p { font-size: 18px; line-height: 1.5; color: var(--detail); margin-top: 16px; }
+.small { font-size: 14px; line-height: 1.45; color: var(--detail); }
+
+@media (max-width: 900px) {
+  .pillars { grid-template-columns: minmax(0, 1fr); margin: 0; row-gap: 52px; }
+  .pillars > section { padding: 0; }
+  .pillars > section + section { border-left: 0; }
+  .pillars > section > p { min-height: 0; }
+}
+@media (max-width: 720px) {
+  .arc .wide { display: none; }
+  .arc .phone { display: block; }
+  .lead a, .room, .list { grid-template-columns: minmax(0, 1fr); }
+  .rest { margin-top: 28px; }
+}
