@@ -86,7 +86,7 @@ function Tail({ text }: { text: string }) {
 }
 
 /** The event the homepage invites people to. Null until the event page is open; previews always show it. */
-async function openEvent() {
+export async function openEvent() {
   if (!north && process.env.VERCEL_ENV !== 'preview') return null
   return fetchEventPage('northern-century/ottawa')
 }
