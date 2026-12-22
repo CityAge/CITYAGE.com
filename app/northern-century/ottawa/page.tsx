@@ -12,6 +12,8 @@ import s from './event.module.css'
  * and the newest stories tagged with the page's franchise. Only the layout is code.
  */
 const SLUG = 'northern-century/ottawa'
+/** The speakers section stays hidden until this many people are confirmed (Miro, 21 Dec 2026). */
+const MIN_SPEAKERS = 3
 export const revalidate = 60
 
 const plain = (text: string | null | undefined) => (text ?? '').replace(/\*/g, '')
@@ -60,6 +62,7 @@ export default async function NorthernCenturyOttawa() {
   if (!page) notFound()
   const [slots, feed] = await Promise.all([fetchSpeakerSlots(page.id), fetchFranchiseFeed(page.franchise)])
   const date = longDate(page.event_date)
+  const confirmed = slots.filter(slot => slot.confirmed && slot.speaker)
 
   return (
     <div className={s.page}>
@@ -95,7 +98,7 @@ export default async function NorthernCenturyOttawa() {
           )}
 
           <dl className={s.details}>
-            {date && <div><dt>Date</dt><dd>{date}{hours(page) && ` · ${hours(page)}`}</dd></div>}
+            {date && <div><dt>Date</dt><dd>{date}{hours(page) && <> · <span className={s.hours}>{hours(page)}</span></>}</dd></div>}
             {page.venue && <div><dt>Venue</dt><dd>{page.venue}</dd></div>}
             {page.city && <div><dt>City</dt><dd>{page.city}</dd></div>}
             {page.attendance && <div><dt>Attendance</dt><dd>{page.attendance}</dd></div>}
@@ -124,7 +127,7 @@ export default async function NorthernCenturyOttawa() {
               <div className={s.head}>
                 <h2 id="latest">Latest from <em>the North</em></h2>
               </div>
-              <div className={s.feed}>
+              <div className={feed.length < 3 ? `${s.feed} ${s.few}` : s.feed}>
                 {feed.map(story => {
                   const art = story.art_url ?? story.image_url
                   const fullDeck = story.deck?.trim()
@@ -149,14 +152,14 @@ export default async function NorthernCenturyOttawa() {
             </section>
           )}
 
-          {slots.length > 0 && (
+          {confirmed.length >= MIN_SPEAKERS && (
             <section className={s.band} aria-labelledby="speakers">
               <div className={s.head}>
                 <h2 id="speakers">Who’s building <em>the North</em></h2>
                 {page.speakers_note && <span className={s.quiet}>{page.speakers_note}</span>}
               </div>
               <ul className={s.speakers}>
-                {slots.map(slot => {
+                {confirmed.map(slot => {
                   const person = slot.confirmed ? slot.speaker : null
                   return (
                     <li key={slot.id}>
