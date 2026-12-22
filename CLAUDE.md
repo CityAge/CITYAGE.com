@@ -29,6 +29,14 @@ cityage.com is a fully database-driven site: Supabase (Postgres) holds the conte
 - Interviews are Two Per Cent, in the house Q&A format: kicker line SECTION | TWO PER CENT | date | read time; headline; the interview intro as the deck; the dateline line "City, date. As spoken." in italic at the top of the body; one pull quote (a `> ` line) as the single bold move; bold-only lines are the questions, roman paragraphs the answers; no name labels. The subject's words are never changed.
 - Postal Code Editions: one place, one letter a week. 78521 (Starbase) is the first, at /78521; X0A (Eastern Arctic) and K1 (Ottawa) follow, all from the 78521 template.
 
+## The Northern Century, Ottawa event page (Miro, 21 Dec 2026)
+
+- The event is called The Northern Century (not The Data Effect). May 31, 2027, the Rideau Club, by invitation and ticketed.
+- The page is `/northern-century/ottawa`, private until Miro opens it. All its words come from the `event_pages` row: `host_name` and `host_note` are Miro's welcome; a `programme` session with an `image` shows as an illustrated card, one without as a slim line.
+- The speakers section stays hidden until three people are confirmed in `event_speakers`.
+- Look: the CityAge masthead, the Earth from edge to edge, four house illustrations, and the request form as a cream invitation card.
+- It is the pattern for future event pages.
+
 # Northern Pulse
 
 The product is one motion: a slowly rotating globe opening on Canada and Europe; click a dot, fly down to the real place with satellite imagery, read the card, come back up. Everything else on /pulse is furniture and must never get in the way of that motion.
