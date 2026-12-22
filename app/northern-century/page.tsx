@@ -140,11 +140,9 @@ export default async function NorthernCentury() {
 
           {people.length > 0 && (
             <section className={h.people} aria-labelledby="people">
-              <h2 className={h.title} id="people">They have spoken at CityAge</h2>
+              <h2 className={h.title} id="people">The network</h2>
               <ul>
-                {people.map(({ id, speaker }) => (
-                  <li key={id}><strong>{speaker!.name}</strong><small>{[speaker!.title, speaker!.organisation !== 'Independent' && speaker!.organisation].filter(Boolean).join(', ')}</small></li>
-                ))}
+                {people.map(person => <li key={person.id}><strong>{person.headline}</strong>{person.line && <small>{person.line}</small>}</li>)}
               </ul>
             </section>
           )}

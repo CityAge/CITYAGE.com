@@ -12,7 +12,6 @@ export type NorthernItem = {
   happened_on: string | null
   closes_on: string | null
   value_text: string | null
-  speaker: { name: string; title: string | null; organisation: string | null } | null
 }
 
 /** Today's date in Yellowknife, so a tender drops off after its closing day in the North. */
@@ -21,7 +20,7 @@ export const northernToday = () => new Date().toLocaleDateString('en-CA', { time
 export async function fetchNorthernFront() {
   const rows = await readTable<NorthernItem>(
     'northern_items',
-    'select=id,slot,pillar,headline,line,source_name,source_url,happened_on,closes_on,value_text,speaker:speakers(name,title,organisation)&published=is.true&order=position.asc,created_at.desc',
+    'select=id,slot,pillar,headline,line,source_name,source_url,happened_on,closes_on,value_text&published=is.true&order=position.asc,created_at.desc',
   )
   const today = northernToday()
   const slot = (name: NorthernItem['slot']) => rows.filter(row => row.slot === name)
@@ -32,6 +31,6 @@ export async function fetchNorthernFront() {
     pulse: slot('pulse').sort((a, b) => (b.happened_on ?? '').localeCompare(a.happened_on ?? '')).slice(0, 8),
     tenders: slot('tender').filter(row => row.closes_on && row.closes_on >= today).sort((a, b) => a.closes_on!.localeCompare(b.closes_on!)).slice(0, 8),
     next: slot('next').slice(0, 4),
-    people: slot('person').filter(row => row.speaker).slice(0, 6),
+    people: slot('person').filter(row => row.headline).slice(0, 12),
   }
 }
