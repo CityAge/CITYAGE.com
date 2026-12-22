@@ -48,7 +48,7 @@
 .room .button:hover { opacity: .8; }
 
 .people { border-top: 1px solid var(--ink); padding: 22px 0 34px; }
-.people ul { list-style: none; margin: 0; padding: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px 24px; }
+.people ul { list-style: none; margin: 0; padding: 18px 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px 24px; }
 .people h2 { border: 0; padding: 0; }
 .people strong { display: block; font-weight: 460; font-size: 20px; line-height: 1.15; }
 .people small { display: block; font-size: 15px; line-height: 1.35; color: var(--detail); margin-top: 5px; }
@@ -60,7 +60,7 @@
 .foot nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 .foot a:hover { text-decoration: underline; }
 
-@media (max-width: 1050px) { .people ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1200px) { .people ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
   .cols { display: flex; flex-direction: column; }
   .cols > * { padding: 18px 0 14px !important; }
