@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 import nodemailer from 'nodemailer'
+import { createHash } from 'node:crypto'
+import { fetchEventPage } from '@/lib/event-pages'
 import { supabaseEnv } from '@/lib/supabase/env'
 
 export const runtime = 'nodejs'
@@ -13,11 +15,36 @@ export const runtime = 'nodejs'
  *    Workspace SMTP (SMTP_USER / SMTP_PASS) only if no Resend key is set. Success or
  *    failure is recorded on the row (email_sent, email_error) with the service key,
  *    and a receipt in the server log allows follow-up even without database update access.
+ * 3. An invitation request also gets a thank-you, in the words of its event_pages row
+ *    (thanks_subject, thanks_text). A blank text means no thank-you.
  */
 const TO = ['info@cityage.com', 'Adair@CityAge.com']
 // Sender for site notes. The domain must be verified in Resend.
 const FROM = process.env.CONTACT_FROM || 'CityAge <notes@cityage.com>'
 const SUBJECTS = new Set(['sponsoring', 'speaking', 'The Northern Century', 'The Next West', 'the Studio', 'press', 'contributing a story or idea', 'something else'])
+
+// Replies to the thank-you go to the inbox, not to the sending address.
+const REPLY_TO = 'info@cityage.com'
+
+/** Thanks the person who asked for an invitation. It never affects the request itself. */
+async function sendThanks(resendKey: string, slug: string, email: string, rowId: string) {
+  try {
+    const page = await fetchEventPage(slug)
+    if (!page?.thanks_text) return
+    // Resend honours this key for a day, so repeat requests from one address get one thank-you.
+    const once = createHash('sha256').update(`${slug}:${email.toLowerCase()}`).digest('hex')
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${resendKey}`, 'Idempotency-Key': `thanks-${once}` },
+      body: JSON.stringify({ from: FROM, to: [email.toLowerCase()], reply_to: REPLY_TO, subject: page.thanks_subject || page.name, text: page.thanks_text }),
+      signal: AbortSignal.timeout(10000),
+    })
+    if (res.ok) console.info('[contact] thank-you accepted', { rowId })
+    else console.error('[contact] thank-you failed', { rowId, status: res.status })
+  } catch {
+    console.error('[contact] thank-you failed', { rowId })
+  }
+}
 
 const text = (v: unknown, max = 2000) => String(v ?? '').trim().slice(0, max)
 
@@ -179,7 +206,10 @@ export async function POST(req: Request) {
   if (emailSent) console.info('[contact] notification accepted', event)
   else console.error('[contact] follow-up needed', event)
 
-  // 3. Record the outcome on the row. Needs the service key: the public key can insert but not update.
+  // 3. The thank-you, only once the request has reached us.
+  if (isInvitation && emailSent && resendKey) await sendThanks(resendKey, source, email, rowId)
+
+  // 4. Record the outcome on the row. Needs the service key: the public key can insert but not update.
   const service = process.env.SUPABASE_SERVICE_ROLE_KEY
   if (service) {
     try {

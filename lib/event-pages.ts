@@ -39,6 +39,9 @@ export type EventPage = {
   request_text: string | null
   host_name: string | null
   host_note: string | null
+  /** The automatic thank-you email to anyone who requests an invitation. Blank text = none. */
+  thanks_subject: string | null
+  thanks_text: string | null
 }
 
 export type SpeakerSlot = {
