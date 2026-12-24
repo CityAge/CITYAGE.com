@@ -14,6 +14,23 @@ export type NorthernItem = {
   value_text: string | null
 }
 
+/** Someone in the room: a `person` row. `source_url` is their LinkedIn page; the picture comes from the linked speaker row. */
+export type NorthernPerson = {
+  id: string
+  headline: string
+  line: string | null
+  source_url: string | null
+  speaker: { headshot_url: string | null } | null
+}
+
+export async function fetchNorthernPeople(): Promise<NorthernPerson[]> {
+  const rows = await readTable<NorthernPerson>(
+    'northern_items',
+    'select=id,headline,line,source_url,speaker:speakers(headshot_url)&slot=eq.person&published=is.true&headline=not.is.null&order=position.asc',
+  )
+  return rows
+}
+
 /** Today's date in Yellowknife, so a tender drops off after its closing day in the North. */
 export const northernToday = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Yellowknife' })
 

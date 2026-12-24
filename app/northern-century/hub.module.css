@@ -57,6 +57,7 @@
 .people ul { list-style: none; margin: 0; padding: 18px 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px 24px; }
 .people h2 { font-size: clamp(28px, 2.6vw, 38px); line-height: 1.05; letter-spacing: -.035em; font-weight: 440; }
 .people strong { display: block; font-weight: 460; font-size: 20px; line-height: 1.15; }
+.people strong a:hover { text-decoration: underline; text-underline-offset: .14em; }
 .people small { display: block; font-size: 15px; line-height: 1.35; color: var(--detail); margin-top: 5px; }
 .join { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(28px, 5vw, 80px); align-items: center; border-top: 1px solid var(--rule); padding: 40px 0 46px; }
 .join h2 { font-size: clamp(34px, 3.4vw, 50px); line-height: 1; letter-spacing: -.04em; }

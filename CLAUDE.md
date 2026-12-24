@@ -34,7 +34,7 @@ cityage.com is a fully database-driven site: Supabase (Postgres) holds the conte
 
 - The event is called The Northern Century (not The Data Effect). May 31, 2027, the Rideau Club, by invitation and ticketed.
 - The page is `/northern-century/ottawa`, private until Miro opens it. All its words come from the `event_pages` row: `host_name` and `host_note` are Miro's welcome; a `programme` session with an `image` shows as an illustrated card, one without as a slim line.
-- The speakers section stays hidden until three people are confirmed in `event_speakers`.
+- No speakers section and nobody is called a speaker yet (Miro, 24 Dec 2026). A moving reel of people under the event details shows the depth of the room: `northern_items` rows, slot `person`, with `source_url` as their LinkedIn page and the picture from the linked `speakers` row; a plain grey box until a picture arrives. As people confirm, they appear under their session in the agenda (`programme` session `people`, a list of `event_speakers` ids).
 - Look: the CityAge masthead, the Earth from edge to edge (a still picture, no lines or labels on it; Miro turned down a turning Earth, 21 Dec 2026), four house illustrations, and the request form as a cream invitation card.
 - It is the pattern for future event pages.
 

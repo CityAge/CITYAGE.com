@@ -8,17 +8,18 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Headline } from '@/components/retrofuture/headline'
 import { fetchEventPage, fetchFranchiseFeed, fetchSpeakerSlots, type EventPage, type EventSession, type SpeakerSlot } from '@/lib/event-pages'
+import { fetchNorthernPeople } from '@/lib/northern'
+import { PeopleReel } from './people-reel'
 import { RequestForm } from './request-form'
 import s from './event.module.css'
 
 /**
  * The Northern Century, Ottawa. Everything on this page comes from Supabase:
  * the `event_pages` row (slug northern-century/ottawa), its `event_speakers` slots,
+ * the people in the room (`northern_items`, slot person),
  * and the newest stories tagged with the page's franchise. Only the layout is code.
  */
 const SLUG = 'northern-century/ottawa'
-/** The speakers section stays hidden until this many people are confirmed (Miro, 21 Dec 2026). */
-const MIN_SPEAKERS = 3
 export const revalidate = 60
 
 const plain = (text: string | null | undefined) => (text ?? '').replace(/\*/g, '')
@@ -64,25 +65,35 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-function Face({ slot }: { slot: SpeakerSlot }) {
-  const person = slot.confirmed ? slot.speaker : null
-  const photo = person?.headshot_url || person?.photo_url
+/** Who is on, under their session: picture, name, title. Only confirmed people; an empty session just shows its topic. */
+function SessionPeople({ ids, slots }: { ids: string[] | undefined; slots: SpeakerSlot[] }) {
+  const people = (ids ?? []).flatMap(id => slots.find(slot => slot.id === id && slot.confirmed)?.speaker ?? [])
+  if (people.length === 0) return null
   return (
-    <div className={s.face}>
-      {photo
-        // eslint-disable-next-line @next/next/no-img-element
-        ? <img src={photo} alt="" loading="lazy" width={88} height={88} />
-        : <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4.2" /><path d="M3.5 21c.9-4.2 4.3-6.6 8.5-6.6s7.6 2.4 8.5 6.6z" /></svg>}
-    </div>
+    <ul className={s.onstage}>
+      {people.map(person => {
+        const photo = person.headshot_url || person.photo_url
+        const name = <strong>{person.name}</strong>
+        return (
+          <li key={person.name}>
+            <span className={s.face}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {photo && <img src={photo} alt="" loading="lazy" width={64} height={64} />}
+            </span>
+            {person.linkedin_url ? <a href={person.linkedin_url} target="_blank" rel="noopener">{name}</a> : name}
+            <small>{[person.title, person.organisation].filter(Boolean).join(', ')}</small>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
 export default async function NorthernCenturyOttawa() {
   const page = await fetchEventPage(SLUG)
   if (!page) notFound()
-  const [slots, feed] = await Promise.all([fetchSpeakerSlots(page.id), fetchFranchiseFeed(page.franchise)])
+  const [slots, feed, people] = await Promise.all([fetchSpeakerSlots(page.id), fetchFranchiseFeed(page.franchise), fetchNorthernPeople()])
   const date = longDate(page.event_date)
-  const confirmed = slots.filter(slot => slot.confirmed && slot.speaker)
 
   return (
     <div className={home.page}>
@@ -127,6 +138,8 @@ export default async function NorthernCenturyOttawa() {
             {page.attendance && <div><dt>Attendance</dt><dd>{page.attendance}</dd></div>}
           </dl>
 
+          <PeopleReel heading={page.speakers_note} people={people} />
+
           {(page.quote || page.thesis || page.intro) && (
             <section className={`${s.band} ${s.case}`}>
               {page.quote && <p className={s.quote}>“<Headline text={page.quote} />”</p>}
@@ -166,7 +179,7 @@ export default async function NorthernCenturyOttawa() {
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       {session.image && <img src={session.image} alt={session.alt ?? ''} loading="lazy" width={1200} height={800} />}
                       <time>{session.time}</time>
-                      <div><h3>{session.title}</h3>{session.note && <p>{session.note}</p>}</div>
+                      <div><h3>{session.title}</h3>{session.note && <p>{session.note}</p>}<SessionPeople ids={session.people} slots={slots} /></div>
                     </li>
                   ))}
                 </ol>
@@ -213,27 +226,6 @@ export default async function NorthernCenturyOttawa() {
                   )
                 })}
               </div>
-            </section>
-          )}
-
-          {confirmed.length >= MIN_SPEAKERS && (
-            <section className={s.band} aria-labelledby="speakers">
-              <div className={s.head}>
-                <h2 id="speakers">Who’s building <em>the North</em></h2>
-                {page.speakers_note && <span className={s.quiet}>{page.speakers_note}</span>}
-              </div>
-              <ul className={s.speakers}>
-                {confirmed.map(slot => {
-                  const person = slot.confirmed ? slot.speaker : null
-                  return (
-                    <li key={slot.id}>
-                      <Face slot={slot} />
-                      <h3>{person?.name ?? 'To be announced'}</h3>
-                      <p>{person ? [person.title, person.organisation].filter(Boolean).join(' · ') : [slot.role, slot.organisation].filter(Boolean).join(' · ')}</p>
-                    </li>
-                  )
-                })}
-              </ul>
             </section>
           )}
 

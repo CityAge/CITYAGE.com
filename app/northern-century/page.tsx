@@ -159,7 +159,7 @@ export default async function NorthernCentury() {
             <section className={h.people} aria-labelledby="people">
               <h2 id="people"><Headline text={page.speakers_note ?? 'The network'} /></h2>
               <ul>
-                {people.map(person => <li key={person.id}><strong>{person.headline}</strong>{person.line && <small>{person.line}</small>}</li>)}
+                {people.map(person => <li key={person.id}><strong>{person.source_url ? <a href={person.source_url} {...outside(person.source_url)}>{person.headline}</a> : person.headline}</strong>{person.line && <small>{person.line}</small>}</li>)}
               </ul>
             </section>
           )}
