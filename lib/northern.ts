@@ -14,19 +14,20 @@ export type NorthernItem = {
   value_text: string | null
 }
 
-/** Someone in the room: a `person` row. `source_url` is their LinkedIn page; the picture comes from the linked speaker row. */
+/** Someone in the room: a `person` row. `source_url` is their LinkedIn page, `image_url` their picture, `source_name` its credit. */
 export type NorthernPerson = {
   id: string
   headline: string
   line: string | null
   source_url: string | null
-  speaker: { headshot_url: string | null } | null
+  image_url: string | null
+  source_name: string | null
 }
 
 export async function fetchNorthernPeople(): Promise<NorthernPerson[]> {
   const rows = await readTable<NorthernPerson>(
     'northern_items',
-    'select=id,headline,line,source_url,speaker:speakers(headshot_url)&slot=eq.person&published=is.true&headline=not.is.null&order=position.asc',
+    'select=id,headline,line,source_url,image_url,source_name&slot=eq.person&published=is.true&headline=not.is.null&order=position.asc',
   )
   return rows
 }

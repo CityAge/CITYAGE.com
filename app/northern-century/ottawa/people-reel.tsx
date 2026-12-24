@@ -17,6 +17,7 @@ export function PeopleReel({ heading, people }: { heading: string | null; people
   if (people.length === 0) return null
   const loop = people.length * STEP
   const copies = Math.max(2, Math.ceil(WIDEST / loop) + 1)
+  const credits = [...new Set(people.map(person => person.image_url && person.source_name).filter(Boolean))]
   return (
     <section className={s.room} aria-labelledby="room">
       <h2 id="room"><Headline text={heading ?? 'Leaders Building *the Democratic North*'} /></h2>
@@ -24,12 +25,12 @@ export function PeopleReel({ heading, people }: { heading: string | null; people
         <ul style={{ '--loop': `${loop}px`, '--time': `${loop / PX_PER_SEC}s` } as CSSProperties}>
           {Array.from({ length: copies }, () => people).flat().map((person, i) => {
             const copy = i >= people.length
-            const photo = person.speaker?.headshot_url
+            const photo = person.image_url
             const card = (
               <>
                 <span className={s.shot}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {photo && <img src={photo} alt="" loading="lazy" width={220} height={260} />}
+                  {photo && <img src={photo} alt="" width={220} height={260} />}
                 </span>
                 <strong>{person.headline}</strong>
                 {person.line && <small>{person.line}</small>}
@@ -45,6 +46,7 @@ export function PeopleReel({ heading, people }: { heading: string | null; people
           })}
         </ul>
       </div>
+      {credits.length > 0 && <p className={s.credit}>Photos: {credits.join(', ')}</p>}
     </section>
   )
 }
