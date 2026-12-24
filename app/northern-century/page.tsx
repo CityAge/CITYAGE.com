@@ -14,6 +14,8 @@ import h from './hub.module.css'
  * headline, tender and person is a row in `northern_items`. Only the layout is code.
  */
 const SLUG = 'northern-century'
+/** The newest headlines run down the left with a line each; the rest run as headlines only, in the middle. */
+const PULSE_LEFT = 7
 const EVENT = 'northern-century/ottawa'
 export const revalidate = 60
 
@@ -63,7 +65,7 @@ export default async function NorthernCentury() {
             <section className={h.pulse} aria-labelledby="pulse">
               <h2 className={h.title} id="pulse">Pulse</h2>
               <ul className={h.list}>
-                {pulse.map(item => (
+                {pulse.slice(0, PULSE_LEFT).map(item => (
                   <li key={item.id}>
                     <a href={item.source_url ?? undefined} {...outside(item.source_url)}>
                       <p className={`${h.cap} ${h.sky}`}>{[item.happened_on && day(item.happened_on), item.pillar].filter(Boolean).join(' · ')}</p>
@@ -78,12 +80,6 @@ export default async function NorthernCentury() {
 
             <div className={h.main}>
               <div className={h.front}>
-                {note && (
-                  <aside className={h.note}>
-                    <p>{note.headline}</p>
-                    {note.source_name && <div className={h.cap}>{note.source_name}</div>}
-                  </aside>
-                )}
                 {lead && (
                   <a className={h.lead} href={lead.source_url ?? undefined}>
                     {lead.pillar && <p className={`${h.cap} ${h.sky}`}>{lead.pillar}</p>}
@@ -91,8 +87,29 @@ export default async function NorthernCentury() {
                     {lead.line && <p className={h.deck}>{lead.line}</p>}
                   </a>
                 )}
+                {note && (
+                  <aside className={h.note}>
+                    <p>{note.headline}</p>
+                    {note.source_name && <div className={h.cap}>{note.source_name}</div>}
+                  </aside>
+                )}
               </div>
               {stories.length > 0 && <section className={h.stories} aria-label="From CityAge">{stories.map(item => <Story key={item.id} item={item} />)}</section>}
+              {pulse.length > PULSE_LEFT && (
+                <section className={h.more} aria-labelledby="more">
+                  <h2 className={h.title} id="more">More from the North</h2>
+                  <ul>
+                    {pulse.slice(PULSE_LEFT).map(item => (
+                      <li key={item.id}>
+                        <a href={item.source_url ?? undefined} {...outside(item.source_url)}>
+                          <h3>{item.headline}</h3>
+                          <p className={h.via}>{[item.happened_on && day(item.happened_on), item.source_name].filter(Boolean).join(' · ')} ↗</p>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
             </div>
 
             <div className={h.right}>

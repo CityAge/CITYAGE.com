@@ -29,9 +29,9 @@
 .soon { color: var(--sun); }
 .fine { font-size: 14.5px; line-height: 1.4; color: var(--detail); margin-top: 14px !important; }
 
-.note { text-align: center; padding: 6px 0 22px; border-bottom: 1px solid var(--rule); }
+.note { text-align: center; padding: 20px 0 24px; border-top: 1px solid var(--rule); }
 .note p { font-size: clamp(21px, 1.75vw, 26px); line-height: 1.28; letter-spacing: -.015em; font-style: italic; max-width: 25em; margin: 0 auto 12px; text-wrap: balance; }
-.lead { display: block; text-align: center; padding: 26px 0 34px; }
+.lead { display: block; text-align: center; padding: 14px 0 32px; }
 .lead h2 { font-size: clamp(42px, 4.6vw, 70px); line-height: .99; letter-spacing: -.045em; font-weight: 440; margin-top: 16px; text-wrap: balance; }
 .lead .deck { font-size: clamp(19px, 1.5vw, 22px); line-height: 1.38; color: #d5cfc1; max-width: 27em; margin: 18px auto 0; text-wrap: balance; }
 .stories { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); }
@@ -40,6 +40,12 @@
 .stories a:nth-child(n + 3) { border-top: 1px solid var(--rule); }
 .stories h3 { font-size: clamp(25px, 2vw, 30px); line-height: 1.08; letter-spacing: -.03em; font-weight: 450; margin-top: 8px; }
 .stories p:last-child { font-size: 17px; color: var(--detail); margin-top: 8px; }
+
+.more { border-top: 1px solid var(--rule); padding-top: 20px; }
+.more ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+.more li { border-bottom: 1px solid var(--rule); }
+.more li > a { display: block; padding: 14px 0 15px; }
+.more h3 { font-weight: 460; font-size: 21px; line-height: 1.17; letter-spacing: -.012em; }
 
 .room { border: 1px solid #4a5254; padding: 22px 18px; margin-top: 28px; text-align: center; }
 .room h2 { font-size: 33px; line-height: 1.05; letter-spacing: -.03em; margin: 8px 0 4px; }
@@ -64,7 +70,7 @@
 @media (max-width: 900px) {
   .cols { display: flex; flex-direction: column; }
   .cols > * { padding: 18px 0 14px !important; }
-  /* Phones: the big headline, then tenders, then the stories, then Pulse. */
+  /* Phones: the big headline, then tenders, then the stories, then Pulse and the rest of the headlines. */
   .main { display: contents; }
   .front { order: 1; padding: 16px 0 0; }
   .right { order: 2; }
@@ -72,9 +78,11 @@
   .stories a, .stories a:nth-child(even) { padding: 18px 0 20px; border-left: 0; }
   .stories a + a { border-top: 1px solid var(--rule); }
   .pulse { order: 4; }
+  .more { order: 5; padding: 18px 0 14px !important; border-top: 0; }
+  .more ul { grid-template-columns: 1fr; }
   .note, .lead { text-align: left; }
   .note p, .lead .deck { margin-left: 0; }
-  .lead { padding: 20px 0 18px; }
+  .lead { padding: 4px 0 22px; }
   .join { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {

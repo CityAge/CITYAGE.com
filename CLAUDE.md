@@ -42,7 +42,7 @@ cityage.com is a fully database-driven site: Supabase (Postgres) holds the conte
 
 - `/northern-century` is a news front page for busy CEOs, 100 per cent CityAge. Private until Miro opens it. The Ottawa event keeps its own page.
 - White type on black, three columns, no pictures. The Northern Century is the masthead; CityAge is one small line at the top left ("From CityAge") and in the footer. Tagline: Build. Protect. Invest. The democratic North.
-- Left, Pulse (news, our own headline, always credited and linked). Middle, the publisher's line or a quote, one big headline, then CityAge stories. Right, open tenders (closing soonest first), what is coming, and the Ottawa invitation. A short row of people at the bottom.
+- Left, Pulse (news, our own headline, always credited and linked; up to 15, newest first). Middle, one big headline, the publisher's line or a quote under it, CityAge stories, then the rest of Pulse as headlines only. Right, open tenders (biggest dollar value first, then closing date; no public figure goes last), what is coming, and the Ottawa invitation. A short row of people at the bottom.
 - Every line is a row in `northern_items`. Tender names, buyers, dates and values come from the official notice, never from a model. A tender drops off after its closing date.
 - Yellow is only for the invitation and for tenders closing within a week. A story in the middle does not repeat in Pulse.
 
